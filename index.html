@@ -37,7 +37,7 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
 .blk-l{max-width:860px;margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--ink2)}
 .grid{display:grid;grid-template-columns:repeat(2,390px);align-items:start;gap:44px 32px;margin-top:30px}
 @media (min-width:1760px){.grid{grid-template-columns:repeat(4,390px)}}
-@media (max-width:860px){.grid{grid-template-columns:390px}}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,390px)}}
 .item{display:flex;flex-direction:column;gap:8px;width:390px;scroll-margin-top:72px}
 .item-h{display:flex;align-items:baseline;gap:10px}
 .item-h b{font:700 12px var(--fd);color:#D9560C}
@@ -344,7 +344,28 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
 .ov-bar button{height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600}
 .ov-bar button.on{background:var(--ink);color:#fff}
 .ov-bar .x{background:#ECECF1}
-.ov-body{display:flex;justify-content:center}
+.ov-body{display:flex;flex:none;justify-content:center}
+.ov-bar{flex:none}
+/* ---------- телефоны: экраны 390px пропорционально уменьшаются под ширину (--k, --k2 считает скрипт) ---------- */
+.st,.df{zoom:var(--k,1)}
+.row .df{zoom:var(--k2,1)}
+@media (max-width:600px){
+  .top h1{font-size:26px}
+  .top p{font-size:14px}
+  .nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a,.nav span{flex:none;white-space:nowrap}
+  .blk{margin-top:44px;font-size:24px}
+  .item{width:auto;min-width:0}
+  .item-h h3{font-size:18px}
+  .var-h h2{font-size:19px}
+  .row{gap:12px;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;scroll-snap-type:x mandatory;scroll-padding:0 16px}
+  .col{scroll-snap-align:start}
+  .ov{padding-left:8px;padding-right:8px}
+  .ov-bar{flex-wrap:nowrap;justify-content:flex-start;max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .ov-bar::-webkit-scrollbar{display:none}
+  .ov-bar button,.ov-bar span{flex:none;white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -611,6 +632,15 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
   }
   const d1ice = p => d1(p, 1);
   const DLG = [d1, d1ice, d1list, d2, d4, d5];
+
+  /* телефоны: экраны шириной 390px уменьшаем под экран; в рядах окон оставляем край следующего окна */
+  function fit() {
+    const w = document.documentElement.clientWidth;
+    document.documentElement.style.setProperty('--k', Math.min(1, (w - 32) / 390).toFixed(4));
+    document.documentElement.style.setProperty('--k2', Math.min(1, (w - 64) / 390).toFixed(4));
+  }
+  fit();
+  addEventListener('resize', fit);
 
   /* ---------- сборка ---------- */
   const item = (id, n, t, d, html) => `<div class="item"${id ? ` id="${id}"` : ''}><div class="item-h"><b>${n}</b><h3>${t}</h3></div><p>${d}</p>${html}</div>`;
