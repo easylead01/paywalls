@@ -4,174 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Пейволы подписок</title>
+<title>Страница подписок</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
 <style>
-/* Витрина: светлый стол, на нем темные экраны приложения. Блок 1 — страницы магазина с тремя пейволами, блок 2 — окна условий. */
+/* Витрина: светлый стол, на нем три экрана «Подписки». Это окна 4, 5, 6 со страницы пейволов, переделанные в полноценную страницу с переключателем тарифов сверху. */
 :root{
   --page:#E9E9EE;--ink:#121216;--ink2:#55555E;
-  --bg:#0B0B0E;--s1:#15151A;--s2:#1E1E25;--s3:#2C2C35;--ln:rgba(255,255,255,.08);
+  --bg:#0B0B0E;--s1:#16161B;--s2:#1F1F26;--s3:#33333C;--ln:rgba(255,255,255,.08);
   --tx:#FFFFFF;--mu:#9B9BA6;--mu2:#CACAD2;
   --fd:'Unbounded',system-ui,sans-serif;--fb:'Montserrat',-apple-system,system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--page);color:var(--ink);font-family:var(--fb);-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--page)}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit}
 button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-
-.page{max-width:1720px;margin:0 auto;padding-block:36px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:1300px;margin:0 auto;padding-block:36px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .top h1{margin:0;font:700 32px/1.15 var(--fd);letter-spacing:-.02em}
 .top p{max-width:860px;margin:12px 0 0;font-size:15px;line-height:1.55;color:var(--ink2)}
 .top small{display:block;max-width:860px;margin-top:8px;font-size:13px;line-height:1.5;color:#74747C}
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;flex-wrap:wrap;gap:6px;margin:24px 0 0;padding:12px 0;background:rgba(233,233,238,.95);box-shadow:0 0 0 100vmax rgba(233,233,238,.95);clip-path:inset(0 -100vmax)}
-.nav a{padding:9px 14px;border-radius:999px;background:#fff;color:var(--ink);font-size:13.5px;font-weight:600;text-decoration:none}
-.nav span{align-self:center;margin:0 2px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
-.nav span:first-child{margin-left:0}
-.blk{margin:56px 0 0;padding-top:26px;border-top:2px solid var(--ink);font:700 30px/1.15 var(--fd);letter-spacing:-.02em;scroll-margin-top:72px}
-.blk em{display:block;margin-bottom:8px;font:700 12px var(--fb);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#D9560C}
-.blk-l{max-width:860px;margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--ink2)}
-.grid{display:grid;grid-template-columns:repeat(2,390px);align-items:start;gap:44px 32px;margin-top:30px}
-@media (min-width:1760px){.grid{grid-template-columns:repeat(4,390px)}}
+.grid{display:grid;grid-template-columns:repeat(3,390px);align-items:start;gap:44px 28px;margin-top:34px}
+@media (max-width:1290px){.grid{grid-template-columns:repeat(2,390px)}}
 @media (max-width:860px){.grid{grid-template-columns:minmax(0,390px)}}
-.item{display:flex;flex-direction:column;gap:8px;width:390px;scroll-margin-top:72px}
+.item{display:flex;flex-direction:column;gap:8px;min-width:0}
 .item-h{display:flex;align-items:baseline;gap:10px}
 .item-h b{font:700 12px var(--fd);color:#D9560C}
 .item-h h3{margin:0;font:700 20px var(--fd);letter-spacing:-.02em}
 .item>p{min-height:42px;margin:0 0 6px;font-size:13.5px;line-height:1.5;color:var(--ink2)}
-.var{margin-top:48px;scroll-margin-top:72px}
-.var-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.var-h b{font:700 13px var(--fd);color:#D9560C}
-.var-h h2{margin:0;font:700 22px/1.2 var(--fd);letter-spacing:-.02em}
-.var>p{max-width:900px;margin:8px 0 0;font-size:14.5px;line-height:1.55;color:var(--ink2)}
-.row{display:flex;align-items:flex-start;gap:24px;margin-top:20px;padding:4px 2px 24px;overflow-x:auto}
-.col{flex:none;display:flex;flex-direction:column;gap:10px}
-.col>span{font-size:12.5px;font-weight:700;color:var(--ink2)}
 
-/* ---------- общее ---------- */
+/* ---------- экран ---------- */
 .ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ck{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .num{font-family:var(--fd);font-weight:700;letter-spacing:-.02em;white-space:nowrap}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pg{position:relative;width:390px;padding:14px 18px 24px;border-radius:34px;background:#121217;color:var(--tx);font-size:14px;line-height:1.4;overflow:hidden;box-shadow:0 30px 60px -34px rgba(0,0,0,.5);zoom:var(--k,1)}
+.pg::before{content:"";position:absolute;inset:0 0 auto;height:340px;pointer-events:none;background:radial-gradient(90% 60% at 50% 0%,rgba(var(--pr),.16),rgba(var(--pr),0) 70%)}
+.pg>*{position:relative}
 .ib{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff}
-.ib.dk{background:rgba(0,0,0,.13);color:var(--pk)}
-.pill{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-size:13.5px;font-weight:600}
-.sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 14px}
-.sh b{font:700 16px var(--fd);letter-spacing:-.01em}
-.sh span{font-size:12.5px;color:var(--mu)}
-.dash{display:inline-block;width:12px;height:2px;border-radius:1px;background:#4A4A55;vertical-align:middle}
-
-/* ---------- блок 1: страница магазина ---------- */
-.st{position:relative;width:390px;padding:14px 16px 24px;border-radius:34px;background:var(--bg);color:var(--tx);overflow:hidden;font-size:14px;line-height:1.4;box-shadow:0 30px 60px -34px rgba(0,0,0,.5)}
-.st>*{position:relative}
-.st-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.st-h b{font:700 17px var(--fd)}
-.st-sp{width:38px}
-.st-t{margin:0 2px;font:700 24px/1.15 var(--fd);letter-spacing:-.03em}
-.st-l{margin:8px 2px 18px;font-size:13.5px;line-height:1.45;color:var(--mu2)}
-.st-ft{margin-top:16px;text-align:center;font-size:12.5px;color:var(--mu);text-decoration:underline;text-underline-offset:2px}
-.st [data-go]{transition:transform .15s}
-.st [data-go]:active{transform:scale(.98)}
-
-/* 1 · Бенто */
-.s1-c{position:relative;display:flex;width:100%;min-height:236px;margin-bottom:10px;padding:16px 192px 16px 16px;border-radius:26px;background:var(--pc);color:var(--pk);overflow:hidden}
-.s1-tx{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
-.s1-k{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.65}
-.s1-tx b{font-family:var(--fd);font-weight:700;line-height:1;letter-spacing:-.03em}
-.s1-d{font-size:12.5px;font-weight:500;line-height:1.35;opacity:.8}
-.s1-ch{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.s1-row{display:flex;gap:4px}
-.s1-ch i{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:#111114;color:var(--pc);font-size:11.5px;font-weight:600;font-style:normal}
-.s1-pr{margin-top:6px}
-.s1-pr .num{display:block;font-size:18px}
-.s1-pr small{display:block;font-size:11px;font-weight:500;opacity:.75}
-.s1-ph{position:absolute;top:2px;right:2px;bottom:2px;width:178px;border-radius:24px;background:#111114;overflow:hidden}
-.s1-ph i{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat}
-/* стикер на фото: тот же прозрачный лед, что у цены в «Обложке», текст и иконка в цвете тарифа */
-.s1-ph em{position:absolute;z-index:1;left:50%;bottom:14px;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px 0 11px;border-radius:999px;overflow:hidden;isolation:isolate;background:linear-gradient(150deg,rgba(255,255,255,.16) 0%,rgba(10,10,14,.34) 48%,rgba(10,10,14,.24) 100%);-webkit-backdrop-filter:blur(1.5px) saturate(150%) brightness(1.1);backdrop-filter:blur(1.5px) saturate(150%) brightness(1.1);backdrop-filter:url(#ice) saturate(150%) brightness(1.1);box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.8),inset -1px -1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.12),inset 5px 6px 10px -6px rgba(255,255,255,.6),inset -6px -7px 12px -7px rgba(0,0,0,.4),0 8px 20px -8px rgba(0,0,0,.6);color:var(--pc);font:700 13px var(--fd);font-style:normal;white-space:nowrap;transform:translateX(-50%) rotate(-8deg)}
-.s1-ph em::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,0) 18%,rgba(255,255,255,.3) 30%,rgba(255,255,255,0) 44%)}
-.s1-ph em .ic{width:15px;height:15px;stroke-width:2}
-
-/* 2 · Обложка */
-.s3-c{position:relative;display:block;width:100%;height:172px;margin-bottom:12px;border-radius:24px;overflow:hidden}
-.s3-c>.l{position:absolute;inset:0}
-.s3-img{background-size:cover;background-position:center 35%}
-.s3-tint{background:rgb(var(--pr));mix-blend-mode:multiply;opacity:.1}
-.s3-dots{background-image:radial-gradient(rgba(11,11,14,.5) 1px,transparent 1.4px);background-size:4px 4px;opacity:.1}
-.s3-fade{background:linear-gradient(180deg,rgba(11,11,14,0) 25%,rgba(11,11,14,.88) 100%)}
-.s3-in{position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.s3-in .chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--pc);color:var(--pk);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.s3-in b{font-family:var(--fd);font-weight:700;line-height:1;letter-spacing:-.03em}
-.s3-in small{font-size:12.5px;color:rgba(255,255,255,.86)}
-/* плашка цены: прозрачный лед — почти без заливки, кромка с бликами, толщина и неровное преломление (SVG-фильтр #ice) */
-.s3-pr{position:absolute;top:12px;right:12px;padding:9px 14px 8px;border-radius:18px;text-align:right;overflow:hidden;isolation:isolate;background:linear-gradient(150deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.02) 50%,rgba(255,255,255,.06) 100%);-webkit-backdrop-filter:blur(1.5px) saturate(150%) brightness(1.1);backdrop-filter:blur(1.5px) saturate(150%) brightness(1.1);backdrop-filter:url(#ice) saturate(150%) brightness(1.1);box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.8),inset -1px -1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.12),inset 5px 7px 12px -7px rgba(255,255,255,.6),inset -7px -9px 14px -8px rgba(0,0,0,.4),0 8px 22px -10px rgba(0,0,0,.5)}
-.s3-pr::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,0) 18%,rgba(255,255,255,.32) 28%,rgba(255,255,255,0) 40%),linear-gradient(118deg,rgba(255,255,255,0) 55%,rgba(255,255,255,.14) 60%,rgba(255,255,255,0) 66%)}
-.s3-pr::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.07;mix-blend-mode:overlay}
-.s3-pr .num{display:block;font-size:15px;color:var(--pc);text-shadow:0 1px 3px rgba(0,0,0,.7),0 0 12px rgba(0,0,0,.35)}
-.s3-pr small{font-size:11px;font-weight:600;color:var(--pc)}
-
-/* 3 · Карточки с фото: стиль бывших «Историй», фото на всю карточку, два варианта */
-.s6-c{position:relative;display:flex;flex-direction:column;width:100%;margin-top:10px;border-radius:24px;overflow:hidden;isolation:isolate;background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln)}
-.s6-bg{position:absolute;inset:0;z-index:-2;background-size:cover}
-.s6-in{position:relative;display:flex;flex-direction:column;gap:12px;padding:16px}
-.s6-top{display:flex;align-items:flex-start;gap:12px}
-.s6-top .g{flex:1;min-width:0}
-.s6-top .g b{display:block;font-size:15px;font-weight:700;line-height:1.25}
-.s6-top .g small{display:block;margin-top:3px;font-size:12px;line-height:1.35;color:var(--mu2)}
-.s6-top .r{flex:none;text-align:right}
-.s6-top .r .num{display:block;font-size:15px}
-.s6-top .r small{font-size:11px;color:var(--mu2)}
-.s6-ch{display:flex;flex-wrap:wrap;gap:6px}
-.s6-ch span{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.1);font-size:12px;font-weight:600;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.s6-ch .ck{color:var(--pc)}
-.s6-go{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;font-weight:600;color:var(--pc)}
-.s6-tag{align-self:flex-start;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:var(--pc);color:var(--pk);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-/* 3.1 — фото на всю карточку, затемнение снизу */
-.s6a{min-height:250px;justify-content:flex-end}
-.s6a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,11,14,0) 0%,rgba(11,11,14,.5) 36%,rgba(11,11,14,.94) 70%),radial-gradient(100% 60% at 100% 100%,rgba(var(--pr),.32),rgba(var(--pr),0) 60%)}
-/* 3.2 — фото на всю карточку, затемнение слева, текст колонкой */
-.s6b{min-height:236px}
-.s6b::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,11,14,.84) 0%,rgba(11,11,14,.7) 42%,rgba(11,11,14,.18) 72%,rgba(11,11,14,0) 100%),radial-gradient(80% 80% at 100% 100%,rgba(var(--pr),.3),rgba(var(--pr),0) 60%)}
-.s6b .s6-in{max-width:66%;gap:8px}
-.s6-n{font-size:15px;font-weight:700;line-height:1.25}
-.s6-s{font-size:12px;line-height:1.35;color:var(--mu2)}
-.s6-p{font-size:11.5px;color:var(--mu2)}
-.s6-p .num{margin-right:4px;font-size:18px;color:#fff}
-
-/* ---------- блок 2: окно условий поверх магазина ---------- */
-.df{position:relative;display:flex;flex-direction:column;width:390px;min-height:844px;border-radius:34px;overflow:hidden;background:radial-gradient(90% 45% at 50% 0%,rgba(var(--pr),.22),rgba(var(--pr),0) 70%),#060608;color:var(--tx);font-size:14px;line-height:1.4;box-shadow:0 30px 60px -34px rgba(0,0,0,.5)}
-.df.end{justify-content:flex-end}
-.df-peek{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:12px;padding:16px;opacity:.3;filter:blur(1px)}
-.df-peek b{font:700 16px var(--fd)}
-.df-blk{grid-column:1/-1;height:130px;border-radius:24px;background:rgba(var(--pr),.55)}
-.df-blk.s{background:rgba(255,255,255,.12)}
-.dl{position:relative;z-index:1;width:390px;--s1:#1E1E25;--s2:#272730;--s3:#383842;background:#141419;box-shadow:0 -24px 50px -24px rgba(0,0,0,.9)}
-.dd1{margin-top:150px;padding:10px 18px 22px;border-radius:30px 30px 34px 34px}
-.dd2{margin-top:60px;padding:12px 18px 22px;border-radius:30px 30px 34px 34px}
-.dd2>.bar,.dd4>.bar,.dd5>.bar{margin-bottom:22px}
-.dd4,.dd5{margin-top:60px;padding:12px 18px 22px;border-radius:30px 30px 34px 34px}
-.grab{display:block;width:40px;height:5px;margin:0 auto 14px;border-radius:3px;background:rgba(255,255,255,.22)}
-.dh{display:flex;align-items:center;gap:12px}
-.dh>div{flex:1;min-width:0}
-.dh b{display:block;font:700 17px var(--fd);letter-spacing:-.01em}
-.dh small{display:block;margin-top:2px;font-size:12.5px;color:var(--mu)}
-.dh-i{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:rgba(0,0,0,.14)}
-.dd1 .dh-i{background:var(--pc);color:var(--pk)}
-.dpt{display:grid;gap:8px;margin-top:16px}
-.dpt>div{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:rgba(var(--cr),.1)}
-.dpt i{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:rgb(var(--cr));color:#0B0B0E}
-.dpt p{margin:0;font-size:14px;font-weight:600;line-height:1.3}
-.dpt small{display:block;margin-top:2px;font-size:12px;font-weight:400;line-height:1.35;color:var(--mu2)}
-.dsh{margin:22px 2px 16px;font:700 15px var(--fd)}
-.tag{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;background:rgba(var(--pr),.14);color:var(--pc);font-size:12.5px;font-weight:700}
+.pg-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.pg-top b{font:700 17px var(--fd)}
+.pg-top span:last-child{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.1);font-size:13px;font-weight:600}
+/* переключатель тарифов */
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:18px;background:#1F1F26}
+.sg button{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:14px;font-size:13px;font-weight:600;text-align:center;color:var(--mu2);transition:background .2s,color .2s}
+.sg button i{width:7px;height:7px;border-radius:50%;background:rgb(var(--cc))}
+.sg button.on{background:var(--pc);color:var(--pk)}
+.sg button.on i{background:var(--pk)}
+/* заголовок */
+.tag{display:inline-flex;align-items:center;gap:8px;height:30px;margin-top:20px;padding:0 12px;border-radius:999px;background:rgba(var(--pr),.14);color:var(--pc);font-size:12.5px;font-weight:700}
 .tag i{width:8px;height:8px;border-radius:50%;background:var(--pc)}
 .hd{margin:14px 0 0;font:700 26px/1.15 var(--fd);letter-spacing:-.03em;text-wrap:balance}
 .hd mark{display:inline-block;margin-top:6px;padding:3px 12px 6px;border-radius:14px;background:var(--pc);color:var(--pk);transform:rotate(-1.5deg)}
 .ld{margin:12px 0 0;font-size:14px;line-height:1.45;color:var(--mu2)}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 2px 14px}
+.sh b{font:700 16px var(--fd);letter-spacing:-.01em}
+.sh span{font-size:12.5px;color:var(--mu)}
+.dash{display:inline-block;width:12px;height:2px;border-radius:1px;background:#4A4A55;vertical-align:middle}
+/* 4 · сравнение двух тарифов, колонка залита цветом */
 .tb{margin-top:20px;padding:4px 6px 6px 14px;border-radius:24px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln)}
 .tb table{width:100%;border-collapse:separate;border-spacing:0}
 .tb th{padding:14px 0 12px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);text-align:left}
@@ -182,30 +73,42 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
 .tb tr:last-child .hl{border-radius:0 0 16px 16px}
 .cm{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.1);color:var(--mu2);vertical-align:middle}
 .cm.h{background:var(--pk);color:var(--pc)}
-.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px}
-.steps4 div{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px;border-radius:16px;background:var(--s1);text-align:center;font-size:11.5px;font-weight:600;line-height:1.25}
-.steps4 span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgb(var(--cr));color:#0B0B0E;font:700 12px var(--fd)}
-
-/* оплата: срок, автопродление, итог */
-.pay{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding:16px 18px;border-radius:22px;background:rgba(var(--pr),.1);box-shadow:inset 0 0 0 1.5px rgba(var(--pr),.45)}
-.pay .num{font-size:24px}
-.pay small{display:block;margin-top:2px;font-size:12px;color:var(--mu2)}
-.pay .r{flex:none;text-align:right}
-.pay .r b{display:block;font:700 16px var(--fd);color:var(--pc)}
-.pl{display:grid;gap:12px}
-.pl button{position:relative;display:flex;align-items:center;gap:12px;padding:16px;border-radius:20px;background:var(--s1);box-shadow:inset 0 0 0 1.5px var(--ln);transition:background .2s,box-shadow .2s}
-.pl button.on{background:rgba(var(--pr),.1);box-shadow:inset 0 0 0 2px var(--pc)}
-.pl .g{flex:1;min-width:0}
-.pl .g b{display:block;font-size:15px;font-weight:700}
-.pl .g small{display:block;margin-top:2px;font-size:12px;line-height:1.35;color:var(--mu)}
-.pl .r{flex:none;text-align:right}
-.pl .r b{display:block;font:700 16px var(--fd);white-space:nowrap}
-.pl .r s,.pl .r small{font-size:11.5px;color:var(--mu)}
-.bdg{position:absolute;top:-11px;left:16px;display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:999px;background:var(--pc);color:var(--pk);font-size:11px;font-weight:700}
-.rd{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--s3);transition:box-shadow .2s}
-.on>.rd{box-shadow:inset 0 0 0 7px var(--pc)}
+/* 5 · по разделам, три тарифа */
+.tb3{margin-top:18px;padding:4px 8px 8px 12px;border-radius:24px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln)}
+.tb3 table{width:100%;border-collapse:separate;border-spacing:0}
+.tb3 th{padding:12px 0 10px;text-align:center}
+.tb3 th:first-child{text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.tb3 th span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:24px;padding:0 8px;border-radius:999px;background:rgba(var(--cc),.16);color:rgb(var(--cc));font-size:11px;font-weight:700}
+.tb3 th.on span{background:rgb(var(--cc));color:#0B0B0E}
+.tb3 td{padding:9px 0;border-top:1px solid var(--ln);font-size:12.5px;line-height:1.3;text-align:center}
+.tb3 td:first-child{padding-right:8px;text-align:left;color:#E8E8ED}
+.tb3 .c{width:56px}
+.tb3 .on{background:rgba(var(--cc),.1)}
+.tb3 th.on{border-radius:14px 14px 0 0}
+.tb3 tr:last-child .on{border-radius:0 0 14px 14px}
+.tb3 .grp td{padding:14px 0 6px;border-top:0}
+.tb3 .grp b{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:rgb(var(--gc))}
+.tb3 .grp i{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:rgb(var(--gc));color:#0B0B0E}
+.tb3 .grp i .ic{width:14px;height:14px}
+.tb3 .ok{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(var(--cc),.18);color:rgb(var(--cc));vertical-align:middle}
+.tb3 td.on .ok{background:rgb(var(--cc));color:#0B0B0E}
+/* 6 · что вы получите — значения словами */
+.vt{margin-top:18px;padding:0 0 8px;border-radius:24px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln);overflow:hidden}
+.vt-h,.vt-r{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);align-items:stretch;padding:0 10px}
+.vt-h{padding-top:10px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.vt-h span{padding:8px 0;text-align:center}
+.vt-h .on{border-radius:14px 14px 0 0;background:rgba(var(--pr),.14);color:var(--pc)}
+.vt-r>span{display:flex;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}
+.vt-l{gap:7px;min-width:0;font-size:12px;font-weight:600}
+.vt-l i{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:8px;background:rgba(var(--cr),.18);color:rgb(var(--cr))}
+.vt-l i .ic{width:14px;height:14px}
+.vt-r .vt-v{justify-content:center;padding:10px 6px;font-size:11.5px;line-height:1.3;text-align:center;color:var(--mu2)}
+.vt-r .vt-v.on{background:rgba(var(--pr),.14);font-weight:600;color:#fff}
+.vt-r .vt-v.no{color:#5A5A64}
+.vt-r:last-child .on{border-radius:0 0 14px 14px}
+/* срок, автопродление, оплата */
 .p2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.p2 button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:26px 14px 15px;border-radius:22px;background:var(--s1);box-shadow:inset 0 0 0 1.5px var(--ln);text-align:center;transition:background .2s,box-shadow .2s}
+.p2 button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:26px 12px 15px;border-radius:22px;background:var(--s1);box-shadow:inset 0 0 0 1.5px var(--ln);text-align:center;transition:background .2s,box-shadow .2s}
 .p2 button.on{background:rgba(var(--pr),.1);box-shadow:inset 0 0 0 2px var(--pc)}
 .p2 .t{font-size:13px;font-weight:600;color:var(--mu2)}
 .p2 .v{margin-top:4px;font:700 21px var(--fd);letter-spacing:-.02em;white-space:nowrap}
@@ -218,6 +121,9 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
 .seg2 button.on{background:var(--pc);color:var(--pk)}
 .seg2 em{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:rgba(var(--pr),.2);color:var(--pc);font-size:10.5px;font-style:normal;font-weight:700}
 .seg2 button.on em{background:rgba(0,0,0,.15);color:var(--pk)}
+.v4p{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:16px 4px 12px}
+.v4p .num{font-size:26px}
+.v4p span{max-width:170px;font-size:12px;line-height:1.35;color:var(--mu2);text-align:right}
 .tgr{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border-radius:18px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln);transition:opacity .2s}
 .tgr .tx{flex:1;min-width:0}
 .tgr b{display:block;font-size:14px;font-weight:600}
@@ -227,24 +133,67 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
 .tgr.on .sw{background:var(--pc)}
 .tgr.on .sw::after{transform:translateX(20px)}
 .tgr.dis{opacity:.5;cursor:default}
-.cta{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;padding:0 14px 0 22px;border-radius:20px;background:var(--pc);color:var(--pk);font-family:var(--fd);font-size:14.5px;font-weight:600;text-align:center;box-shadow:0 16px 34px -16px rgba(var(--pr),.9)}
-.ca{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.14)}
-.ca .ic{width:16px;height:16px}
-.cta.wh{background:#fff;color:#0B0B0E;box-shadow:none}
-.cta.wh .ca{background:var(--pc);color:var(--pk)}
+.pay{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding:16px 18px;border-radius:22px;background:rgba(var(--pr),.1);box-shadow:inset 0 0 0 1.5px rgba(var(--pr),.45)}
+.pay .num{font-size:24px}
+.pay small{display:block;margin-top:2px;font-size:12px;color:var(--mu2)}
+.pay .r{flex:none;text-align:right}
+.pay .r b{display:block;font:700 16px var(--fd);color:var(--pc)}
 .buy{margin-top:18px}
+.cta{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;padding:0 14px 0 22px;border-radius:20px;background:#fff;color:#0B0B0E;font-family:var(--fd);font-size:14.5px;font-weight:600;text-align:center}
+.ca{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--pc);color:var(--pk)}
+.ca .ic{width:16px;height:16px}
 .fine{margin:12px 8px 0;text-align:center;font-size:11.5px;line-height:1.5;color:var(--mu)}
 .lnk{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:11.5px;color:var(--mu)}
 .lnk span{text-decoration:underline;text-underline-offset:2px}
 
-/* окно вида 1: бенто «что входит», у каждой функции свой цвет, мини-картинка и свечение в углу */
+/* ---------- 7 · Чек-лист ---------- */
+.tc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tc3 button{position:relative;display:flex;flex-direction:column;gap:2px;padding:16px 10px 12px;border-radius:18px;background:var(--s1);box-shadow:inset 0 0 0 1.5px var(--ln);overflow:hidden;transition:background .2s,box-shadow .2s}
+.tc3 button::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:rgb(var(--cc))}
+.tc3 button.on{background:rgba(var(--cc),.13);box-shadow:inset 0 0 0 2px rgb(var(--cc))}
+.tc3 b{font-size:13px;font-weight:700}
+.tc3 .num{margin-top:8px;font-size:14px}
+.tc3 small{font-size:10.5px;color:var(--mu)}
+.tc3 .dt{position:absolute;top:12px;right:10px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--s3);color:transparent}
+.tc3 .on .dt{background:rgb(var(--cc));box-shadow:none;color:#0B0B0E}
+.tc3 .dt .ck{width:10px;height:10px}
+.cl{padding:2px 14px;border-radius:22px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln)}
+.cl-r{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--ln)}
+.cl-r:first-child{border-top:0}
+.cl-r>i{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;background:rgba(var(--cr),.16);color:rgb(var(--cr))}
+.cl-r>i .ic{width:16px;height:16px}
+.cl-r>span{flex:1;min-width:0;font-size:13px;font-weight:500;line-height:1.3}
+.cl-r .ok{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--pc);color:var(--pk)}
+.cl-r.off>i{background:rgba(255,255,255,.05);color:#55555E}
+.cl-r.off>span{color:var(--mu)}
+.cl-r .in{display:inline-flex;align-items:center;flex:none;height:22px;padding:0 8px;border-radius:999px;background:rgba(var(--hc),.15);color:rgb(var(--hc));font-size:10.5px;font-weight:700;white-space:nowrap}
+/* ---------- 8 · Вкладки с фото ---------- */
+.tu{display:flex;gap:20px;padding:0 2px;border-bottom:1px solid var(--ln)}
+.tu button{position:relative;padding:10px 0 12px;font-size:14px;font-weight:600;color:var(--mu);transition:color .2s}
+.tu button.on{color:#fff}
+.tu button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px;background:var(--pc)}
+.h3c{position:relative;height:236px;margin:14px -18px 0;background-color:#111114;background-repeat:no-repeat;background-size:cover}
+.h3c::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,23,0) 30%,rgba(18,18,23,.6) 62%,#121217 100%)}
+.h3c .in{position:absolute;left:18px;right:18px;bottom:8px;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.h3c .tg{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--pc);color:var(--pk);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.h3c .nm{font-family:var(--fd);font-weight:700;line-height:1;letter-spacing:-.03em}
+.h3c p{margin:0;font-size:13.5px;line-height:1.4;color:rgba(255,255,255,.86)}
+.vl{padding:2px 14px;border-radius:22px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln)}
+.vl-r{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--ln)}
+.vl-r:first-child{border-top:0}
+.vl-r>i{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:12px;background:rgb(var(--cr));color:#0B0B0E}
+.vl-r>i .ic{width:17px;height:17px}
+.vl-r b{display:block;font-size:13.5px;font-weight:700}
+.vl-r span{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:var(--mu2)}
+.vl-r .plus{font-style:normal;font-weight:600;color:var(--pc)}
+.vl-r.off>i{background:rgba(255,255,255,.06);color:#55555E}
+.vl-r.off span{color:#6A6A74}
+.pb{padding:14px;border-radius:24px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln)}
+.pb .tgr{background:var(--s2)}
+/* ---------- 9 · Бенто ---------- */
 .ic.f{fill:currentColor;stroke:none}
-.dd1{background:radial-gradient(120% 40% at 50% 0%,rgba(var(--pr),.16),rgba(var(--pr),0) 70%),#141419}
-.dd1 .dh b{font-size:19px}
-.dd1.old{background:#141419}
-.dd1.old .dh b{font-size:17px}
-.av{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#FF6A1F,#FF5E8E);color:#2B0D00;font:700 17px var(--fd)}
-.b1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.av{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#E37B00,#FF5E8E);color:#2A1500;font:700 17px var(--fd)}
+.b1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
 .b1 .t{position:relative;display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:20px;background:rgba(var(--cr),.11);box-shadow:inset 0 0 0 1px rgba(var(--cr),.16);overflow:hidden;isolation:isolate}
 .b1 .t::after{content:"";position:absolute;z-index:-1;top:-44px;right:-44px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(var(--cr),.3),rgba(var(--cr),0) 70%)}
 .b1 .w{grid-column:1/-1}
@@ -281,331 +230,78 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
 .b1 .big .n{font:700 38px/1 var(--fd);color:rgb(var(--cr))}
 .b1 .big small{font-size:12px;line-height:1.35;color:var(--mu2)}
 .b1 .tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-.b1 .tl::before{content:"";position:absolute;left:12%;right:12%;top:13px;height:2px;background:linear-gradient(90deg,#FF6A1F,#4CB9FF,#FF5E8E,#A07CFF);opacity:.7}
+.b1 .tl::before{content:"";position:absolute;left:12%;right:12%;top:13px;height:2px;background:linear-gradient(90deg,#E37B00,#4CB9FF,#FF5E8E,#A07CFF);opacity:.7}
 .b1 .tl span{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:600;line-height:1.2;text-align:center}
 .b1 .tl em{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgb(var(--cr));color:#0B0B0E;font:700 12px var(--fd);font-style:normal;box-shadow:0 0 0 4px #2B2B31}
+.pl{display:grid;gap:12px}
+.pl button{position:relative;display:flex;align-items:center;gap:12px;padding:16px;border-radius:20px;background:var(--s1);box-shadow:inset 0 0 0 1.5px var(--ln);transition:background .2s,box-shadow .2s}
+.pl button.on{background:rgba(var(--pr),.1);box-shadow:inset 0 0 0 2px var(--pc)}
+.pl .g{flex:1;min-width:0}
+.pl .g b{display:block;font-size:15px;font-weight:700}
+.pl .g small{display:block;margin-top:2px;font-size:12px;line-height:1.35;color:var(--mu)}
+.pl .r{flex:none;text-align:right}
+.pl .r b{display:block;font:700 16px var(--fd);white-space:nowrap}
+.pl .r s,.pl .r small{font-size:11.5px;color:var(--mu)}
 .pl .sv{font-style:normal;font-weight:600;color:#2FD67B}
+.bdg{position:absolute;top:-11px;left:16px;display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:999px;background:var(--pc);color:var(--pk);font-size:11px;font-weight:700}
+.rd{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--s3);transition:box-shadow .2s}
+.on>.rd{box-shadow:inset 0 0 0 7px var(--pc)}
 
-/* вид 4: таблица по разделам, три тарифа, колонка текущего тарифа подсвечена */
-.tb3{margin-top:18px;padding:4px 8px 8px 12px;border-radius:24px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln)}
-.tb3 table{width:100%;border-collapse:separate;border-spacing:0}
-.tb3 th{padding:12px 0 10px;text-align:center}
-.tb3 th:first-child{text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
-.tb3 th span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:24px;padding:0 8px;border-radius:999px;background:rgba(var(--cc),.16);color:rgb(var(--cc));font-size:11px;font-weight:700}
-.tb3 th.on span{background:rgb(var(--cc));color:#0B0B0E}
-.tb3 td{padding:9px 0;border-top:1px solid var(--ln);font-size:12.5px;line-height:1.3;text-align:center}
-.tb3 td:first-child{padding-right:8px;text-align:left;color:#E8E8ED}
-.tb3 .c{width:56px}
-.tb3 .on{background:rgba(var(--cc),.1)}
-.tb3 th.on{border-radius:14px 14px 0 0}
-.tb3 tr:last-child .on{border-radius:0 0 14px 14px}
-.tb3 .grp td{padding:14px 0 6px;border-top:0}
-.tb3 .grp b{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:rgb(var(--gc))}
-.tb3 .grp i{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:rgb(var(--gc));color:#0B0B0E}
-.tb3 .grp i .ic{width:14px;height:14px}
-.tb3 .ok{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(var(--cc),.18);color:rgb(var(--cc));vertical-align:middle}
-.tb3 td.on .ok{background:rgb(var(--cc));color:#0B0B0E}
-.v4p{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:16px 4px 12px}
-.v4p .num{font-size:26px}
-.v4p span{max-width:170px;font-size:12px;line-height:1.35;color:var(--mu2);text-align:right}
-/* вид 5: что вы получите — значения словами, колонка текущего тарифа подсвечена */
-.vt{margin-top:18px;padding:0 0 8px;border-radius:24px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln);overflow:hidden}
-.vt-h,.vt-r{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);align-items:stretch;padding:0 10px}
-.vt-h{padding-top:10px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
-.vt-h span{padding:8px 0;text-align:center}
-.vt-h .on{border-radius:14px 14px 0 0;background:rgba(var(--pr),.14);color:var(--pc)}
-.vt-r>span{display:flex;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}
-.vt-l{gap:7px;font-size:12px;font-weight:600;min-width:0}
-.vt-l i{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:8px;background:rgba(var(--cr),.18);color:rgb(var(--cr))}
-.vt-l i .ic{width:14px;height:14px}
-.vt-r .vt-v{justify-content:center;padding:10px 6px;font-size:11.5px;line-height:1.3;text-align:center;color:var(--mu2)}
-.vt-r .vt-v.on{background:rgba(var(--pr),.14);font-weight:600;color:#fff}
-.vt-r .vt-v.no{color:#5A5A64}
-.vt-r:last-child .on{border-radius:0 0 14px 14px}
-
-/* вид 2: «лед» — копия бенто, каждая плитка как виджет iOS из прозрачного льда своего цвета поверх цветной подложки */
-.b1.ice{gap:10px;padding:10px;border-radius:28px;background:radial-gradient(45% 26% at 16% 12%,rgba(76,185,255,.55),rgba(76,185,255,0) 70%),radial-gradient(45% 26% at 86% 36%,rgba(255,94,142,.5),rgba(255,94,142,0) 70%),radial-gradient(45% 26% at 18% 68%,rgba(160,124,255,.55),rgba(160,124,255,0) 70%),radial-gradient(45% 26% at 86% 90%,rgba(46,211,192,.45),rgba(46,211,192,0) 70%),radial-gradient(60% 34% at 100% 0%,rgba(var(--pr),.35),rgba(var(--pr),0) 70%),#0F0F14}
-.b1.ice .t{border-radius:22px;background:linear-gradient(150deg,rgba(var(--cr),.34) 0%,rgba(var(--cr),.1) 55%,rgba(var(--cr),.2) 100%);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);backdrop-filter:url(#ice) blur(4px) saturate(170%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 10px 24px -14px rgba(0,0,0,.5)}
-.b1.ice .t::after{inset:0;top:0;right:0;width:auto;height:auto;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,0) 15%,rgba(255,255,255,.2) 26%,rgba(255,255,255,0) 38%)}
-.b1.ice .t:not(.w){min-height:168px}
-.b1.ice .th i{background:rgba(255,255,255,.92);color:rgb(var(--cr))}
-.b1.ice .t[style*="--cr:255,255,255"] .th i{color:#141419}
-.b1.ice .th small,.b1.ice .tr small,.b1.ice .big small{color:rgba(255,255,255,.8)}
-.b1.ice .tc span{background:rgba(255,255,255,.16)}
-.b1.ice .big .n{color:#fff;text-shadow:0 2px 14px rgba(var(--cr),.9)}
-.b1.ice .tl em{box-shadow:0 0 0 3px rgba(255,255,255,.28)}
-.b1.ice .tl::before{opacity:1}
-
-/* ---------- окно поверх страницы по нажатию на пейвол ---------- */
-.ov{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px));background:rgba(18,18,22,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);overflow-y:auto}
-.ov[hidden]{display:none}
-.ov-bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:6px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
-.ov-bar span{padding:0 6px 0 10px;font-size:12px;font-weight:700;color:var(--ink2)}
-.ov-bar button{height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600}
-.ov-bar button.on{background:var(--ink);color:#fff}
-.ov-bar .x{background:#ECECF1}
-.ov-body{display:flex;flex:none;justify-content:center}
-.ov-bar{flex:none}
-/* ---------- телефоны: экраны 390px пропорционально уменьшаются под ширину (--k, --k2 считает скрипт) ---------- */
-.st,.df{zoom:var(--k,1)}
-.row .df{zoom:var(--k2,1)}
 @media (max-width:600px){
   .top h1{font-size:26px}
   .top p{font-size:14px}
-  .nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .nav::-webkit-scrollbar{display:none}
-  .nav a,.nav span{flex:none;white-space:nowrap}
-  .blk{margin-top:44px;font-size:24px}
-  .item{width:auto;min-width:0}
   .item-h h3{font-size:18px}
-  .var-h h2{font-size:19px}
-  .row{gap:12px;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;scroll-snap-type:x mandatory;scroll-padding:0 16px}
-  .col{scroll-snap-align:start}
-  .ov{padding-left:8px;padding-right:8px}
-  .ov-bar{flex-wrap:nowrap;justify-content:flex-start;max-width:100%;overflow-x:auto;scrollbar-width:none}
-  .ov-bar::-webkit-scrollbar{display:none}
-  .ov-bar button,.ov-bar span{flex:none;white-space:nowrap}
 }
 </style>
 </head>
 <body>
 <div class="page">
   <div class="top">
-    <h1>Пейволы подписок</h1>
-    <p>Блок 1: четыре варианта страницы магазина. На каждой три пейвола с краткой информацией: Базовая, PRO и Индивидуальная. Нажмите на пейвол, и откроется диалоговое окно с условиями и кнопкой «Оформить». Блок 2: шесть видов окон, каждый для всех трех тарифов. У каждого тарифа свой цвет: Базовая зеленая, PRO золотая, Индивидуальная оранжевая.</p>
-    <small>Цены и тексты из текущих экранов приложения: Базовая 1 190 ₽ в месяц и 5 990 ₽ за год, PRO 2 490 ₽ и 12 490 ₽, Индивидуальная 4 990 ₽, автопродление только для карт банков РФ. Цена «от» на пейволе посчитана при оплате за год.</small>
+    <h1>Страница подписок</h1>
+    <p>Шесть вариантов полноценной страницы приложения: 4, 5 и 6 сделаны из окон со страницы пейволов, 7, 8 и 9 — новые. Сверху переключатель: Базовая, PRO, Индивидуальная. При переключении меняется все ниже: цвет, заголовок, таблица, сроки и кнопка «Оформить».</p>
+    <small>Цены и тексты из текущих экранов приложения: Базовая 1 190 ₽ в месяц и 5 990 ₽ за год, PRO 2 490 ₽ и 12 490 ₽, Индивидуальная 4 990 ₽, автопродление только для карт банков РФ.</small>
   </div>
-  <nav class="nav"><span>Пейволы</span><a href="#v1">1 · Бенто</a><a href="#v2">2 · Обложка</a><a href="#v3">3 · Затемнение снизу</a><a href="#v4">4 · Затемнение слева</a><span>Окна</span><a href="#w1">1 · Шторка бенто</a><a href="#w2">2 · Шторка лед</a><a href="#w3">3 · Шторка списком</a><a href="#w4">4 · Сравнение</a><a href="#w5">5 · По разделам</a><a href="#w6">6 · Что получите</a></nav>
-
-  <h2 class="blk" id="b1"><em>Блок 1</em>Пейволы в магазине</h2>
-  <p class="blk-l">4 варианта страницы магазина. Нажмите на любой пейвол, откроется окно с условиями. Вид окна можно переключить сверху.</p>
-  <div class="grid" id="g1"></div>
-
-  <h2 class="blk" id="b2"><em>Блок 2</em>Диалоговые окна</h2>
-  <p class="blk-l">Открываются по нажатию на пейвол. 6 видов, в каждом окно для Базовой, PRO и Индивидуальной. Срок, автопродление и итог в окнах нажимаются и пересчитываются.</p>
-  <section class="var" id="w1"><div class="var-h"><b>Вид 1</b><h2>Шторка: бенто</h2></div><p>Выезжает снизу. Что входит — плитками: у каждой функции свой цвет и мини-картинка. Варианты оплаты списком, выгодный выделен, экономия зеленым.</p><div class="row" id="q1"></div></section>
-  <section class="var" id="w2"><div class="var-h"><b>Вид 2</b><h2>Шторка: лед</h2></div><p>Копия бенто, но каждая плитка — прозрачный лед своего цвета: голубой, розовый, фиолетовый, бирюзовый. Плитки стоят рядом, как виджеты на экране айфона, под ними цветная подложка, которая просвечивает сквозь лед.</p><div class="row" id="q2"></div></section>
-  <section class="var" id="w3"><div class="var-h"><b>Вид 3</b><h2>Шторка: списком</h2></div><p>Выезжает снизу. Что входит — строками по разделам, варианты оплаты списком, как сейчас в приложении, но выгодный выделен.</p><div class="row" id="q3"></div></section>
-  <section class="var" id="w4"><div class="var-h"><b>Вид 4</b><h2>Сравнение</h2></div><p>Окно почти на весь экран, по смыслу как пример, который нравится клиенту, но в стиле приложения: таблица отличий с залитой колонкой, карточки срока с экономией в рублях, автопродление переключателем.</p><div class="row" id="q4"></div></section>
-  <section class="var" id="w5"><div class="var-h"><b>Вид 5</b><h2>По разделам</h2></div><p>Что входит, разложено по разделам: тренировки, питание, прогресс, поддержка. Три тарифа рядом, колонка текущего подсвечена его цветом.</p><div class="row" id="q5"></div></section>
-  <section class="var" id="w6"><div class="var-h"><b>Вид 6</b><h2>Что вы получите</h2></div><p>Сравнение словами, а не только галочками: что именно человек получает в своем тарифе и чем он отличается от соседнего.</p><div class="row" id="q6"></div></section>
-</div>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ice" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.013 0.02" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="1.5" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
-<div class="ov" id="ov" hidden>
-  <div class="ov-bar"><span>Вид окна</span><button data-kind="1" class="on">1 · Бенто</button><button data-kind="2">2 · Лед</button><button data-kind="3">3 · Списком</button><button data-kind="4">4 · Сравнение</button><button data-kind="5">5 · По разделам</button><button data-kind="6">6 · Что получите</button><button class="x" data-close>Закрыть</button></div>
-  <div class="ov-body" id="ovb"></div>
+  <div class="grid" id="g"></div>
 </div>
 
 <script>
 (function () {
   'use strict';
   const I = {
-    x: '<path d="M4 4l8 8M12 4 4 12"/>', arr: '<path d="M3 8h10M9 4l4 4-4 4"/>', chev: '<path d="M6 3.5 10.5 8 6 12.5"/>', back: '<path d="M10 3 5 8l5 5"/>',
+    back: '<path d="M10 3 5 8l5 5"/>', arr: '<path d="M3 8h10M9 4l4 4-4 4"/>',
     dumb: '<path d="M2 6v4M4.5 4.5v7M11.5 4.5v7M14 6v4M4.5 8h7"/>', food: '<path d="M5 2v5a2 2 0 0 0 4 0V2M7 9v5M12 2c-1.5 1-2 3-2 5h2v7"/>',
-    chart: '<path d="M2.5 13.5h11M4.5 11V8M8 11V4.5M11.5 11V6.5"/>', moon: '<path d="M13 9.6A5.6 5.6 0 1 1 6.4 3a4.6 4.6 0 0 0 6.6 6.6z"/>',
+    chart: '<path d="M2.5 13.5h11M4.5 11V8M8 11V4.5M11.5 11V6.5"/>',
     chat: '<path d="M3 3.5h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H7.5L4.5 14v-2.5H3a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z"/>',
     eye: '<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/>',
     target: '<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="3"/><circle cx="8" cy="8" r=".5"/>',
     user: '<circle cx="8" cy="5.5" r="2.6"/><path d="M3 14c.6-2.6 2.6-4 5-4s4.4 1.4 5 4"/>',
-    alt: '<path d="M3 5h9l-2.5-2.5M13 11H4l2.5 2.5"/>', spark: '<path d="M8 1.5 9.5 6.5 14.5 8 9.5 9.5 8 14.5 6.5 9.5 1.5 8 6.5 6.5z"/>',
-    crown: '<path d="M2.5 5 5 8.5l3-5 3 5L13.5 5l-1 7.5h-9z"/>', bolt: '<path d="M9 1.5 3.5 9H8l-1 5.5L12.5 7H8z"/>',
-    flame: '<path d="M8 14.5c2.8 0 4.5-1.9 4.5-4.4 0-2.4-1.6-3.6-2.4-5.6-.4 1.4-1.1 2-1.9 2.4C8.3 5 7.3 3 5.8 1.5c.1 2.6-2.3 4.5-2.3 7.7 0 3 1.8 5.3 4.5 5.3z"/>',
-    play: '<path d="M5.5 3.5v9l7-4.5z"/>', cal: '<rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/>',
-    card: '<rect x="1.8" y="3.5" width="12.4" height="9" rx="2"/><path d="M1.8 6.5h12.4M4.5 10h3"/>'
+    lock: '<rect x="3.5" y="7" width="9" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/>', play: '<path d="M5.5 3.5v9l7-4.5z"/>',
+    note: '<rect x="3" y="2" width="10" height="12" rx="2"/><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"/>', cam: '<rect x="2" y="4.5" width="12" height="9" rx="2"/><path d="M6 4.5 7 2.5h2l1 2"/><circle cx="8" cy="9" r="2.2"/>',
+    moon: '<path d="M13 9.6A5.6 5.6 0 1 1 6.4 3a4.6 4.6 0 0 0 6.6 6.6z"/>', cal: '<rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/>',
+    alt: '<path d="M3 5h9l-2.5-2.5M13 11H4l2.5 2.5"/>', spark: '<path d="M8 1.5 9.5 6.5 14.5 8 9.5 9.5 8 14.5 6.5 9.5 1.5 8 6.5 6.5z"/>'
   };
-  const RGB = { g: '47,214,123', y: '255,181,31', o: '255,106,31', sky: '76,185,255', pink: '255,94,142', vio: '160,124,255', teal: '46,211,192', w: '255,255,255' };
-  const INK = { g: '#032611', y: '#2B1A00', o: '#2B0D00' };
-
-  /* ---------- данные из текущих экранов приложения ---------- */
+  const RGB = { g: '47,214,123', y: '255,181,31', o: '227,123,0', sky: '76,185,255', pink: '255,94,142', vio: '160,124,255', teal: '46,211,192', w: '255,255,255' };
+  const INK = { g: '#032611', y: '#2B1A00', o: '#2A1500' };
   const PL = {
-    base: { k: 'base', name: 'Базовая', full: 'Подписка Базовая', kick: 'Подписка', c: 'g', a: 'sky', m: 1190, y: 5990, img: 'pw-base', pos: '60% 66%', p6: '62% 88%', bz: 'auto 130%', bp: '60% 75%',
-      short: 'Все программы и функции приложения', chips: ['Все программы', 'Питание и ИИ', 'Прогресс'],
-      lead: 'Все программы тренировок, питание с ИИ-нутрициологом и аналитика тела' },
-    pro: { k: 'pro', name: 'PRO', full: 'Подписка PRO', kick: 'Подписка', c: 'y', a: 'o', m: 2490, y: 12490, img: 'pw-pro', pos: '55% 68%', p6: '55% 86%', bz: 'auto 130%', bp: '52% 75%',
-      short: 'Всё из Базовой и куратор в чате', chips: ['Все функции', 'Куратор', 'Техника'], ch1: ['Все функции', ['Куратор', 'Техника']],
-      lead: 'Всё из Базовой, плюс куратор в чате, проверка техники и коррекция КБЖУ' },
-    ind: { k: 'ind', name: 'Индивидуальная', full: 'Индивидуальная программа', kick: 'Программа', c: 'o', a: 'pink', img: 'pw-ind', pos: '50% 35%', p6: '50% 30%', bz: 'cover', bp: '50% 30%',
-      /* в Бенто кадр шире: фото прижато к верху, низ плавно уходит в темный фон под стикером */
-      b1: 'background-image:url(img/pw-ind.jpg);background-size:auto 90%;background-position:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 68%,transparent 90%);mask-image:linear-gradient(180deg,#000 68%,transparent 90%)',
-      short: 'План на 8 недель от тренера Артёма', chips: ['8 недель', 'Сопровождение', 'Все функции'],
-      lead: 'Программа под ваши цели и возможности с сопровождением тренера' }
+    base: { k: 'base', name: 'Базовая', full: 'Подписка Базовая', kick: 'Подписка', img: 'pw-base', ph: '60% 86%', c: 'g', m: 1190, y: 5990, lead: 'Все программы тренировок, питание с ИИ-нутрициологом и аналитика тела' },
+    pro: { k: 'pro', name: 'PRO', full: 'Подписка PRO', kick: 'Подписка', img: 'pw-pro', ph: '55% 84%', c: 'y', m: 2490, y: 12490, lead: 'Всё из Базовой, плюс куратор в чате, проверка техники и коррекция КБЖУ' },
+    ind: { k: 'ind', name: 'Индивидуальная', full: 'Индивидуальная программа', kick: 'Программа', img: 'pw-ind', ph: '50% 30%', c: 'o', lead: 'Программа под ваши цели и возможности с сопровождением тренера' }
   };
   const ORDER = ['base', 'pro', 'ind'];
-  const MARK = { base: 'bolt', pro: 'crown', ind: 'user' };
-  const CATS = [
-    { t: 'Тренировки', c: 'sky', ic: 'dumb', it: ['Все программы для зала и дома', 'Обучение и лайфхаки', 'Видео упражнений и замена в 1 клик', 'Дневник тренировок'] },
-    { t: 'Питание', c: 'pink', ic: 'food', it: ['ИИ-нутрициолог и расчет КБЖУ', 'Дневник питания: фото, голос, штрихкоды', 'Автопересчет КБЖУ', 'Рецепты и меню со списком покупок'] },
-    { t: 'Прогресс', c: 'vio', ic: 'chart', it: ['Аналитика тела: TDEE, BMR, % жира и мышц', 'Еженедельные замеры и фотоконтроль'] },
-    { t: 'Забота', c: 'teal', ic: 'moon', it: ['Сон и тренировки под женский цикл', 'Тон уведомлений: жесткий или бережный'] }
-  ];
-  const PROX = [['Куратор в чате', 'поддержка в чате приложения', 'chat'], ['Проверка техники', 'постановка и разбор упражнений', 'eye'], ['Коррекция КБЖУ', 'куратор поправит план питания', 'target']];
-  const STEPS = ['Покупка', 'Опрос', 'Чат с Артёмом', 'Программа'];
-  const SC = ['o', 'sky', 'pink', 'vio'];
-  const CMPD = [['Программы и видео', 1, 1], ['Питание и ИИ-нутрициолог', 1, 1], ['Аналитика и замеры', 1, 1], ['Чат с куратором', 0, 1], ['Проверка техники', 0, 1], ['Коррекция КБЖУ', 0, 1]];
-  const CMPI = [['План под ваши цели', 0, 1], ['Учет возможностей и ограничений', 0, 1], ['Личный чат с Артёмом', 0, 1], ['Корректировки программы', 0, 1], ['Функции приложения', 1, 1]];
+  const SHORT = { base: 'Базовая', pro: 'PRO', ind: 'Индивид.' };
   const IND_PRICE = 4990, IND_W = Math.round(IND_PRICE / 8);
 
-  /* ---------- помощники ---------- */
-  const rub = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
-  const ic = (n, c) => `<svg class="ic${c ? ' ' + c : ''}" viewBox="0 0 16 16" aria-hidden="true">${I[n]}</svg>`;
-  const ck = () => '<svg class="ck" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg>';
-  const cr = c => `--cr:${RGB[c]}`;
-  const sty = p => `--pc:rgb(${RGB[p.c]});--pr:${RGB[p.c]};--pk:${INK[p.c]};--ar:${RGB[p.a]}`;
-  const nums = p => ({ mw: Math.round(p.m / 4.345), yw: Math.round(p.y / 52.14), ym: Math.round(p.y / 12), full: p.m * 12, sv: p.m * 12 - p.y, pct: Math.round((1 - p.y / (p.m * 12)) * 100) });
-  const price = k => k === 'ind' ? rub(IND_PRICE) : 'от ' + rub(nums(PL[k]).ym);
-  const priceSub = k => k === 'ind' ? 'разово, 8 недель' : 'в месяц при оплате за год';
-  const unit = k => k === 'ind' ? 'разово' : 'в месяц';
-
-  /* ===================== Блок 1. Страницы магазина ===================== */
-  const ph = p => `background-image:url(img/${p.img}.jpg);background-position:${p.pos}`;
-  /* для узких и квадратных фото: кадрируем ближе к людям */
-  const phz = p => `background-image:url(img/${p.img}.jpg);background-size:${p.bz};background-position:${p.bp}`;
-  const stHead = () => `<div class="st-h"><span class="ib">${ic('back')}</span><b>Магазин</b><span class="st-sp"></span></div>`;
-  const stFoot = () => '<div class="st-ft">Восстановить покупки</div>';
-  const stTitle = hint => `<h3 class="st-t">Подписки и программы</h3><p class="st-l">${hint}</p>`;
-
-  function s1() {
-    const NS = { base: 22, pro: 28, ind: 14 };
-    const card = k => {
-      const p = PL[k];
-      return `<button class="s1-c" data-go="${k}" style="${sty(p)}"><span class="s1-tx"><span class="s1-k">${p.kick}</span><b style="font-size:${NS[k]}px">${p.name}</b><span class="s1-d">${p.short}</span>` +
-        `<span class="s1-ch">${(p.ch1 || p.chips).map(c => Array.isArray(c) ? `<span class="s1-row">${c.map(x => `<i>${x}</i>`).join('')}</span>` : `<i>${c}</i>`).join('')}</span><span class="s1-pr"><span class="num">${price(k)}</span><small>${priceSub(k)}</small></span></span>` +
-        `<span class="s1-ph"><i style="${p.b1 || phz(p)}"></i><em>${k === 'ind' ? ic('spark') + 'Для вас' : ic('flame') + '−' + nums(p).pct + '%'}</em></span></button>`;
-    };
-    return `<div class="st">${stHead()}${stTitle('Нажмите на тариф, чтобы посмотреть условия')}${['ind', 'pro', 'base'].map(card).join('')}${stFoot()}</div>`;
-  }
-
-  function s3() {
-    const NS = { base: 30, pro: 36, ind: 22 };
-    const cov = k => {
-      const p = PL[k];
-      return `<button class="s3-c" data-go="${k}" style="${sty(p)}"><span class="l s3-img" style="${ph(p)}"></span><span class="l s3-tint"></span><span class="l s3-dots"></span><span class="l s3-fade"></span>` +
-        `<span class="s3-pr"><span class="num">${price(k)}</span><small>${unit(k)}</small></span><span class="s3-in"><span class="chip">${p.kick}</span><b style="font-size:${NS[k]}px">${p.name}</b><small>${p.short}</small></span></button>`;
-    };
-    return `<div class="st">${stHead()}${stTitle('Нажмите на тариф, чтобы посмотреть условия')}${['ind', 'pro', 'base'].map(cov).join('')}${stFoot()}</div>`;
-  }
-
-  function s6(kind) {
-    const card = k => {
-      const p = PL[k];
-      const top = `<span class="s6-top"><span class="g"><b>${p.full}</b><small>${p.short}</small></span><span class="r"><span class="num">${price(k)}</span><small>${unit(k)}</small></span></span>`;
-      const ch = `<span class="s6-ch">${p.chips.map(c => `<span>${ck()}${c}</span>`).join('')}</span>`;
-      const go = `<span class="s6-go">Посмотреть условия${ic('arr')}</span>`;
-      /* в 3.1 текст внизу, поэтому людей поднимаем в верх карточки */
-      const bg = `<span class="s6-bg" style="${kind === 'b' ? ph(p) : `background-image:url(img/${p.img}.jpg);background-position:${p.p6}`}"></span>`;
-      if (kind === 'a') return `<button class="s6-c s6a" data-go="${k}" style="${sty(p)}">${bg}<span class="s6-in">${top}${ch}${go}</span></button>`;
-      return `<button class="s6-c s6b" data-go="${k}" style="${sty(p)}">${bg}<span class="s6-in"><span class="s6-tag">${p.kick}</span><b class="s6-n">${p.full}</b><small class="s6-s">${p.short}</small><span class="s6-p"><span class="num">${price(k)}</span>${unit(k)}</span>${ch}${go}</span></button>`;
-    };
-    return `<div class="st">${stHead()}${stTitle('Нажмите на карточку, чтобы посмотреть условия')}${['ind', 'pro', 'base'].map(card).join('')}${stFoot()}</div>`;
-  }
-
-  /* ===================== Блок 2. Окна условий ===================== */
-  const bar = () => `<div class="bar"><button class="ib" aria-label="Закрыть">${ic('x')}</button><button class="pill">Восстановить</button></div>`;
-  const tgl = () => '<button class="tgr" data-tg><span class="tx"><b>Автопродление</b><small>Только для карт банков РФ</small></span><span class="sw"></span></button>';
-  const links = () => '<div class="lnk"><span>Условия</span><span>Конфиденциальность</span></div>';
-  const buy = cls => `<div class="buy"><button class="cta ${cls || ''}"><span data-ct></span><span class="ca">${ic('arr')}</span></button><p class="fine" data-terms></p>${links()}</div>`;
-  const buyInd = cls => `<div class="buy"><button class="cta ${cls || ''}"><span>Оформить за ${rub(IND_PRICE)}</span><span class="ca">${ic('arr')}</span></button><p class="fine">Разовый платеж, без автопродления. Активировать программу можно в течение 3 месяцев.</p>${links()}</div>`;
-  const pay = () => `<div class="pay"><div><span class="num">${rub(IND_PRICE)}</span><small>разовый платеж</small></div><div class="r"><b>${rub(IND_W)}</b><small>в неделю</small></div></div>`;
-  const steps4 = () => `<div class="steps4">${STEPS.map((x, i) => `<div style="${cr(SC[i])}"><span>${i + 1}</span>${x}</div>`).join('')}</div>`;
-  const peek = p => `<div class="df-peek" aria-hidden="true"><span class="ib">${ic('back')}</span><b>Магазин</b><span class="df-blk"></span><span class="df-blk s"></span><span class="df-blk s"></span></div>`;
-  const frame = (p, cls, inner) => `<div class="df ${cls}" style="${sty(p)}">${peek(p)}${inner}</div>`;
-  const open = (p, cls) => `<div class="dl ${cls}" data-k="${p.k}" data-sel="y" data-auto="0" style="${sty(p)}">`;
-  /* вид 1: бенто «что входит» — у каждой функции свой цвет и мини-картинка */
-  const tile = (c, w, icn, t, sub, extra) => `<div class="t${w ? ' w' : ''}" style="${cr(c)}"><div class="th"><i>${ic(icn)}</i><div><b>${t}</b>${sub ? `<small>${sub}</small>` : ''}</div></div>${extra || ''}</div>`;
-  const tchips = (list, dots) => `<div class="tc">${list.map(x => dots ? `<span style="${cr(x[1])}"><em></em>${x[0]}</span>` : `<span>${x}</span>`).join('')}</div>`;
-  const mBars = () => `<div class="mb">${[40, 55, 48, 66, 74, 90].map(h => `<i style="height:${h}%"></i>`).join('')}</div>`;
-  const mTone = () => '<div class="mt"><span>Жесткий</span><span class="on">Бережный</span></div>';
-  const mChat = () => '<div class="mc"><em>Проверьте присед</em><em class="me">Колени над стопой, остальное отлично</em></div>';
-  const mVid = () => `<div class="mv"><span>${ic('play', 'f')}</span><i><b style="width:62%"></b></i></div>`;
-  const mMacro = () => `<div class="mm"><div class="mmb">${[[26, 'sky'], [29, 'pink'], [45, 'y']].map(x => `<i style="flex:${x[0]};background:rgb(${RGB[x[1]]})"></i>`).join('')}</div><div class="lg">${[['Белки 120 г', 'sky'], ['Жиры 60 г', 'pink'], ['Углеводы 210 г', 'y']].map(x => `<span><em style="background:rgb(${RGB[x[1]]})"></em>${x[0]}</span>`).join('')}</div></div>`;
-  const B1 = {
-    base: () => tile('sky', 1, 'dumb', 'Тренировки', 'зал и дом, все уровни, фулбади и сплит', tchips(['Все программы', 'Обучение', 'Видео и замена', 'Дневник'])) +
-      tile('pink', 1, 'food', 'Питание', 'ИИ-нутрициолог и персональный расчет КБЖУ', tchips(['Фото, голос, штрихкод', 'Автопересчет', 'Рецепты и покупки'])) +
-      tile('vio', 0, 'chart', 'Прогресс', 'TDEE, BMR, % жира, замеры', mBars()) +
-      tile('teal', 0, 'moon', 'Забота', 'сон, цикл и тон уведомлений', mTone()),
-    pro: () => tile('w', 1, 'spark', 'Всё из Базовой', '12 функций приложения', tchips(CATS.map(c => [c.t, c.c]), 1)) +
-      tile('sky', 0, 'chat', 'Куратор в чате', 'поддержка в приложении', mChat()) +
-      tile('pink', 0, 'eye', 'Проверка техники', 'разбор по видео', mVid()) +
-      tile('vio', 1, 'target', 'Коррекция КБЖУ', 'куратор поправит план питания', mMacro()),
-    ind: () => `<div class="t w tr" style="${cr('o')}"><span class="av">АП</span><div><b>Артём Пчельников</b><small>Тренер. Составит план под ваши цели и ограничения и будет на связи 8 недель</small></div></div>` +
-      `<div class="t big" style="${cr('o')}"><b class="n">8</b><small>недель по индивидуальному плану</small></div>` +
-      `<div class="t big" style="${cr('sky')}"><b class="n">3</b><small>месяца, чтобы активировать программу</small></div>` +
-      `<div class="t w" style="${cr('w')}"><div class="th"><i>${ic('cal')}</i><div><b>Как это работает</b></div></div><div class="tl">${STEPS.map((x, i) => `<span style="${cr(SC[i])}"><em>${i + 1}</em>${x}</span>`).join('')}</div></div>` +
-      tile('vio', 1, 'spark', 'Все функции приложения', 'кроме программ тренировок; программу можно корректировать по ходу')
-  };
-  const cmpTable = (rows, cols, hi) => `<div class="tb"><table><tr><th>Возможности</th>${cols.map((c, i) => `<th class="c${i === hi ? ' hl' : ''}">${c}</th>`).join('')}</tr>` +
-    rows.map(r => `<tr><td>${r[0]}</td>${[r[1], r[2]].map((v, i) => `<td class="c${i === hi ? ' hl' : ''}">${v ? `<span class="cm${i === hi ? ' h' : ''}">${ck()}</span>` : '<span class="dash"></span>'}</td>`).join('')}</tr>`).join('') + '</table></div>';
-  function plist(p, plain) {
-    const n = nums(p);
-    return '<div class="pl">' +
-      `<button data-per="y"><span class="bdg">Выгоднее всего · −${n.pct}%</span><span class="rd"></span><span class="g"><b>12 месяцев</b><small>${rub(n.ym)} в месяц${plain ? `, экономия ${rub(n.sv)}` : ` · <em class="sv">экономия ${rub(n.sv)}</em>`}</small></span><span class="r"><b>${rub(p.y)}</b><s>${rub(n.full)}</s></span></button>` +
-      `<button data-per="ma"><span class="rd"></span><span class="g"><b>Каждый месяц</b><small>Автопродление, только для карт банков РФ</small></span><span class="r"><b>${rub(p.m)}</b><small>в месяц</small></span></button>` +
-      `<button data-per="m"><span class="rd"></span><span class="g"><b>1 месяц</b><small>Разовый платеж, без автопродления</small></span><span class="r"><b>${rub(p.m)}</b></span></button></div>`;
-  }
-  function p2(p) {
-    const n = nums(p);
-    return `<div class="p2"><button data-per="m"><span class="dot">${ck()}</span><span class="t">1 месяц</span><span class="v">${rub(p.m)}</span><span class="w">${rub(n.mw)} в неделю</span></button>` +
-      `<button data-per="y"><span class="rb">Экономия ${rub(n.sv)}</span><span class="dot">${ck()}</span><span class="t">12 месяцев</span><span class="v">${rub(p.y)}</span><span class="w">${rub(n.yw)} в неделю</span><s>${rub(n.full)}</s></button></div>`;
-  }
-  function d1(p, ice) {
-    const K = p.k;
-    let s = open(p, ice ? 'dd1 icy' : 'dd1') + '<span class="grab"></span>' +
-      `<div class="dh"><span class="dh-i">${ic(MARK[K])}</span><div><b>${p.full}</b><small>${{ base: '12 функций приложения', pro: 'всё из Базовой и куратор', ind: '8 недель с тренером' }[K]}</small></div><button class="ib" aria-label="Закрыть">${ic('x')}</button></div>` +
-      `<div class="b1${ice ? ' ice' : ''}">${B1[K]()}</div>`;
-    if (K === 'ind') s += pay() + buyInd();
-    else s += `<div class="dsh">Вариант оплаты</div>${plist(p)}` + buy();
-    return frame(p, 'end', s + '</div>');
-  }
-  /* вид 2: прежняя шторка — что входит строками по разделам */
-  const PTS = {
-    base: CATS.map(c => [c.t, c.it.join(', '), c.ic, c.c]),
-    /* PRO: у каждой строки свой цвет, как у разделов Базовой; «Всё из Базовой» — в зеленом цвете Базовой */
-    pro: [['Всё из Базовой', 'программы, питание с ИИ, аналитика тела, замеры', 'spark', 'g']].concat(PROX.map((x, i) => [x[0], x[1], x[2], ['sky', 'pink', 'vio'][i]])),
-    ind: [['Артём Пчельников', 'тренер, ведет вас 8 недель', 'user', 'o'], ['Индивидуальный план', 'с учетом целей, возможностей и ограничений', 'target', 'sky'], ['Корректировки', 'программу можно менять по ходу', 'alt', 'pink'], ['Все функции приложения', 'кроме программ тренировок', 'spark', 'vio']]
-  };
-  const pts = k => `<div class="dpt">${PTS[k].map(x => `<div style="${cr(x[3])}"><i>${ic(x[2])}</i><p>${x[0]}<small>${x[1]}</small></p></div>`).join('')}</div>`;
-  function d1list(p) {
-    const K = p.k;
-    let s = open(p, 'dd1 old') + '<span class="grab"></span>' +
-      `<div class="dh"><span class="dh-i">${ic(MARK[K])}</span><div><b>${p.full}</b><small>${{ base: '12 функций приложения', pro: 'всё из Базовой и куратор', ind: '8 недель с тренером' }[K]}</small></div><button class="ib" aria-label="Закрыть">${ic('x')}</button></div>` + pts(K);
-    if (K === 'ind') s += steps4() + pay() + buyInd();
-    else s += `<div class="dsh">Вариант оплаты</div>${plist(p, 1)}` + buy();
-    return frame(p, 'end', s + '</div>');
-  }
-  function d2(p) {
-    const K = p.k, H = { base: ['Начните', 'с Базовой'], pro: ['Больше пользы', 'с PRO'], ind: ['Своя программа', 'с тренером'] }[K];
-    let s = open(p, 'dd2') + bar() + `<span class="tag"><i></i>${p.full}</span><h3 class="hd">${H[0]} <mark>${H[1]}</mark></h3><p class="ld">${p.lead}</p>` +
-      cmpTable(K === 'ind' ? CMPI : CMPD, K === 'ind' ? ['Готовые', 'Своя'] : ['Базовая', 'PRO'], K === 'base' ? 0 : 1);
-    if (K === 'ind') s += pay() + buyInd('wh');
-    else s += `<div class="sh" style="margin-top:26px"><b>Срок подписки</b><span>экономия до ${nums(p).pct}%</span></div>${p2(p)}<div style="margin-top:10px">${tgl()}</div>` + buy('wh');
-    return frame(p, 'end', s + '</div>');
-  }
-  /* вид 4: что входит по разделам, три тарифа рядом, колонка текущего подсвечена */
+  /* данные — те же, что в окнах 4, 5, 6 */
+  const CMPD = [['Программы и видео', 1, 1], ['Питание и ИИ-нутрициолог', 1, 1], ['Аналитика и замеры', 1, 1], ['Чат с куратором', 0, 1], ['Проверка техники', 0, 1], ['Коррекция КБЖУ', 0, 1]];
+  const CMPI = [['План под ваши цели', 0, 1], ['Учет возможностей и ограничений', 0, 1], ['Личный чат с Артёмом', 0, 1], ['Корректировки программы', 0, 1], ['Функции приложения', 1, 1]];
+  const H4 = { base: ['Начните', 'с Базовой'], pro: ['Больше пользы', 'с PRO'], ind: ['Своя программа', 'с тренером'] };
   const GRP = [
     { t: 'Тренировки', c: 'sky', ic: 'dumb', r: [['Готовые программы для зала и дома', 1, 1, 0], ['Индивидуальный план', 0, 0, 1], ['Видео и замена упражнений', 1, 1, 1], ['Дневник тренировок', 1, 1, 1]] },
     { t: 'Питание', c: 'pink', ic: 'food', r: [['ИИ-нутрициолог и КБЖУ', 1, 1, 1], ['Дневник питания и рецепты', 1, 1, 1], ['Коррекция КБЖУ куратором', 0, 1, 0]] },
     { t: 'Прогресс', c: 'vio', ic: 'chart', r: [['Аналитика тела и замеры', 1, 1, 1], ['Сон и женский цикл', 1, 1, 1]] },
     { t: 'Поддержка', c: 'teal', ic: 'chat', r: [['Чат с куратором', 0, 1, 0], ['Проверка техники', 0, 1, 0], ['Тренер Артём, 8 недель', 0, 0, 1]] }
   ];
-  const HEAD = { base: ['Что входит', 'в Базовую'], pro: ['Что входит', 'в PRO'], ind: ['Что входит', 'в программу'] };
-  function d4(p) {
-    const K = p.k, L = { base: 'Баз.', pro: 'PRO', ind: 'Инд.' };
-    const cc = k => `--cc:${RGB[PL[k].c]}`, on = k => k === K ? ' on' : '';
-    let t = `<div class="tb3"><table><tr><th>Возможности</th>${ORDER.map(k => `<th class="c${on(k)}" style="${cc(k)}"><span>${L[k]}</span></th>`).join('')}</tr>`;
-    GRP.forEach(g => {
-      t += `<tr class="grp" style="--gc:${RGB[g.c]}"><td><b><i>${ic(g.ic)}</i>${g.t}</b></td>${ORDER.map(k => `<td class="c${on(k)}" style="${cc(k)}"></td>`).join('')}</tr>`;
-      t += g.r.map(r => `<tr><td>${r[0]}</td>${ORDER.map((k, i) => `<td class="c${on(k)}" style="${cc(k)}">${r[i + 1] ? `<span class="ok">${ck()}</span>` : '<span class="dash"></span>'}</td>`).join('')}</tr>`).join('');
-    });
-    t += '</table></div>';
-    let s = open(p, 'dd4') + bar() + `<span class="tag"><i></i>${p.full}</span><h3 class="hd">${HEAD[K][0]} <mark>${HEAD[K][1]}</mark></h3>` + t;
-    if (K === 'ind') s += pay() + buyInd('wh');
-    else s += `<div class="sh" style="margin-top:26px"><b>Срок подписки</b><span>экономия до ${nums(p).pct}%</span></div><div class="seg2"><button data-per="m">1 месяц</button><button data-per="y">12 месяцев<em>−${nums(p).pct}%</em></button></div>` +
-      `<div class="v4p"><b class="num" data-big></b><span data-bigs></span></div>${tgl()}` + buy('wh');
-    return frame(p, 'end', s + '</div>');
-  }
-
-  /* вид 5: что вы получите — значения словами, а не только галочки */
+  const H5 = { base: ['Что входит', 'в Базовую'], pro: ['Что входит', 'в PRO'], ind: ['Что входит', 'в программу'] };
   const VAL = {
     sub: { cols: ['Базовая', 'PRO'], rows: [
       ['dumb', 'sky', 'Тренировки', 'все программы', 'все программы'],
@@ -620,90 +316,191 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
       ['alt', 'vio', 'Корректировки', '—', 'по ходу программы'],
       ['spark', 'o', 'Приложение', 'по подписке', 'все функции, кроме программ']] }
   };
-  const HEAD5 = { base: ['С Базовой', 'вы получите'], pro: ['С PRO', 'вы получите'], ind: ['С программой', 'вы получите'] };
-  function d5(p) {
+  const H6 = { base: ['С Базовой', 'вы получите'], pro: ['С PRO', 'вы получите'], ind: ['С программой', 'вы получите'] };
+
+  /* ---------- помощники ---------- */
+  const rub = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+  const ic = (n, c) => `<svg class="ic${c ? ' ' + c : ''}" viewBox="0 0 16 16" aria-hidden="true">${I[n]}</svg>`;
+  const ck = () => '<svg class="ck" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg>';
+  const cr = c => `--cr:${RGB[c]}`;
+  const sty = p => `--pc:rgb(${RGB[p.c]});--pr:${RGB[p.c]};--pk:${INK[p.c]}`;
+  const nums = p => ({ mw: Math.round(p.m / 4.345), yw: Math.round(p.y / 52.14), ym: Math.round(p.y / 12), full: p.m * 12, sv: p.m * 12 - p.y, pct: Math.round((1 - p.y / (p.m * 12)) * 100) });
+  const tgl = () => '<button class="tgr" data-tg><span class="tx"><b>Автопродление</b><small>Только для карт банков РФ</small></span><span class="sw"></span></button>';
+  const links = () => '<div class="lnk"><span>Условия</span><span>Конфиденциальность</span></div>';
+  const buy = () => `<div class="buy"><button class="cta"><span data-ct></span><span class="ca">${ic('arr')}</span></button><p class="fine" data-terms></p>${links()}</div>`;
+  const buyInd = () => `<div class="buy"><button class="cta"><span>Оформить за ${rub(IND_PRICE)}</span><span class="ca">${ic('arr')}</span></button><p class="fine">Разовый платеж, без автопродления. Активировать программу можно в течение 3 месяцев.</p>${links()}</div>`;
+  const pay = () => `<div class="pay"><div><span class="num">${rub(IND_PRICE)}</span><small>разовый платеж</small></div><div class="r"><b>${rub(IND_W)}</b><small>в неделю</small></div></div>`;
+  function p2(p) {
+    const n = nums(p);
+    return `<div class="p2"><button data-per="m"><span class="dot">${ck()}</span><span class="t">1 месяц</span><span class="v">${rub(p.m)}</span><span class="w">${rub(n.mw)} в неделю</span></button>` +
+      `<button data-per="y"><span class="rb">Экономия ${rub(n.sv)}</span><span class="dot">${ck()}</span><span class="t">12 месяцев</span><span class="v">${rub(p.y)}</span><span class="w">${rub(n.yw)} в неделю</span><s>${rub(n.full)}</s></button></div>`;
+  }
+  /* шапка экрана и переключатель тарифов — общие для трех вариантов */
+  const price = k => k === 'ind' ? rub(IND_PRICE) : rub(nums(PL[k]).ym);
+  const head = (K, sw) => `<div class="pg-top"><span class="ib">${ic('back')}</span><b>Подписки</b><span>Восстановить</span></div>` + (
+    sw === 'cards' ? `<div class="tc3">${ORDER.map(k => `<button class="${k === K ? 'on' : ''}" data-tab="${k}" style="--cc:${RGB[PL[k].c]}"><span class="dt">${ck()}</span><b>${SHORT[k]}</b><span class="num">${price(k)}</span><small>${k === 'ind' ? 'разово' : 'в месяц'}</small></button>`).join('')}</div>`
+    : sw === 'tabs' ? `<div class="tu">${ORDER.map(k => `<button class="${k === K ? 'on' : ''}" data-tab="${k}">${PL[k].name}</button>`).join('')}</div>`
+    : `<div class="sg">${ORDER.map(k => `<button class="${k === K ? 'on' : ''}" data-tab="${k}" style="--cc:${RGB[PL[k].c]}"><i></i>${SHORT[k]}</button>`).join('')}</div>`);
+  const title = (p, H, lead) => `<span class="tag"><i></i>${p.full}</span><h3 class="hd">${H[0]} <mark>${H[1]}</mark></h3>${lead ? `<p class="ld">${p.lead}</p>` : ''}`;
+
+  /* ===================== 4 · Сравнение ===================== */
+  function v4(p) {
+    const K = p.k, rows = K === 'ind' ? CMPI : CMPD, cols = K === 'ind' ? ['Готовые', 'Своя'] : ['Базовая', 'PRO'], hi = K === 'base' ? 0 : 1;
+    let s = head(K) + title(p, H4[K], 1) +
+      `<div class="tb"><table><tr><th>Возможности</th>${cols.map((c, i) => `<th class="c${i === hi ? ' hl' : ''}">${c}</th>`).join('')}</tr>` +
+      rows.map(r => `<tr><td>${r[0]}</td>${[r[1], r[2]].map((v, i) => `<td class="c${i === hi ? ' hl' : ''}">${v ? `<span class="cm${i === hi ? ' h' : ''}">${ck()}</span>` : '<span class="dash"></span>'}</td>`).join('')}</tr>`).join('') + '</table></div>';
+    if (K === 'ind') s += pay() + buyInd();
+    else s += `<div class="sh"><b>Срок подписки</b><span>экономия до ${nums(p).pct}%</span></div>${p2(p)}<div style="margin-top:10px">${tgl()}</div>` + buy();
+    return s;
+  }
+
+  /* ===================== 5 · По разделам ===================== */
+  function v5(p) {
+    const K = p.k, L = { base: 'Баз.', pro: 'PRO', ind: 'Инд.' };
+    const cc = k => `--cc:${RGB[PL[k].c]}`, on = k => k === K ? ' on' : '';
+    let t = `<div class="tb3"><table><tr><th>Возможности</th>${ORDER.map(k => `<th class="c${on(k)}" style="${cc(k)}"><span>${L[k]}</span></th>`).join('')}</tr>`;
+    GRP.forEach(g => {
+      t += `<tr class="grp" style="--gc:${RGB[g.c]}"><td><b><i>${ic(g.ic)}</i>${g.t}</b></td>${ORDER.map(k => `<td class="c${on(k)}" style="${cc(k)}"></td>`).join('')}</tr>`;
+      t += g.r.map(r => `<tr><td>${r[0]}</td>${ORDER.map((k, i) => `<td class="c${on(k)}" style="${cc(k)}">${r[i + 1] ? `<span class="ok">${ck()}</span>` : '<span class="dash"></span>'}</td>`).join('')}</tr>`).join('');
+    });
+    t += '</table></div>';
+    let s = head(K) + title(p, H5[K]) + t;
+    if (K === 'ind') s += pay() + buyInd();
+    else s += `<div class="sh"><b>Срок подписки</b><span>экономия до ${nums(p).pct}%</span></div><div class="seg2"><button data-per="m">1 месяц</button><button data-per="y">12 месяцев<em>−${nums(p).pct}%</em></button></div>` +
+      `<div class="v4p"><b class="num" data-big></b><span data-bigs></span></div>${tgl()}` + buy();
+    return s;
+  }
+
+  /* ===================== 6 · Что вы получите ===================== */
+  function v6(p) {
     const K = p.k, v = K === 'ind' ? VAL.ind : VAL.sub, hi = K === 'base' ? 0 : 1;
     const t = `<div class="vt"><div class="vt-h"><span></span>${v.cols.map((c, i) => `<span class="${i === hi ? 'on' : ''}">${c}</span>`).join('')}</div>` +
       v.rows.map(r => `<div class="vt-r"><span class="vt-l" style="${cr(r[1])}"><i>${ic(r[0])}</i>${r[2]}</span>${[r[3], r[4]].map((x, i) => `<span class="vt-v${i === hi ? ' on' : ''}${x === '—' ? ' no' : ''}">${x}</span>`).join('')}</div>`).join('') + '</div>';
-    let s = open(p, 'dd5') + bar() + `<span class="tag"><i></i>${p.full}</span><h3 class="hd">${HEAD5[K][0]} <mark>${HEAD5[K][1]}</mark></h3><p class="ld">${p.lead}</p>` + t;
-    if (K === 'ind') s += pay() + buyInd('wh');
-    else s += `<div class="sh" style="margin-top:26px"><b>Срок подписки</b><span>экономия до ${nums(p).pct}%</span></div>${p2(p)}<div style="margin-top:10px">${tgl()}</div>` + buy('wh');
-    return frame(p, 'end', s + '</div>');
+    let s = head(K) + title(p, H6[K], 1) + t;
+    if (K === 'ind') s += pay() + buyInd();
+    else s += `<div class="sh"><b>Срок подписки</b><span>экономия до ${nums(p).pct}%</span></div>${p2(p)}<div style="margin-top:10px">${tgl()}</div>` + buy();
+    return s;
   }
-  const d1ice = p => d1(p, 1);
-  const DLG = [d1, d1ice, d1list, d2, d4, d5];
 
-  /* телефоны: экраны шириной 390px уменьшаем под экран; в рядах окон оставляем край следующего окна */
-  function fit() {
-    const w = document.documentElement.clientWidth;
-    document.documentElement.style.setProperty('--k', Math.min(1, (w - 32) / 390).toFixed(4));
-    document.documentElement.style.setProperty('--k2', Math.min(1, (w - 64) / 390).toFixed(4));
+  /* ===================== 7 · Чек-лист ===================== */
+  const ROWIC = { 'Готовые программы для зала и дома': 'dumb', 'Индивидуальный план': 'user', 'Видео и замена упражнений': 'play', 'Дневник тренировок': 'note', 'ИИ-нутрициолог и КБЖУ': 'spark', 'Дневник питания и рецепты': 'cam', 'Коррекция КБЖУ куратором': 'target', 'Аналитика тела и замеры': 'chart', 'Сон и женский цикл': 'moon', 'Чат с куратором': 'chat', 'Проверка техники': 'eye', 'Тренер Артём, 8 недель': 'user' };
+  function v7(p) {
+    const K = p.k, c = ORDER.indexOf(K);
+    const rows = GRP.flatMap(g => g.r.map(r => ({ t: r[0], c: g.c, has: r.slice(1) })));
+    const yes = rows.filter(r => r.has[c]).length;
+    const list = rows.map(r => {
+      if (r.has[c]) return `<div class="cl-r" style="${cr(r.c)}"><i>${ic(ROWIC[r.t])}</i><span>${r.t}</span><span class="ok">${ck()}</span></div>`;
+      const w = ORDER[r.has.findIndex(Boolean)];
+      return `<div class="cl-r off" style="--hc:${RGB[PL[w].c]}"><i>${ic('lock')}</i><span>${r.t}</span><span class="in">в ${SHORT[w]}</span></div>`;
+    }).join('');
+    let s = head(K, 'cards') + title(p, H5[K], 1) + `<div class="sh"><b>${yes} из ${rows.length}</b><span>чего нет — с замком</span></div><div class="cl">${list}</div>`;
+    if (K === 'ind') s += pay() + buyInd();
+    else s += `<div class="sh"><b>Срок подписки</b><span>экономия до ${nums(p).pct}%</span></div>${p2(p)}<div style="margin-top:10px">${tgl()}</div>` + buy();
+    return s;
   }
-  fit();
-  addEventListener('resize', fit);
 
-  /* ---------- сборка ---------- */
-  const item = (id, n, t, d, html) => `<div class="item"${id ? ` id="${id}"` : ''}><div class="item-h"><b>${n}</b><h3>${t}</h3></div><p>${d}</p>${html}</div>`;
-  document.getElementById('g1').innerHTML =
-    item('v1', '01', 'Бенто', 'Яркие карточки в цвете тарифа с большим фото и стикером выгоды.', s1()) +
-    item('v2', '02', 'Обложка', 'Каждый тариф как обложка: фото с легким оттенком тарифа, цена на ледяной плашке.', s3()) +
-    item('v3', '03', 'Фото, затемнение снизу', 'Фото на всю карточку, люди сверху, текст и метки внизу на темном переходе.', s6('a')) +
-    item('v4', '04', 'Фото, затемнение слева', 'Фото на всю карточку, текст колонкой слева, люди справа.', s6('b'));
-  DLG.forEach((f, i) => {
-    document.getElementById('q' + (i + 1)).innerHTML = ORDER.map(k => `<div class="col"><span>Окно · ${PL[k].full}</span>${f(PL[k])}</div>`).join('');
-  });
+  /* ===================== 8 · Вкладки с фото ===================== */
+  const VALS = {
+    base: [['dumb', 'sky', 'Тренировки', 'все программы для зала и дома'], ['eye', 'pink', 'Техника', 'видео упражнений и обучение'], ['food', 'teal', 'Питание', 'ИИ-нутрициолог, дневник, рецепты'], ['target', 'vio', 'КБЖУ', 'автопересчет под вес, замеры и шаги'], ['chat', 'o', 'Поддержка', 'не входит, есть в PRO', 1]],
+    pro: [['dumb', 'sky', 'Тренировки', 'все программы для зала и дома'], ['eye', 'pink', 'Техника', 'видео и обучение', '+ проверка куратором'], ['food', 'teal', 'Питание', 'ИИ-нутрициолог, дневник, рецепты'], ['target', 'vio', 'КБЖУ', 'автопересчет', '+ коррекция куратором'], ['chat', 'o', 'Поддержка', 'куратор в чате приложения']],
+    ind: [['user', 'sky', 'План', 'индивидуальный, на 8 недель'], ['target', 'pink', 'Под вас', 'учтем цели, возможности и ограничения'], ['chat', 'teal', 'Тренер', 'Артём Пчельников, личный чат'], ['alt', 'vio', 'Корректировки', 'программу можно менять по ходу'], ['spark', 'o', 'Приложение', 'все функции, кроме программ тренировок']]
+  };
+  function v8(p) {
+    const K = p.k, NS = { base: 32, pro: 40, ind: 24 };
+    const list = VALS[K].map(r => `<div class="vl-r${r[4] === 1 ? ' off' : ''}" style="${cr(r[1])}"><i>${ic(r[0])}</i><div><b>${r[2]}</b><span>${r[3]}${typeof r[4] === 'string' ? ` <em class="plus">${r[4]}</em>` : ''}</span></div></div>`).join('');
+    let s = head(K, 'tabs') + `<div class="h3c" style="background-image:url(img/${p.img}.jpg);background-position:${p.ph}"><div class="in"><span class="tg">${p.kick}</span><span class="nm" style="font-size:${NS[K]}px">${p.name}</span><p>${p.lead}</p></div></div>` +
+      `<div class="sh" style="margin-top:18px"><b>Что вы получите</b><span>${K === 'ind' ? rub(IND_PRICE) : 'от ' + price(K) + ' в месяц'}</span></div><div class="vl">${list}</div>`;
+    if (K === 'ind') s += pay() + buyInd();
+    else s += `<div class="sh"><b>Срок подписки</b></div><div class="pb"><div class="seg2"><button data-per="m">1 месяц</button><button data-per="y">12 месяцев<em>−${nums(p).pct}%</em></button></div><div class="v4p"><b class="num" data-big></b><span data-bigs></span></div>${tgl()}${buy()}</div>`;
+    return s;
+  }
 
-  /* ---------- срок, автопродление, итог ---------- */
+  /* ===================== 9 · Бенто ===================== */
+  const CATS = [['Тренировки', 'sky'], ['Питание', 'pink'], ['Прогресс', 'vio'], ['Забота', 'teal']];
+  const STEPS = ['Покупка', 'Опрос', 'Чат с Артёмом', 'Программа'], SC = ['o', 'sky', 'pink', 'vio'];
+  const tile = (c, w, icn, t, sub, extra) => `<div class="t${w ? ' w' : ''}" style="${cr(c)}"><div class="th"><i>${ic(icn)}</i><div><b>${t}</b>${sub ? `<small>${sub}</small>` : ''}</div></div>${extra || ''}</div>`;
+  const tchips = (list, dots) => `<div class="tc">${list.map(x => dots ? `<span style="${cr(x[1])}"><em></em>${x[0]}</span>` : `<span>${x}</span>`).join('')}</div>`;
+  const mBars = () => `<div class="mb">${[40, 55, 48, 66, 74, 90].map(h => `<i style="height:${h}%"></i>`).join('')}</div>`;
+  const mTone = () => '<div class="mt"><span>Жесткий</span><span class="on">Бережный</span></div>';
+  const mChat = () => '<div class="mc"><em>Проверьте присед</em><em class="me">Колени над стопой, остальное отлично</em></div>';
+  const mVid = () => `<div class="mv"><span>${ic('play', 'f')}</span><i><b style="width:62%"></b></i></div>`;
+  const mMacro = () => `<div class="mm"><div class="mmb">${[[26, 'sky'], [29, 'pink'], [45, 'y']].map(x => `<i style="flex:${x[0]};background:rgb(${RGB[x[1]]})"></i>`).join('')}</div><div class="lg">${[['Белки 120 г', 'sky'], ['Жиры 60 г', 'pink'], ['Углеводы 210 г', 'y']].map(x => `<span><em style="background:rgb(${RGB[x[1]]})"></em>${x[0]}</span>`).join('')}</div></div>`;
+  const B1 = {
+    base: () => tile('sky', 1, 'dumb', 'Тренировки', 'зал и дом, все уровни, фулбади и сплит', tchips(['Все программы', 'Обучение', 'Видео и замена', 'Дневник'])) +
+      tile('pink', 1, 'food', 'Питание', 'ИИ-нутрициолог и персональный расчет КБЖУ', tchips(['Фото, голос, штрихкод', 'Автопересчет', 'Рецепты и покупки'])) +
+      tile('vio', 0, 'chart', 'Прогресс', 'TDEE, BMR, % жира, замеры', mBars()) +
+      tile('teal', 0, 'moon', 'Забота', 'сон, цикл и тон уведомлений', mTone()),
+    pro: () => tile('w', 1, 'spark', 'Всё из Базовой', '12 функций приложения', tchips(CATS, 1)) +
+      tile('sky', 0, 'chat', 'Куратор в чате', 'поддержка в приложении', mChat()) +
+      tile('pink', 0, 'eye', 'Проверка техники', 'разбор по видео', mVid()) +
+      tile('vio', 1, 'target', 'Коррекция КБЖУ', 'куратор поправит план питания', mMacro()),
+    ind: () => `<div class="t w tr" style="${cr('o')}"><span class="av">АП</span><div><b>Артём Пчельников</b><small>Тренер. Составит план под ваши цели и ограничения и будет на связи 8 недель</small></div></div>` +
+      `<div class="t big" style="${cr('o')}"><b class="n">8</b><small>недель по индивидуальному плану</small></div>` +
+      `<div class="t big" style="${cr('sky')}"><b class="n">3</b><small>месяца, чтобы активировать программу</small></div>` +
+      `<div class="t w" style="${cr('w')}"><div class="th"><i>${ic('cal')}</i><div><b>Как это работает</b></div></div><div class="tl">${STEPS.map((x, i) => `<span style="${cr(SC[i])}"><em>${i + 1}</em>${x}</span>`).join('')}</div></div>` +
+      tile('vio', 1, 'spark', 'Все функции приложения', 'кроме программ тренировок; программу можно корректировать по ходу')
+  };
+  function plist(p) {
+    const n = nums(p);
+    return '<div class="pl">' +
+      `<button data-per="y"><span class="bdg">Выгоднее всего · −${n.pct}%</span><span class="rd"></span><span class="g"><b>12 месяцев</b><small>${rub(n.ym)} в месяц · <em class="sv">экономия ${rub(n.sv)}</em></small></span><span class="r"><b>${rub(p.y)}</b><s>${rub(n.full)}</s></span></button>` +
+      `<button data-per="m"><span class="rd"></span><span class="g"><b>1 месяц</b><small>Можно включить автопродление ниже</small></span><span class="r"><b>${rub(p.m)}</b><small>в месяц</small></span></button></div>`;
+  }
+  const H9 = { base: ['Внутри', 'Базовой'], pro: ['Внутри', 'PRO'], ind: ['Внутри', 'программы'] };
+  function v9(p) {
+    const K = p.k;
+    let s = head(K) + title(p, H9[K]) + `<div class="b1">${B1[K]()}</div>`;
+    if (K === 'ind') s += pay() + buyInd();
+    else s += `<div class="sh"><b>Вариант оплаты</b></div>${plist(p)}<div style="margin-top:10px">${tgl()}</div>` + buy();
+    return s;
+  }
+
+  /* ---------- сборка и переключение ---------- */
+  const V = { 4: v4, 5: v5, 6: v6, 7: v7, 8: v8, 9: v9 };
+  function render(el) {
+    const p = PL[el.dataset.k];
+    el.setAttribute('style', sty(p));
+    el.dataset.sel = 'y'; el.dataset.auto = '0';
+    el.innerHTML = V[el.dataset.v](p);
+    upd(el);
+  }
   function upd(d) {
     const p = PL[d.dataset.k]; if (!p.m) return;
-    const n = nums(p), sel = d.dataset.sel, au = d.dataset.auto === '1' && sel === 'm', hasMA = !!d.querySelector('[data-per="ma"]');
-    d.querySelectorAll('[data-per]').forEach(b => {
-      const v = b.dataset.per;
-      b.classList.toggle('on', v === 'y' ? sel === 'y' : v === 'ma' ? au : sel === 'm' && (!hasMA || !au));
-    });
+    const n = nums(p), sel = d.dataset.sel, au = d.dataset.auto === '1' && sel === 'm';
+    d.querySelectorAll('[data-per]').forEach(b => b.classList.toggle('on', b.dataset.per === sel));
     const tg = d.querySelector('[data-tg]');
     if (tg) { tg.classList.toggle('on', au); tg.classList.toggle('dis', sel === 'y'); tg.querySelector('small').textContent = sel === 'y' ? 'Годовая оплата списывается один раз' : 'Только для карт банков РФ'; }
     d.querySelectorAll('[data-ct]').forEach(e => { e.textContent = 'Оформить за ' + rub(sel === 'y' ? p.y : p.m) + (au ? ' в месяц' : ''); });
     d.querySelectorAll('[data-terms]').forEach(e => {
       e.textContent = sel === 'y' ? rub(p.y) + ' за 12 месяцев, это ' + rub(n.ym) + ' в месяц. Разовый платеж, без автопродления.'
-        : au ? rub(p.m) + ' каждый месяц, пока вы не отмените. Отключить можно в профиле в любой момент.'
-        : 'Разовый платеж ' + rub(p.m) + ' за 1 месяц, без автопродления.';
+        : au ? rub(p.m) + ' каждый месяц, пока вы не отмените. Отключить можно в профиле в любой момент.' : 'Разовый платеж ' + rub(p.m) + ' за 1 месяц, без автопродления.';
     });
     d.querySelectorAll('[data-big]').forEach(e => { e.textContent = rub(sel === 'y' ? p.y : p.m); });
     d.querySelectorAll('[data-bigs]').forEach(e => { e.textContent = sel === 'y' ? 'за 12 месяцев, ' + rub(n.ym) + ' в месяц' : au ? 'в месяц, с автопродлением' : 'за 1 месяц'; });
   }
-  document.querySelectorAll('.dl').forEach(upd);
-
-  /* ---------- нажатие на пейвол открывает окно ---------- */
-  const ov = document.getElementById('ov'), ovb = document.getElementById('ovb');
-  let ovK = 'base', ovKind = 1;
-  function renderOv() {
-    ovb.innerHTML = DLG[ovKind - 1](PL[ovK]);
-    ovb.querySelectorAll('.dl').forEach(upd);
-    ov.querySelectorAll('[data-kind]').forEach(b => b.classList.toggle('on', +b.dataset.kind === ovKind));
-  }
-  function closeOv() { ov.hidden = true; document.documentElement.style.overflow = ''; }
+  const ITEMS = [
+    ['4', 'Сравнение', 'Бывшее окно 4. Заголовок с маркером и таблица из двух колонок: колонка выбранного тарифа залита его цветом. Ниже карточки срока с экономией.'],
+    ['5', 'По разделам', 'Бывшее окно 5. Все три тарифа в одной таблице по разделам, колонка выбранного подсвечена. Ниже переключатель срока и итоговая цена.'],
+    ['6', 'Что вы получите', 'Бывшее окно 6. Сравнение словами: что именно человек получает в выбранном тарифе и чем он отличается от соседнего.'],
+    ['7', 'Чек-лист', 'Тарифы сверху карточками с ценой. Ниже все функции списком: что входит — с галочкой, чего нет — с замком и подсказкой, в каком тарифе есть.'],
+    ['8', 'Вкладки с фото', 'Вкладки с полоской, под ними фото тарифа. Ниже «что вы получите» словами, что добавляется в PRO — подсвечено. Срок и цена в отдельном блоке.'],
+    ['9', 'Бенто', 'Что входит — плитками: у каждой функции свой цвет и мини-картинка (чат, видео, КБЖУ, график). Ниже варианты оплаты списком.']
+  ];
+  document.getElementById('g').innerHTML = ITEMS.map(x => `<div class="item"><div class="item-h"><b>0${x[0]}</b><h3>${x[1]}</h3></div><p>${x[2]}</p><div class="pg" data-v="${x[0]}" data-k="pro"></div></div>`).join('');
+  document.querySelectorAll('.pg').forEach(render);
 
   document.addEventListener('click', e => {
-    const t = e.target;
-    if (t.closest('.ov')) {
-      if (t.closest('[data-close]') || t.closest('.ib[aria-label="Закрыть"]') || (!t.closest('.dl') && !t.closest('.ov-bar'))) { closeOv(); return; }
-      const kd = t.closest('[data-kind]'); if (kd) { ovKind = +kd.dataset.kind; renderOv(); return; }
-    }
-    const go = t.closest('[data-go]');
-    if (go) { ovK = go.dataset.go; renderOv(); ov.hidden = false; ov.scrollTop = 0; document.documentElement.style.overflow = 'hidden'; return; }
-    const d = t.closest('.dl'); if (!d) return;
-    const per = t.closest('[data-per]');
-    if (per) {
-      const v = per.dataset.per;
-      if (v === 'ma') { d.dataset.sel = 'm'; d.dataset.auto = '1'; }
-      else if (v === 'm') { d.dataset.sel = 'm'; if (d.querySelector('[data-per="ma"]')) d.dataset.auto = '0'; }
-      else d.dataset.sel = 'y';
-      upd(d); return;
-    }
-    if (t.closest('[data-tg]') && d.dataset.sel === 'm') { d.dataset.auto = d.dataset.auto === '1' ? '0' : '1'; upd(d); }
+    const d = e.target.closest('.pg'); if (!d) return;
+    const tab = e.target.closest('[data-tab]');
+    if (tab) { if (tab.dataset.tab !== d.dataset.k) { d.dataset.k = tab.dataset.tab; render(d); } return; }
+    const per = e.target.closest('[data-per]');
+    if (per) { d.dataset.sel = per.dataset.per; upd(d); return; }
+    if (e.target.closest('[data-tg]') && d.dataset.sel === 'm') { d.dataset.auto = d.dataset.auto === '1' ? '0' : '1'; upd(d); }
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ov.hidden) closeOv(); });
+
+  /* телефоны: экран шириной 390px уменьшаем под ширину */
+  function fit() { document.documentElement.style.setProperty('--k', Math.min(1, (document.documentElement.clientWidth - 32) / 390).toFixed(4)); }
+  fit(); addEventListener('resize', fit);
 })();
 </script>
 </body>
