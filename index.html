@@ -138,6 +138,10 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
 .pay small{display:block;margin-top:2px;font-size:12px;color:var(--mu2)}
 .pay .r{flex:none;text-align:right}
 .pay .r b{display:block;font:700 16px var(--fd);color:var(--pc)}
+.pay .stp{display:flex;align-items:center;flex:none;height:48px;padding:4px;border-radius:16px;background:rgba(0,0,0,.3)}
+.pay .stp button{display:grid;place-items:center;width:32px;height:40px;border-radius:12px;font:600 19px var(--fd);color:#fff}
+.pay .stp button:disabled{opacity:.3;cursor:default}
+.pay .stp b{min-width:24px;text-align:center;font:700 16px var(--fd);color:#fff}
 .buy{margin-top:18px}
 .cta{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;padding:0 14px 0 22px;border-radius:20px;background:#fff;color:#0B0B0E;font-family:var(--fd);font-size:14.5px;font-weight:600;text-align:center}
 .ca{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--pc);color:var(--pk)}
@@ -252,6 +256,159 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
   .top p{font-size:14px}
   .item-h h3{font-size:18px}
 }
+/* ---------- Индивидуальная программа: цепочка «Тренер в кадре», стили изолированы классом .ip ---------- */
+.ip{--bg:#0E0E12;--s1:#17171D;--s2:#202028;--s3:#33333C;--ln:rgba(255,255,255,.08);--mu:#9B9BA6;--mu2:#CACAD2;--o:#E37B00;--or:227,123,0;--ok:#2A1500;--gr:#2FD67B;--sky:#4CB9FF}
+.ip-sec{margin-top:64px;padding-top:28px;border-top:2px solid var(--ink)}
+.ip-sec .item-h h3{font-size:24px}
+.ip-l{max-width:900px;margin:8px 0 0;font-size:14.5px;line-height:1.55;color:var(--ink2)}
+.row.ip{display:flex;align-items:flex-start;gap:24px;margin-top:20px;padding:4px 2px 24px;overflow-x:auto}
+.ip .col{flex:none;display:flex;flex-direction:column;gap:10px}
+.ip .col>span{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.ip .col>span em{font-style:normal;color:#D9560C}
+.ip .bdg{position:static}
+@media (max-width:600px){.row.ip{gap:12px;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;scroll-snap-type:x mandatory}.ip .col{scroll-snap-align:start}}
+/* ---------- экран телефона: фиксированная высота, внутри прокрутка ---------- */
+.ip .ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ip .ic.f{fill:currentColor;stroke:none}
+.ip .ck{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ip .num{font-family:var(--fd);font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.ip .ipg{position:relative;width:390px;height:844px;border-radius:34px;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.4;overflow:hidden;box-shadow:0 30px 60px -34px rgba(0,0,0,.5);zoom:var(--k,1)}
+.ip .sc{position:relative;height:100%;padding:14px 18px 0;overflow-y:auto;scrollbar-width:none}
+.ip .sc::-webkit-scrollbar{display:none}
+.ip .sc.tb{padding-bottom:96px}
+.ip .sc>*{position:relative}
+.ip .ib{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff}
+.ip .ib.gl{background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ip .ipg-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.ip .ipg-top b{flex:1;font:700 16px/1.2 var(--fd);text-align:center}
+.ip .ipg-top .sp{width:38px}
+.ip .tt{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 16px}
+.ip .tt b{font:700 24px var(--fd);letter-spacing:-.02em}
+.ip .sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 2px 12px}
+.ip .sh b{font:700 16px var(--fd);letter-spacing:-.01em}
+.ip .sh span{font-size:12.5px;color:var(--mu)}
+.ip .bdg{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:999px;background:var(--o);color:var(--ok);font-size:11.5px;font-weight:700}
+.ip .bdg .ic{width:13px;height:13px}
+.ip .bdg.act{background:var(--gr);color:#032611}
+.ip .bdg.dk{background:#141419;color:var(--o)}
+.ip .tgm{display:inline-flex;align-items:center;gap:5px;height:22px;margin-left:6px;padding:0 8px;border-radius:999px;background:rgba(76,185,255,.16);color:var(--sky);font-size:11px;font-weight:700;line-height:1;vertical-align:1px}
+.ip .tgm .ic{width:12px;height:12px}
+.ip .cta{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:56px;padding:0 14px 0 22px;border-radius:20px;background:var(--o);color:var(--ok);font-family:var(--fd);font-size:14.5px;font-weight:600;text-align:center;box-shadow:0 16px 34px -16px rgba(var(--or),.9)}
+.ip .cta.sec{background:rgba(255,255,255,.1);color:#fff;box-shadow:none}
+.ip .cta.tg{background:var(--sky);color:#04192B;box-shadow:0 16px 34px -16px rgba(76,185,255,.8)}
+.ip .ca{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.14)}
+.ip .ca .ic{width:16px;height:16px}
+.ip .fine{margin:14px 8px 0;text-align:center;font-size:11.5px;line-height:1.5;color:var(--mu)}
+/* липкая полоса оплаты внизу экрана продажи */
+.ip .sb{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;margin:18px -18px 0;padding:22px 18px 26px;background:linear-gradient(180deg,rgba(14,14,18,0) 0%,rgba(14,14,18,.94) 32%,var(--bg) 100%)}
+.ip .sb .p .num{display:block;font-size:20px}
+.ip .sb .p small{font-size:11px;color:var(--mu2)}
+.ip .sb .cta{flex:1;min-height:54px}
+/* нижняя панель вкладок */
+.ip .tabbar{position:absolute;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:10px 6px 26px;background:rgba(14,14,18,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--ln)}
+.ip .tabbar span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--mu)}
+.ip .tabbar span.on{color:var(--o)}
+.ip .tabbar .ic{width:22px;height:22px}
+/* кольцо прогресса */
+.ip .ring{position:relative;display:grid;place-items:center;flex:none;width:var(--sz,96px);height:var(--sz,96px);border-radius:50%;background:conic-gradient(var(--o) 0 calc(var(--p) * 1%),rgba(255,255,255,.1) 0 100%)}
+.ip .ring::before{content:"";position:absolute;inset:calc(var(--sz,96px) * .1);border-radius:50%;background:var(--rb,#17171D)}
+.ip .ring b{position:relative;display:grid;place-items:center;font:700 calc(var(--sz,96px) * .22) var(--fd)}
+.ip .ring b .ck{width:26px;height:26px}
+/* отзывы */
+.ip .rv{display:flex;gap:10px;margin:0 -18px;padding:2px 18px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ip .rv::-webkit-scrollbar{display:none}
+.ip .rc{flex:0 0 262px;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:22px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln)}
+.ip .rvl{display:grid;gap:10px}
+.ip .rvl .rc{flex:none}
+.ip .rc-h{display:flex;align-items:center;gap:10px}
+.ip .rc-a{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,rgb(var(--cr)),rgba(var(--cr),.5));color:#0B0B0E;font:700 14px var(--fd)}
+.ip .rc-h b{display:block;font-size:14px;font-weight:700}
+.ip .stars{color:#FFC233;font-size:13px;letter-spacing:1px}
+.ip .res{margin-left:auto;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:rgba(47,214,123,.15);color:var(--gr);font-size:11.5px;font-weight:700;white-space:nowrap}
+.ip .rc p{margin:0;font-size:12.5px;line-height:1.45;color:var(--mu2)}
+/* ссылка на Telegram */
+.ip .lnk2{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:16px;background:rgba(76,185,255,.1);box-shadow:inset 0 0 0 1px rgba(76,185,255,.25);text-align:left}
+.ip .lnk2 i{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--sky);color:#04192B}
+.ip .lnk2 span{flex:1;min-width:0;font-size:13px;font-weight:600;color:var(--sky);overflow-wrap:anywhere}
+.ip .lnk2 small{display:block;font-size:11px;font-weight:500;color:var(--mu2)}
+
+/* ===================== 1 · Тренер в кадре ===================== */
+.ip .hx{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:372px;margin:-14px -18px 0;padding:14px 18px 18px;background:#111114 url(img/pw-ind.jpg) 50% 30%/cover no-repeat}
+.ip .hx.sm{min-height:250px}
+.ip .hx::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,18,.45) 0%,rgba(14,14,18,0) 22%,rgba(14,14,18,.15) 48%,rgba(14,14,18,.85) 80%,var(--bg) 100%)}
+.ip .hx>*{position:relative;z-index:1}
+.ip .hx .bar{display:flex;justify-content:space-between;align-items:center}
+.ip .hx .ttl{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.ip .hx .ttl b{font:700 28px/1.05 var(--fd);letter-spacing:-.03em}
+.ip .hx.sm .ttl b{font-size:24px}
+.ip .hx .ttl p{margin:0;max-width:320px;font-size:14px;line-height:1.4;color:rgba(255,255,255,.88)}
+.ip .s3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.ip .s3 div{padding:12px 10px;border-radius:18px;background:rgba(var(--cr),.12);box-shadow:inset 0 0 0 1px rgba(var(--cr),.22)}
+.ip .s3 b{display:block;font:700 22px/1 var(--fd);color:rgb(var(--cr))}
+.ip .s3 span{display:block;margin-top:6px;font-size:11.5px;line-height:1.3;color:var(--mu2)}
+.ip .tv{padding:4px 16px 4px 14px;border-radius:24px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln)}
+.ip .tv-i{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0}
+.ip .tv-i::before{content:"";position:absolute;left:16px;top:46px;bottom:-12px;width:2px;background:linear-gradient(180deg,rgb(var(--cr)),rgba(var(--cr),.1))}
+.ip .tv-i:last-child::before{display:none}
+.ip .tv-n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgb(var(--cr));color:#0B0B0E;font:700 13px var(--fd)}
+.ip .tv-i b{display:block;margin-top:2px;font-size:14px;font-weight:700}
+.ip .tv-i>div>span{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:var(--mu2)}
+.ip .tv-i.d .tv-n{background:rgba(47,214,123,.18);color:var(--gr)}
+.ip .tv-i.d::before{background:linear-gradient(180deg,var(--gr),rgba(47,214,123,.2))}
+.ip .tv-i.n .tv-n{background:var(--o);color:var(--ok);box-shadow:0 0 0 5px rgba(var(--or),.2)}
+.ip .tv-i.w .tv-n{background:rgba(255,255,255,.08);color:var(--mu)}
+.ip .tv-i.w::before{background:rgba(255,255,255,.08)}
+.ip .tv-i.w b{color:var(--mu2)}
+.ip .sx{display:inline-flex;align-items:center;height:20px;margin-left:6px;padding:0 7px;border-radius:999px;font-size:10.5px;font-weight:700;line-height:1;vertical-align:1px}
+.ip .d .sx{background:rgba(47,214,123,.15);color:var(--gr)}
+.ip .n .sx{background:rgba(var(--or),.18);color:var(--o)}
+.ip .w .sx{background:rgba(255,255,255,.08);color:var(--mu)}
+.ip .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ip .g2>div{display:flex;flex-direction:column;gap:8px;padding:13px;border-radius:18px;background:rgba(var(--cr),.1);box-shadow:inset 0 0 0 1px rgba(var(--cr),.16)}
+.ip .g2 i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:rgb(var(--cr));color:#0B0B0E}
+.ip .g2 i .ic{width:16px;height:16px}
+.ip .g2 b{font-size:13px;font-weight:700;line-height:1.25}
+.ip .g2 span{font-size:11.5px;line-height:1.35;color:var(--mu2)}
+.ip .pc1{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 18px 18px;border-radius:28px;background:#111114 url(img/pw-ind.jpg) 50% 30%/cover no-repeat;overflow:hidden;text-align:center;isolation:isolate}
+.ip .pc1::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,14,18,.72),rgba(14,14,18,.92))}
+.ip .pc1 .ring{--rb:#16161B}
+.ip .pc1 h3{margin:0;font:700 19px/1.2 var(--fd)}
+.ip .pc1 p{margin:0;font-size:13px;line-height:1.45;color:var(--mu2)}
+.ip .stc{display:flex;gap:14px;align-items:center;margin-top:16px;padding:16px;border-radius:24px;background:linear-gradient(150deg,rgba(var(--or),.14),rgba(var(--or),.04)),var(--s1);box-shadow:inset 0 0 0 1px rgba(var(--or),.28)}
+.ip .stc .ring{--rb:#1E1913}
+.ip .stc b{display:block;font:700 15px var(--fd)}
+.ip .stc p{margin:4px 0 0;font-size:12.5px;line-height:1.4;color:var(--mu2)}
+.ip .okc{margin-top:16px;padding:18px;border-radius:24px;background:linear-gradient(150deg,rgba(47,214,123,.16),rgba(47,214,123,.04)),var(--s1);box-shadow:inset 0 0 0 1px rgba(47,214,123,.3);text-align:center}
+.ip .okc .big{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:var(--gr);color:#032611}
+.ip .okc .big .ck{width:28px;height:28px}
+.ip .okc b{display:block;font:700 20px var(--fd)}
+.ip .okc p{margin:6px 0 0;font-size:13px;line-height:1.45;color:var(--mu2)}
+.ip .okc .cta{margin-top:12px}
+.ip .chc{display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px;border-radius:22px;background:rgba(76,185,255,.08);box-shadow:inset 0 0 0 1px rgba(76,185,255,.22)}
+.ip .chc i{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:14px;background:var(--sky);color:#04192B}
+.ip .chc div{flex:1;min-width:0}
+.ip .chc b{display:block;font-size:14px;font-weight:700}
+.ip .chc small{display:block;margin-top:2px;font-size:12px;color:var(--mu2)}
+.ip .chc .go{flex:none;display:inline-flex;align-items:center;height:34px;padding:0 12px;border-radius:12px;background:var(--sky);color:#04192B;font-size:12.5px;font-weight:700}
+/* количество Индивидуальных программ */
+.ip .stp{display:flex;align-items:center;flex:none;height:54px;padding:4px;border-radius:18px;background:#202028;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.ip .stp button{display:grid;place-items:center;width:34px;height:46px;border-radius:14px;font:600 20px var(--fd);color:#fff}
+.ip .stp button:disabled{opacity:.3;cursor:default}
+.ip .stp b{min-width:26px;text-align:center;font:700 17px var(--fd)}
+.ip .stp.big{height:52px;background:rgba(0,0,0,.3)}
+.ip .sb .cta{justify-content:space-between;padding:0 12px 0 18px}
+.ip .cv{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.ip .cv b{font:600 14.5px var(--fd)}
+.ip .cv small{margin-top:2px;font:700 12px var(--fb);opacity:.85}
+.ip .qty{margin-top:12px;padding:16px;border-radius:24px;background:linear-gradient(150deg,rgba(var(--or),.14),rgba(var(--or),.03)),var(--s1);box-shadow:inset 0 0 0 1px rgba(var(--or),.28)}
+.ip .qh{display:flex;gap:12px}
+.ip .qh i{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:var(--o);color:var(--ok)}
+.ip .qh b{display:block;font-size:14px;font-weight:700}
+.ip .qh span{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:var(--mu2)}
+.ip .qr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.ip .qs{text-align:right}
+.ip .qs small{display:block;font-size:12px;color:var(--mu2)}
+.ip .qs .num{font-size:22px}
 </style>
 </head>
 <body>
@@ -262,6 +419,9 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
     <small>Цены и тексты из текущих экранов приложения: Базовая 1 190 ₽ в месяц и 5 990 ₽ за год, PRO 2 490 ₽ и 12 490 ₽, Индивидуальная 4 990 ₽, автопродление только для карт банков РФ.</small>
   </div>
   <div class="grid" id="g"></div>
+  <section class="ip-sec" id="ind"><div class="item-h"><b>10</b><h3>Индивидуальная программа · Тренер в кадре</h3></div>
+  <p class="ip-l">Вся цепочка из Figma: 1 — программа не куплена, 2 — готовится (вкладка «Тренировки»), 3 — в процессе, 4 — готова и ссылка на Telegram, 5 — экран продажи, прокрученный до отзывов. Экраны прокручиваются внутри, как в телефоне. Отзывы и ссылка на Telegram — заглушки, как в Figma.</p>
+  <div class="row ip" id="ri"></div></section>
 </div>
 
 <script>
@@ -328,8 +488,17 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
   const tgl = () => '<button class="tgr" data-tg><span class="tx"><b>Автопродление</b><small>Только для карт банков РФ</small></span><span class="sw"></span></button>';
   const links = () => '<div class="lnk"><span>Условия</span><span>Конфиденциальность</span></div>';
   const buy = () => `<div class="buy"><button class="cta"><span data-ct></span><span class="ca">${ic('arr')}</span></button><p class="fine" data-terms></p>${links()}</div>`;
-  const buyInd = () => `<div class="buy"><button class="cta"><span>Оформить за ${rub(IND_PRICE)}</span><span class="ca">${ic('arr')}</span></button><p class="fine">Разовый платеж, без автопродления. Активировать программу можно в течение 3 месяцев.</p>${links()}</div>`;
-  const pay = () => `<div class="pay"><div><span class="num">${rub(IND_PRICE)}</span><small>разовый платеж</small></div><div class="r"><b>${rub(IND_W)}</b><small>в неделю</small></div></div>`;
+  const buyInd = () => `<div class="buy"><button class="cta"><span>Оформить за <span data-it>${rub(IND_PRICE)}</span></span><span class="ca">${ic('arr')}</span></button><p class="fine">Разовый платеж, без автопродления. Можно купить сразу несколько программ — каждая отдельный план на 8 недель. Активировать можно в течение 3 месяцев.</p>${links()}</div>`;
+  /* Индивидуальная: можно купить сразу несколько программ */
+  const pay = () => `<div class="pay"><div><span class="num" data-it>${rub(IND_PRICE)}</span><small data-is>разовый платеж · ${rub(IND_W)} в неделю</small></div><div class="stp"><button data-iq="-1" aria-label="Меньше">−</button><b data-in>1</b><button data-iq="1" aria-label="Больше">+</button></div></div>`;
+  const iWord = n => n % 10 === 1 && n % 100 !== 11 ? 'программа' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'программы' : 'программ';
+  function updI(d) {
+    const q = +d.dataset.qty || 1;
+    d.querySelectorAll('[data-it]').forEach(e => { e.textContent = rub(IND_PRICE * q); });
+    d.querySelectorAll('[data-in]').forEach(e => { e.textContent = q; });
+    d.querySelectorAll('[data-is]').forEach(e => { e.textContent = q === 1 ? 'разовый платеж · ' + rub(IND_W) + ' в неделю' : q + ' ' + iWord(q) + ' × ' + rub(IND_PRICE); });
+    d.querySelectorAll('[data-iq="-1"]').forEach(b => { b.disabled = q <= 1; });
+  }
   function p2(p) {
     const n = nums(p);
     return `<div class="p2"><button data-per="m"><span class="dot">${ck()}</span><span class="t">1 месяц</span><span class="v">${rub(p.m)}</span><span class="w">${rub(n.mw)} в неделю</span></button>` +
@@ -460,9 +629,9 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
   function render(el) {
     const p = PL[el.dataset.k];
     el.setAttribute('style', sty(p));
-    el.dataset.sel = 'y'; el.dataset.auto = '0';
+    el.dataset.sel = 'y'; el.dataset.auto = '0'; el.dataset.qty = '1';
     el.innerHTML = V[el.dataset.v](p);
-    upd(el);
+    upd(el); updI(el);
   }
   function upd(d) {
     const p = PL[d.dataset.k]; if (!p.m) return;
@@ -491,6 +660,8 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
 
   document.addEventListener('click', e => {
     const d = e.target.closest('.pg'); if (!d) return;
+    const iq = e.target.closest('button[data-iq]');
+    if (iq) { if (!iq.disabled) { d.dataset.qty = Math.max(1, (+d.dataset.qty || 1) + (+iq.dataset.iq)); updI(d); } return; }
     const tab = e.target.closest('[data-tab]');
     if (tab) { if (tab.dataset.tab !== d.dataset.k) { d.dataset.k = tab.dataset.tab; render(d); } return; }
     const per = e.target.closest('[data-per]');
@@ -501,6 +672,107 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
   /* телефоны: экран шириной 390px уменьшаем под ширину */
   function fit() { document.documentElement.style.setProperty('--k', Math.min(1, (document.documentElement.clientWidth - 32) / 390).toFixed(4)); }
   fit(); addEventListener('resize', fit);
+})();
+</script>
+<script>
+/* Индивидуальная программа — 5 экранов варианта «Тренер в кадре» */
+(function () {
+  'use strict';
+  const I = {
+    back: '<path d="M10 3 5 8l5 5"/>', arr: '<path d="M3 8h10M9 4l4 4-4 4"/>', star: '<path d="m8 1.8 1.8 3.8 4.1.5-3 2.9.8 4.1L8 11.1l-3.7 2 .8-4.1-3-2.9 4.1-.5z"/>',
+    dumb: '<path d="M2 6v4M4.5 4.5v7M11.5 4.5v7M14 6v4M4.5 8h7"/>', user: '<circle cx="8" cy="5.5" r="2.6"/><path d="M3 14c.6-2.6 2.6-4 5-4s4.4 1.4 5 4"/>',
+    target: '<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="3"/><circle cx="8" cy="8" r=".5"/>', alt: '<path d="M3 5h9l-2.5-2.5M13 11H4l2.5 2.5"/>',
+    spark: '<path d="M8 1.5 9.5 6.5 14.5 8 9.5 9.5 8 14.5 6.5 9.5 1.5 8 6.5 6.5z"/>', cal: '<rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/>',
+    chat: '<path d="M3 3.5h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H7.5L4.5 14v-2.5H3a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z"/>',
+    send: '<path d="M14 2 2 7l5 2 2 5z"/><path d="m7 9 3-3"/>', share: '<circle cx="12" cy="3.5" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="12" cy="12.5" r="1.8"/><path d="m5.6 7.1 4.8-2.7M5.6 8.9l4.8 2.7"/>',
+    bell: '<path d="M4 11V7a4 4 0 0 1 8 0v4l1 1.5H3zM6.5 14h3"/>', home: '<path d="M2.5 7 8 2.5 13.5 7v6.5h-4v-4h-3v4h-4z"/>',
+    food: '<path d="M5 2v5a2 2 0 0 0 4 0V2M7 9v5M12 2c-1.5 1-2 3-2 5h2v7"/>', book: '<path d="M2.5 3.5h4A1.5 1.5 0 0 1 8 5v8.5A1.5 1.5 0 0 0 6.5 12h-4zM13.5 3.5h-4A1.5 1.5 0 0 0 8 5v8.5A1.5 1.5 0 0 1 9.5 12h4z"/>'
+  };
+  I.stack = '<rect x="2.5" y="5" width="9" height="9" rx="2"/><path d="M5 2.5h6.5a2 2 0 0 1 2 2V11"/>';
+  const RGB = { o: '227,123,0', sky: '76,185,255', pink: '255,94,142', vio: '160,124,255', teal: '46,211,192', g: '47,214,123' };
+  const ic = (n, c) => `<svg class="ic${c ? ' ' + c : ''}" viewBox="0 0 16 16" aria-hidden="true">${I[n]}</svg>`;
+  const ck = () => '<svg class="ck" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg>';
+  const cr = c => `--cr:${RGB[c]}`;
+  const rub = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+  const PRICE = 4990, WEEK = Math.round(PRICE / 8), LINK = 't.me/programm_d/hrrrfgv';
+
+  /* ---------- данные из Figma ---------- */
+  const STEPS = [
+    ['o', 'Покупка программы', 'Оплатите составление индивидуальной программы тренировок'],
+    ['sky', 'Связь с куратором', 'После оплаты вы будете перенаправлены в Telegram-чат с куратором', 1],
+    ['pink', 'Разработка программы', 'Куратор проанализирует ваши данные и составит индивидуальную программу'],
+    ['vio', 'Получение программы', 'Вы получите уведомление, когда индивидуальная программа будет готова']
+  ];
+  const PREP = 'Программа делается в течение 4 дней после того, как вы пришлете всю информацию. Вам придет уведомление о готовности и появится ссылка на Telegram-канал.';
+  const NOTREADY = 'Программа еще не готова, вам придет уведомление о готовности и ссылка на чат в Telegram.';
+  const INC = [['dumb', 'o', 'План на 8 недель', 'тренировки под ваши цели'], ['target', 'pink', 'Учет ограничений', 'возможности, травмы, график'], ['chat', 'sky', 'Тренер на связи', 'Артём Пчельников, 8 недель'], ['alt', 'vio', 'Корректировки', 'программу меняем по ходу'], ['spark', 'teal', 'Все функции', 'приложения, кроме программ'], ['cal', 'g', 'Активация', 'в течение 3 месяцев']];
+  const NEXT = [['dumb', 'o', 'Неделя 1', 'первые тренировки по плану'], ['chat', 'sky', 'Пишите Артёму', 'вопросы и видео техники в чат'], ['alt', 'vio', 'Корректировки', 'план меняется по прогрессу'], ['spark', 'teal', 'Все функции', 'питание, замеры, дневники']];
+  const REV = [
+    ['Е', 'Елена', '−6 кг за 3 мес.', 'Программа под мой график и колено после травмы. Артём отвечал в чате почти сразу.', 'pink'],
+    ['М', 'Марина', '−4 см в талии', 'Перестала гадать, что делать в зале: каждую неделю понятный план и разбор техники.', 'sky'],
+    ['О', 'Ольга', '+15 кг в приседе', 'Тренер поправил технику по видео, ушла боль в спине, веса растут каждую неделю.', 'vio']
+  ];
+  /* состояние шагов: d — пройден, n — идет сейчас, w — ждет */
+  const ST = { prep: ['d', 'd', 'n', 'w'], ready: ['d', 'd', 'd', 'd'] };
+  const SX = { d: 'готово', n: 'идет', w: 'ждет' };
+
+  /* ---------- общие куски ---------- */
+  const rcard = r => `<div class="rc" style="${cr(r[4])}"><div class="rc-h"><span class="rc-a">${r[0]}</span><div><b>${r[1]}</b><span class="stars">★★★★★</span></div><span class="res">${r[2]}</span></div><p>${r[3]}</p></div>`;
+  const tg = `<span class="tgm">${ic('send')}Telegram</span>`;
+  const stepper = big => `<div class="stp${big ? ' big' : ''}"><button data-q="-1" aria-label="Меньше">−</button><b data-qn>1</b><button data-q="1" aria-label="Больше">+</button></div>`;
+  const sticky = () => `<div class="sb">${stepper()}<button class="cta"><span class="cv"><b>Оформить</b><small data-qt>${rub(PRICE)}</small></span><span class="ca">${ic('arr')}</span></button></div>`;
+  /* можно купить сразу несколько программ */
+  const qty = () => `<div class="qty"><div class="qh"><i>${ic('stack')}</i><div><b>Несколько программ сразу</b><span>Каждая — отдельный план на 8 недель с тренером. Можно взять сразу несколько, например на следующие этапы.</span></div></div>` +
+    `<div class="qr">${stepper(1)}<div class="qs"><small data-qs>1 программа × ${rub(PRICE)}</small><b class="num" data-qt>${rub(PRICE)}</b></div></div></div>`;
+  const qWord = n => n === 1 ? 'программа' : n < 5 ? 'программы' : 'программ';
+  function updQ(pg) {
+    const q = +pg.dataset.qty || 1;
+    pg.querySelectorAll('[data-qn]').forEach(e => { e.textContent = q; });
+    pg.querySelectorAll('[data-qt]').forEach(e => { e.textContent = rub(PRICE * q); });
+    pg.querySelectorAll('[data-qs]').forEach(e => { e.textContent = q + ' ' + qWord(q) + ' × ' + rub(PRICE); });
+    pg.querySelectorAll('[data-q="-1"]').forEach(b => { b.disabled = q <= 1; });
+  }
+  const fine = '<p class="fine">Разовый платеж, без автопродления. После оплаты откроется чат с куратором в Telegram. Активировать программу можно в течение 3 месяцев.</p>';
+  const tabbar = () => `<div class="tabbar">${[['home', 'Главная'], ['dumb', 'Тренировки', 1], ['food', 'Питание'], ['book', 'Обучение'], ['user', 'Профиль']].map(t => `<span class="${t[2] ? 'on' : ''}">${ic(t[0])}${t[1]}</span>`).join('')}</div>`;
+  const ring = (p, sz) => `<span class="ring" style="--p:${p};--sz:${sz}px"><b>${p}%</b></span>`;
+  const linkBox = () => `<div class="lnk2"><i>${ic('send')}</i><span><small>Ссылка на ваш Telegram-канал</small>${LINK}</span></div>`;
+  const toTg = () => `<button class="cta tg"><span>Перейти</span><span class="ca">${ic('send')}</span></button>`;
+  const scr = (inner, extra, cls) => `<div class="ipg"><div class="sc${cls ? ' ' + cls : ''}">${inner}</div>${extra || ''}</div>`;
+  const top2 = () => `<div class="pg-top"><span class="ib">${ic('back')}</span><b>Индивидуальная программа</b><span class="sp"></span></div>`;
+
+  /* ===================== 1 · Тренер в кадре ===================== */
+  const tv = st => `<div class="tv">${STEPS.map((s, i) => { const k = st ? st[i] : ''; return `<div class="tv-i ${k}" style="${cr(s[0])}"><span class="tv-n">${k === 'd' ? ck() : i + 1}</span><div><b>${s[1]}${s[3] ? tg : ''}${k ? `<span class="sx">${SX[k]}</span>` : ''}</b><span>${s[2]}</span></div></div>`; }).join('')}</div>`;
+  const g2 = list => `<div class="g2">${list.map(x => `<div style="${cr(x[1])}"><i>${ic(x[0])}</i><b>${x[2]}</b><span>${x[3]}</span></div>`).join('')}</div>`;
+  const hx = (sm, badge) => `<div class="hx${sm ? ' sm' : ''}"><div class="bar"><span class="ib gl">${ic('back')}</span><span class="ib gl">${ic('share')}</span></div>` +
+    `<div class="ttl">${badge}<b>Индивидуальная программа</b>${sm ? '' : '<p>Тренер Артём Пчельников составит план под ваши цели и будет на связи все 8 недель</p>'}</div></div>`;
+  const V1 = {
+    sale: () => scr(hx(0, `<span class="bdg">${ic('star')}Рекомендовано тебе</span>`) +
+      `<div class="s3"><div style="${cr('o')}"><b>8</b><span>недель по плану</span></div><div style="${cr('sky')}"><b>1:1</b><span>чат с тренером</span></div><div style="${cr('pink')}"><b>4</b><span>дня на подготовку</span></div></div>` +
+      '<div class="sh"><b>Как это работает</b><span>4 шага</span></div>' + tv() + '<div class="sh"><b>Что входит</b></div>' + g2(INC) + qty() +
+      '<div class="sh"><b>Отзывы</b><span>листайте →</span></div>' + `<div class="rv">${REV.map(rcard).join('')}</div>` + fine + sticky()),
+    prep: () => scr(`<div class="tt"><b>Тренировки</b><span class="ib">${ic('bell')}</span></div>` +
+      `<div class="pc1">${ring(30, 112)}<h3>Индивидуальная программа готовится</h3><p>${PREP}</p><button class="cta sec"><span>Подробнее</span><span class="ca">${ic('arr')}</span></button></div>` +
+      '<div class="sh"><b>Подготовка</b><span>осталось около 3 дней</span></div>' + tv(ST.prep), tabbar(), 'tb'),
+    proc: () => scr(hx(1, `<span class="bdg act">${ck()}Активна</span>`) +
+      `<div class="stc">${ring(30, 72)}<div><b>Программа еще не готова</b><p>${NOTREADY}</p></div></div>` +
+      `<div class="chc"><i>${ic('send')}</i><div><b>Чат с куратором</b><small>Вопросы, анкета и видео техники</small></div><span class="go">Открыть</span></div>` +
+      '<div class="sh"><b>Как это работает</b><span>шаг 3 из 4</span></div>' + tv(ST.prep)),
+    ready: () => scr(hx(1, `<span class="bdg act">${ck()}Активна</span>`) +
+      `<div class="okc"><span class="big">${ck()}</span><b>Программа готова</b><p>Программа и чат с тренером — в вашем Telegram-канале</p>${linkBox()}${toTg()}</div>` +
+      '<div class="sh"><b>Что дальше</b></div>' + g2(NEXT) + '<div class="sh"><b>Как это работает</b><span>все шаги пройдены</span></div>' + tv(ST.ready))
+  };
+
+  const LBL = [['1', 'Не куплена'], ['2', 'Готовится'], ['3', 'В процессе'], ['4', 'Готова'], ['5', 'Не куплена, прокрутка']];
+  const row = document.getElementById('ri');
+  row.innerHTML = [V1.sale(), V1.prep(), V1.proc(), V1.ready(), V1.sale()].map((h, j) => `<div class="col"><span><em>${LBL[j][0]}</em> · ${LBL[j][1]}</span>${h}</div>`).join('');
+  /* количество: на первом экране 1 программа, на пятом для примера 2 */
+  row.querySelectorAll('.ipg').forEach((pg, j) => { if (pg.querySelector('[data-qn]')) { pg.dataset.qty = j === 4 ? 2 : 1; updQ(pg); } });
+  row.addEventListener('click', e => { const b = e.target.closest('button[data-q]'); if (!b || b.disabled) return; const pg = b.closest('.ipg'); pg.dataset.qty = Math.max(1, (+pg.dataset.qty || 1) + (+b.dataset.q)); updQ(pg); });
+  /* экран 5 — тот же экран продажи, прокрученный до отзывов */
+  const fifth = () => { const sc = row.children[4].querySelector('.sc'); sc.scrollTop = sc.scrollHeight; };
+  fifth();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fifth);
+  addEventListener('load', fifth);
 })();
 </script>
 </body>
