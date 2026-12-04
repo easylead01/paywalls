@@ -410,52 +410,208 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
 .ip .qs small{display:block;font-size:12px;color:var(--mu2)}
 .ip .qs .num{font-size:22px}
 /* ---------- Пробный период (триал): стиль «Тренер в кадре», картинки из Figma ---------- */
-.ip .tr-top{position:relative;margin:-14px -18px 0;padding:14px 18px 4px;isolation:isolate}
-.ip .tr-top::before{content:"";position:absolute;inset:0 0 -60px;z-index:-1;background:radial-gradient(90% 70% at 30% 0%,rgba(227,123,0,.42),rgba(227,123,0,0) 70%),radial-gradient(70% 50% at 100% 30%,rgba(255,94,142,.18),rgba(255,94,142,0) 70%)}
-.ip .tr-top .bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
-.ip .tr-logo{font:700 15px var(--fd);letter-spacing:.02em}
-.ip .tr-logo em{font-style:normal;color:var(--o)}
-.ip .tr-h{margin:14px 0 0;font:700 32px/1.05 var(--fd);letter-spacing:-.03em}
-.ip .tr-h em{display:block;font-style:normal;color:var(--o)}
-.ip .tr-l{margin:12px 0 0;font-size:14.5px;line-height:1.45;color:var(--mu2)}
-.ip .tr-when{display:inline-flex;align-items:center;height:20px;margin-left:6px;padding:0 7px;border-radius:999px;background:rgba(var(--cr),.16);color:rgb(var(--cr));font-size:10.5px;font-weight:700;line-height:1;vertical-align:1px}
-.ip .tr-car{display:flex;gap:10px;margin:0 -18px;padding:2px 18px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;scrollbar-width:none;scroll-behavior:auto}
-.ip .tr-car::-webkit-scrollbar{display:none}
-.ip .tr-cd{flex:0 0 200px;scroll-snap-align:start;border-radius:22px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln);overflow:hidden}
-.ip .tr-cd .ph{position:relative;height:144px;background-color:#1a1a20;background-size:cover;background-position:center}
-.ip .tr-cd .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,18,.22) 0%,rgba(14,14,18,0) 32%,rgba(14,14,18,0) 62%,rgba(23,23,29,.55) 100%),rgba(var(--cr),.08)}
-.ip .tr-pc .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,23,29,0) 55%,var(--s1) 100%)}
-.ip .tr-pc .ph .bdg{z-index:1}
-.ip .tr-cd .ch{z-index:1;position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;background:rgb(var(--cr));color:#0B0B0E;font-size:11.5px;font-weight:700}
-.ip .tr-cd .ch .ic{width:13px;height:13px}
-.ip .tr-cd .tx{padding:12px 14px 14px}
-.ip .tr-cd b{display:block;font:700 15px/1.15 var(--fd)}
-.ip .tr-cd small{display:block;margin-top:4px;font-size:12px;color:var(--mu2)}
-.ip .tr-pc{border-radius:24px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln);overflow:hidden}
-.ip .tr-pc .ph{position:relative;height:150px;background:#1a1a20 url(img/pw-ind.jpg) 50% 28%/cover no-repeat}
-.ip .tr-pc .ph .bdg{position:absolute;top:10px;right:10px}
-.ip .tr-pc .in{padding:14px 16px 16px}
-.ip .tr-pc .nm{display:block;font:700 20px var(--fd);letter-spacing:-.02em}
-.ip .tr-mt{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12.5px;color:var(--mu2)}
-.ip .tr-mt span{display:inline-flex;align-items:center;gap:6px}
-.ip .tr-mt b{font:700 13.5px var(--fd);color:#fff}
-.ip .tr-mt i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--o);color:var(--o)}
-.ip .tr-mt i .ck{width:10px;height:10px}
-.ip .tr-pr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
-.ip .tr-pr .num{display:block;font-size:20px}
-.ip .tr-pr small{font-size:11.5px;color:var(--mu2)}
-.ip .tr-pr .go{display:inline-flex;align-items:center;gap:6px;flex:none;height:44px;padding:0 16px;border-radius:15px;background:var(--o);color:var(--ok);font:600 13.5px var(--fd)}
-.ip .tr-all{display:flex;align-items:center;gap:12px;margin-top:10px;padding:14px 16px;border-radius:20px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln)}
-.ip .tr-all i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:13px;background:rgba(160,124,255,.18);color:#A07CFF}
-.ip .tr-all div{flex:1;min-width:0}
-.ip .tr-all b{display:block;font-size:14px;font-weight:700}
-.ip .tr-all small{display:block;margin-top:2px;font-size:12px;color:var(--mu2)}
-.ip .tr-all .chev{color:var(--mu)}
-.ip .tr-rv{display:flex;gap:12px;padding:14px;border-radius:22px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln)}
-.ip .tr-rv .av{flex:none;width:48px;height:48px;border-radius:50%;background:#222 url(img/trial/t-anna.jpg) center/cover no-repeat;box-shadow:0 0 0 2px rgba(255,194,51,.6)}
-.ip .tr-rv p{margin:4px 0 0;font-size:13px;line-height:1.45;color:#fff}
-.ip .tr-rv small{display:block;margin-top:6px;font-size:11.5px;color:var(--mu2)}
-.ip .tr-sb .cta{justify-content:space-between;padding:0 12px 0 20px}
+/* ---------- 11 · Триал: N дней PRO после регистрации — цвета и компоненты основного дизайна приложения ---------- */
+.ip.tr2{--bg:#121214;--s1:#242328;--s2:#2E2D33;--mu:#8F8E96;--mu2:#BDBCC3;--ln:rgba(255,255,255,.06)}
+.tr2 .sc{padding-top:12px}
+.tr2 .t2-bar{display:flex;align-items:center;justify-content:space-between;height:40px;margin-bottom:12px}
+.tr2 .ib{background:var(--s1)}
+.tr2 .t2-logo{font:700 15px var(--fd);letter-spacing:.02em}
+.tr2 .t2-logo em{font-style:normal;color:var(--o)}
+.tr2 .t2-skip{font-size:13.5px;font-weight:600;color:var(--mu2)}
+.tr2 .t2-hi{display:flex;align-items:center;gap:12px;margin:2px 0 18px}
+.tr2 .t2-av{flex:none;width:46px;height:46px;border-radius:50%;background:#2a2a2e url(img/trial/t-anna.jpg) center/cover no-repeat}
+.tr2 .t2-hi b{display:block;font:700 15px var(--fd)}
+.tr2 .t2-hi small{display:block;margin-top:3px;font-size:12.5px;color:var(--mu)}
+.tr2 .t2-h{margin:0;font:700 27px/1.1 var(--fd);letter-spacing:-.025em}
+.tr2 .t2-h em{display:block;font-style:normal;color:var(--o)}
+.tr2 .t2-p{margin:10px 0 0;font-size:14px;line-height:1.45;color:var(--mu2)}
+.tr2 .chp{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;background:var(--o);color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+.tr2 .chp .ic{width:13px;height:13px}
+.tr2 .chp.g{background:#3DCB7F}
+.tr2 .t2-pc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:196px;margin-top:18px;padding:14px 16px 16px;border-radius:18px;background:#1a1a1d center/cover no-repeat;overflow:hidden;isolation:isolate}
+.tr2 .t2-pc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,18,20,.15) 0%,rgba(18,18,20,0) 30%,rgba(18,18,20,.2) 55%,rgba(18,18,20,.88) 100%)}
+.tr2 .t2-pc .chp{position:absolute;top:12px;left:12px}
+.tr2 .t2-pc .chp.rt{left:auto;right:12px}
+.tr2 .t2-pc .nm{font:700 22px/1.15 var(--fd);letter-spacing:-.02em}
+.tr2 .t2-pc p{margin:4px 0 0;font-size:13px;line-height:1.4;color:rgba(255,255,255,.82)}
+.tr2 .t2-mt{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:#fff}
+.tr2 .t2-mt span{display:inline-flex;align-items:center;gap:6px}
+.tr2 .t2-mt i{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--o);color:var(--o)}
+.tr2 .t2-mt i .ck{width:9px;height:9px}
+.tr2 .t2-days{margin-top:10px;padding:14px 16px;border-radius:16px;background:var(--s1)}
+.tr2 .t2-days .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.tr2 .t2-days b{font:700 15px var(--fd)}
+.tr2 .t2-days .r span{font-size:12.5px;color:var(--mu)}
+.tr2 .t2-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.tr2 .t2-seg i{height:6px;border-radius:3px;background:#3A3940}
+.tr2 .t2-seg i.on{background:var(--o)}
+.tr2 .t2-dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px;font-size:11.5px;color:var(--mu)}
+.tr2 .t2-dl span:first-child{color:var(--o);font-weight:700}
+.tr2 .t2-sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:24px 2px 10px}
+.tr2 .t2-sh b{font-size:15px;font-weight:600}
+.tr2 .t2-sh span{font-size:12.5px;color:var(--mu)}
+.tr2 .t2-ls{padding:0 14px;border-radius:16px;background:var(--s1)}
+.tr2 .t2-r{display:flex;align-items:center;gap:12px;padding:12px 0}
+.tr2 .t2-r+.t2-r{border-top:1px solid var(--ln)}
+.tr2 .t2-r .sq{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:rgba(227,123,0,.16);color:var(--o)}
+.tr2 .t2-r .sq .ic{width:19px;height:19px}
+.tr2 .t2-r div{flex:1;min-width:0}
+.tr2 .t2-r b{display:block;font-size:14px;font-weight:700}
+.tr2 .t2-r small{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:var(--mu)}
+.tr2 .t2-r .tm{flex:none;font-size:12px;color:var(--mu)}
+.tr2 .t2-cr{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tr2 .t2-c{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:var(--s1);color:var(--mu2);font-size:12.5px;font-weight:600}
+.tr2 .t2-c.on{background:rgba(227,123,0,.12);box-shadow:inset 0 0 0 1.5px var(--o);color:var(--o)}
+.tr2 .t2-pr{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:16px;background:var(--s1)}
+.tr2 .t2-pr+.t2-pr{margin-top:8px}
+.tr2 .t2-pr .th{flex:none;width:56px;height:56px;border-radius:12px;background:#1a1a1d center/cover no-repeat}
+.tr2 .t2-pr div{flex:1;min-width:0}
+.tr2 .t2-pr b{display:block;font:700 14px var(--fd)}
+.tr2 .t2-pr small{display:block;margin-top:3px;font-size:12.5px;line-height:1.35;color:var(--mu)}
+.tr2 .t2-pr .rd{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #4A4950}
+.tr2 .t2-pr.on{box-shadow:inset 0 0 0 1.5px var(--o)}
+.tr2 .t2-pr.on .rd{box-shadow:inset 0 0 0 6px var(--o)}
+.tr2 .fine{margin:14px 6px 0;color:var(--mu)}
+.tr2 .sb{flex-direction:column;align-items:stretch;gap:8px;background:linear-gradient(180deg,rgba(18,18,20,0) 0%,rgba(18,18,20,.94) 30%,#121214 100%)}
+.tr2 .sb .cta,.tr2 .cta{justify-content:center;gap:8px;min-height:54px;padding:0 18px;border-radius:14px;color:#fff;font-size:14.5px;box-shadow:none}
+.tr2 .cta .ic{width:17px;height:17px}
+.tr2 .t2-ob{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border-radius:999px;box-shadow:inset 0 0 0 1px #3A3940;color:#fff;font-size:13.5px;font-weight:600}
+.tr2 .t2-ob .ic{width:16px;height:16px}
+.tvh{display:flex;align-items:baseline;gap:10px;margin:40px 0 0}
+.tvh b{font:700 13px var(--fd);color:#D9560C}
+.tvh h4{margin:0;font:700 19px var(--fd);letter-spacing:-.02em}
+.tvh+.ip-l{margin-top:6px}
+.tr2 .sq{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:rgba(227,123,0,.16);color:var(--o);font:700 14px var(--fd)}
+.tr2 .sq .ic{width:19px;height:19px}
+.tr2 .tabbar{background:rgba(18,18,20,.96)}
+.tr2 .pk{cursor:pointer}
+/* B · фото-шапка и плитки */
+.tr2 .t2-hero{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:340px;margin:-12px -18px 0;padding:12px 18px 18px;background:#1a1a1d center/cover no-repeat;isolation:isolate}
+.tr2 .t2-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,18,20,.4) 0%,rgba(18,18,20,0) 22%,rgba(18,18,20,.15) 45%,rgba(18,18,20,.9) 80%,#121214 97%)}
+.tr2 .t2-hero .t2-bar{margin:0}
+.tr2 .t2-hero .ib{background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tr2 .t2-hero .t2-skip{color:#fff}
+.tr2 .t2-hero .t2-h{margin-top:12px}
+.tr2 .t2-hero .t2-p{color:rgba(255,255,255,.86)}
+.tr2 .t2-dc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.tr2 .t2-dc div{padding:12px 12px 13px;border-radius:16px;background:var(--s1)}
+.tr2 .t2-dc small{display:block;font-size:11.5px;color:var(--mu)}
+.tr2 .t2-dc b{display:block;margin-top:5px;font:700 15px var(--fd)}
+.tr2 .t2-dc .on{background:var(--o)}
+.tr2 .t2-dc .on small{color:rgba(255,255,255,.85)}
+.tr2 .t2-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tr2 .t2-g2>div{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:var(--s1)}
+.tr2 .t2-g2 b{display:block;font-size:13.5px;font-weight:700;line-height:1.25}
+.tr2 .t2-g2 small{display:block;margin-top:3px;font-size:12px;line-height:1.35;color:var(--mu)}
+.tr2 .t2-car{display:flex;gap:8px;margin:0 -18px;padding:0 18px 4px;overflow-x:auto;scrollbar-width:none}
+.tr2 .t2-car::-webkit-scrollbar{display:none}
+.tr2 .t2-sc{flex:0 0 152px;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:var(--s1)}
+.tr2 .t2-sc .tp{display:flex;align-items:center;justify-content:space-between}
+.tr2 .t2-sc .nn{font:700 13px var(--fd);color:var(--o)}
+.tr2 .t2-sc b{display:block;font-size:14px;font-weight:700}
+.tr2 .t2-sc small{display:block;margin-top:3px;font-size:12px;line-height:1.35;color:var(--mu)}
+.tr2 .t2-sc .tm{margin-top:auto;font-size:11.5px;color:var(--mu)}
+.tr2 .t2-car .t2-pc{flex:0 0 252px;min-height:300px;margin-top:0}
+.tr2 .t2-pc.on{outline:2px solid var(--o);outline-offset:-2px}
+.tr2 .t2-pc .rd{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75);color:transparent}
+.tr2 .t2-pc .rd .ck{width:12px;height:12px}
+.tr2 .t2-pc.on .rd{background:var(--o);box-shadow:none;color:#fff}
+.tr2 .sb.t2-abs{position:absolute;left:0;right:0;bottom:0;z-index:5;margin:0;padding:22px 18px 26px}
+.tr2 .sc.t2pb{padding-bottom:112px}
+.tr2 .sc.t2pb.two{padding-bottom:166px}
+.tr2 .t2-car{scroll-snap-type:x mandatory;scroll-padding:0 18px}
+.tr2 .t2-car>*{scroll-snap-align:start}
+.ip .drg{cursor:grab;-webkit-user-select:none;user-select:none}
+.ip .drg.on-drag{cursor:grabbing;scroll-snap-type:none}
+.tr2 .t2-dots i{cursor:pointer;transition:width .2s,background .2s}
+.tr2 .t2-dots{display:flex;justify-content:center;gap:5px;margin-top:10px}
+.tr2 .t2-dots i{width:6px;height:6px;border-radius:3px;background:#3A3940}
+.tr2 .t2-dots i.on{width:18px;background:var(--o)}
+.tr2 .t2-wy{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--s1)}
+.tr2 .t2-wy>b{font-size:14px;font-weight:700}
+.tr2 .t2-wy .t2-mt{flex-direction:column;gap:9px;margin-top:10px;font-size:13.5px}
+/* C · внутри приложения */
+.tr2 .t2-ah{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 14px}
+.tr2 .t2-ah b{font:700 24px var(--fd);letter-spacing:-.02em}
+.tr2 .t2-pl{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;box-shadow:inset 0 0 0 1px #3A3940;font-size:13px;font-weight:600}
+.tr2 .t2-pl .ic{width:16px;height:16px}
+.tr2 .t2-ban{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:176px;padding:16px;border-radius:18px;background:#1a1a1d center/cover no-repeat;overflow:hidden;isolation:isolate}
+.tr2 .t2-ban::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,18,20,0) 40%,rgba(18,18,20,.7) 100%),linear-gradient(90deg,rgba(227,123,0,.32),rgba(227,123,0,0) 70%)}
+.tr2 .t2-ban .pb{position:absolute;top:12px;right:12px;padding:6px 12px 7px;border-radius:12px;background:rgba(30,22,18,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);text-align:center}
+.tr2 .t2-ban .pb b{display:block;font:700 24px/1 var(--fd)}
+.tr2 .t2-ban .pb small{display:block;margin-top:2px;font-size:11px;font-weight:700}
+.tr2 .t2-ban .nm{font:700 20px/1.15 var(--fd)}
+.tr2 .t2-ban p{margin:5px 0 0;font-size:13px;line-height:1.4;color:rgba(255,255,255,.9)}
+.tr2 .t2-st{margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--s1)}
+.tr2 .t2-st .r{display:flex;align-items:center;gap:8px;color:var(--o)}
+.tr2 .t2-st .r .ic{width:16px;height:16px}
+.tr2 .t2-st b{flex:1;font:700 14px var(--fd);color:#fff}
+.tr2 .t2-st em{font:700 13px var(--fd);font-style:normal}
+.tr2 .t2-st p{margin:5px 0 0;font-size:12.5px;line-height:1.4;color:var(--mu)}
+.tr2 .t2-cr.nw{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:0 18px;scrollbar-width:none}
+.tr2 .t2-cr.nw::-webkit-scrollbar{display:none}
+.tr2 .t2-cr.nw .t2-c{flex:none}
+.tr2 .t2-ob.sm{height:42px;margin-top:10px}
+.tr2 .t2-day{margin-top:10px;border-radius:16px;background:var(--s1);overflow:hidden}
+.tr2 .t2-day .in{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px}
+.tr2 .t2-day .in div{flex:1}
+.tr2 .t2-day b{display:block;font:700 16px var(--fd)}
+.tr2 .t2-day small{display:flex;gap:12px;margin-top:5px;font-size:12.5px;color:var(--mu)}
+.tr2 .t2-day small span{display:inline-flex;align-items:center;gap:4px}
+.tr2 .t2-day small .ic{width:13px;height:13px}
+.tr2 .t2-day .go{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;background:var(--o);color:#fff;font:600 14px var(--fd)}
+.tr2 .t2-day .go .ic{width:16px;height:16px}
+.tr2 .t2-dim{position:absolute;inset:0;z-index:7;background:rgba(0,0,0,.62)}
+.tr2 .t2-sheet{position:absolute;left:0;right:0;bottom:0;z-index:8;padding:10px 18px 26px;border-radius:26px 26px 0 0;background:#1C1B20;box-shadow:0 -1px 0 rgba(255,255,255,.07)}
+.tr2 .t2-sheet .hd{width:40px;height:4px;margin:0 auto 16px;border-radius:2px;background:#3A3940}
+.tr2 .t2-sheet .t2-h{font-size:22px}
+.tr2 .t2-sheet .t2-p{margin-top:8px;font-size:13.5px}
+.tr2 .t2-sheet .t2-ls{margin-top:14px}
+.tr2 .t2-sheet .t2-r{padding:9px 0}
+.tr2 .t2-sheet .sq{width:36px;height:36px;border-radius:11px}
+.tr2 .t2-sheet .cta{margin-top:14px}
+.tr2 .t2-sheet .t2-ob{margin-top:8px}
+.tr2 .t2-tt{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.tr2 .t2-tt b{flex:1;font:700 17px var(--fd);text-align:center}
+.tr2 .t2-tt .sp{width:38px}
+.tr2 .t2-lst .t2-pc{min-height:150px;margin-top:10px}
+.tr2 .t2-lst .t2-pc .nm{font-size:19px}
+/* D · по шагам */
+.tr2 .t2-pg{display:flex;align-items:center;gap:12px;height:40px;margin-bottom:16px}
+.tr2 .t2-pg .seg{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.tr2 .t2-pg .seg i{height:5px;border-radius:3px;background:#3A3940}
+.tr2 .t2-pg .seg i.on{background:var(--o)}
+.tr2 .t2-pg>span:last-child{font-size:12.5px;font-weight:600;color:var(--mu)}
+.tr2 .t2-rg{position:relative;display:grid;place-items:center;width:176px;height:176px;margin:6px auto 0;border-radius:50%;background:conic-gradient(var(--o) 0 31.6%,transparent 31.6% 33.3%,var(--o) 33.3% 64.9%,transparent 64.9% 66.6%,var(--o) 66.6% 98.3%,transparent 98.3% 100%)}
+.tr2 .t2-rg::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--bg)}
+.tr2 .t2-rg div{position:relative;text-align:center}
+.tr2 .t2-rg b{display:block;font:700 58px/1 var(--fd)}
+.tr2 .t2-rg small{display:block;margin-top:4px;font-size:13px;font-weight:600;color:var(--mu2)}
+.tr2 .t2-ctr{text-align:center}
+.tr2 .t2-ctr .t2-h{margin-top:18px}
+.tr2 .t2-ctr .t2-h em{display:inline}
+.tr2 .t2-cl{margin-top:18px;padding:4px 16px;border-radius:16px;background:var(--s1)}
+.tr2 .t2-cl div{display:flex;align-items:center;gap:10px;padding:11px 0;font-size:14px}
+.tr2 .t2-cl div+div{border-top:1px solid var(--ln)}
+.tr2 .t2-cl i{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--o);color:var(--o)}
+.tr2 .t2-cl i .ck{width:10px;height:10px}
+.tr2 .t2-cl span{color:var(--mu);font-size:12.5px;margin-left:auto}
+.tr2 .t2-tbi{margin-top:18px;padding:22px 8px 14px;border-radius:18px;background:var(--s1)}
+.tr2 .t2-tbi .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tr2 .t2-tbi .tabs span{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:var(--mu2)}
+.tr2 .t2-tbi .tabs .ic{width:22px;height:22px}
+.tr2 .t2-tbi .tabs em{position:absolute;top:-12px;left:calc(50% + 6px);display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--o);color:#fff;font:700 10px var(--fd);font-style:normal}
+.tr2 .t2-tbi p{margin:14px 8px 0;font-size:12px;line-height:1.4;color:var(--mu);text-align:center}
+.tr2 .t2-tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.tr2 .t2-tl{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:178px;padding:12px;border-radius:16px;background:#1a1a1d center/cover no-repeat;overflow:hidden;isolation:isolate}
+.tr2 .t2-tl::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,18,20,.1) 0%,rgba(18,18,20,0) 35%,rgba(18,18,20,.85) 100%)}
+.tr2 .t2-tl b{font:700 14px/1.2 var(--fd)}
+.tr2 .t2-tl small{display:block;margin-top:3px;font-size:11.5px;line-height:1.3;color:rgba(255,255,255,.8)}
+.tr2 .t2-tl .chp{position:absolute;top:8px;left:8px;height:22px;padding:0 8px;font-size:11px}
+.tr2 .t2-tl .rd{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75);color:transparent}
+.tr2 .t2-tl .rd .ck{width:11px;height:11px}
+.tr2 .t2-tl.on{outline:2px solid var(--o);outline-offset:-2px}
+.tr2 .t2-tl.on .rd{background:var(--o);box-shadow:none;color:#fff}
 </style>
 </head>
 <body>
@@ -469,9 +625,19 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
   <section class="ip-sec" id="ind"><div class="item-h"><b>10</b><h3>Индивидуальная программа · Тренер в кадре</h3></div>
   <p class="ip-l">Вся цепочка из Figma: 1 — программа не куплена, 2 — готовится (вкладка «Тренировки»), 3 — в процессе, 4 — готова и ссылка на Telegram, 5 — экран продажи, прокрученный до отзывов. Экраны прокручиваются внутри, как в телефоне. Отзывы и ссылка на Telegram — заглушки, как в Figma.</p>
   <div class="row ip" id="ri"></div></section>
-  <section class="ip-sec" id="trial"><div class="item-h"><b>11</b><h3>Пробный период · 3 дня бесплатно</h3></div>
-  <p class="ip-l">Триал в стиле «Тренер в кадре», тексты — из Figma (Trial Paywall). Фото без оранжевой заливки из Figma, со своим легким наложением. Три экрана как в Figma: 1 — открытый экран, 2 — прокрутка до карусели «Что внутри», 3 — карусель пролистана до конца. Экран и карусель прокручиваются, кнопка «Начать бесплатно» всегда внизу.</p>
-  <div class="row ip" id="rt"></div></section>
+  <section class="ip-sec" id="trial"><div class="item-h"><b>11</b><h3>Пробный период · 3 дня PRO после регистрации</h3></div>
+  <p class="ip-l">По описанию из Figma (раздел «2. Регистрация/Авторизация»): после регистрации пользователь получает N дней PRO, ему предлагают интерактивное обучение, затем показывают базовую программу по опросу — выбор можно сменить. Покупок на экранах нет. Цвета и компоненты — из основного дизайна приложения: фон и карточки, оранжевые кнопки с белым текстом, плашки «Активна» и «Рекомендовано тебе», выбор как у недель, иконки в оранжевых квадратах. N = 3, как в Figma, меняется одной цифрой.</p>
+  <div class="tvh"><b>A</b><h4>Список под картинкой</h4></div>
+  <div class="row ip tr2" id="rt"></div>
+  <div class="tvh"><b>B</b><h4>Фото-шапка и плитки</h4></div>
+  <p class="ip-l">Большое фото сверху, дни подарка — карточками, PRO и шаги обучения — плитками и каруселью, программы — каруселью больших карточек. Карточки программ можно выбирать нажатием, кнопка меняет название.</p>
+  <div class="row ip tr2" id="rtb"></div>
+  <div class="tvh"><b>C</b><h4>Внутри приложения</h4></div>
+  <p class="ip-l">Подарок встроен прямо во вкладку «Тренировки»: баннер «PRO в подарок» с плашкой дней, как у спеццены, строка «Подписка PRO · Активна», карточка программы, недели и день с кнопкой «Начать» — как в приложении. Обучение — шторкой поверх экрана, выбор программы — экран «Программы».</p>
+  <div class="row ip tr2" id="rtc"></div>
+  <div class="tvh"><b>D</b><h4>По шагам</h4></div>
+  <p class="ip-l">Три шага с полоской прогресса сверху: кольцо из дней подарка, обучение на примере нижнего меню приложения, программы сеткой 2 × 3 с отметкой «По опросу».</p>
+  <div class="row ip tr2" id="rtd"></div></section>
 </div>
 
 <script>
@@ -826,71 +992,231 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
 })();
 </script>
 <script>
-/* Пробный период — 3 экрана, тексты и картинки из Figma (Trial Paywall) */
+/* 11 · Триал — по описанию из Figma (2. Регистрация/Авторизация):
+   после регистрации N дней PRO → предлагаем интерактивное обучение → базовая программа по опросу, выбор можно сменить.
+   Цвета и компоненты — из основного дизайна приложения (раздел «5. Программа тренировок»). */
 (function () {
   'use strict';
+  const N = 3; /* сколько дней PRO дарим после регистрации */
+  const DW = n => (n % 10 === 1 && n % 100 !== 11) ? 'день' : ([2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100)) ? 'дня' : 'дней';
   const I = {
-    x: '<path d="M4 4l8 8M12 4 4 12"/>', arr: '<path d="M3 8h10M9 4l4 4-4 4"/>', chev: '<path d="M6 3.5 10.5 8 6 12.5"/>',
-    gift: '<rect x="2" y="6" width="12" height="8" rx="1.5"/><path d="M2 9h12M8 6v8M8 6S6.5 2.5 4.8 3.4 6 6 8 6zm0 0s1.5-3.5 3.2-2.6S10 6 8 6z"/>',
-    dumb: '<path d="M2 6v4M4.5 4.5v7M11.5 4.5v7M14 6v4M4.5 8h7"/>', fire: '<path d="M8 14.5c2.8 0 4.5-1.9 4.5-4.4 0-2.4-1.6-3.6-2.4-5.6-.4 1.4-1.1 2-1.9 2.4C8.3 5 7.3 3 5.8 1.5c.1 2.6-2.3 4.5-2.3 7.7 0 3 1.8 5.3 4.5 5.3z"/>',
-    run: '<circle cx="9.5" cy="2.8" r="1.4"/><path d="m4 14 2.5-4 2 1.5V15M6.5 10 7.5 6l3 1.5 1.5 2.5M7.5 6 5 6.5 3.5 9"/>',
+    x: '<path d="M4 4l8 8M12 4 4 12"/>', back: '<path d="M10 3.5 5.5 8l4.5 4.5"/>', arr: '<path d="M3 8h10M9 4l4 4-4 4"/>',
+    crown: '<path d="M2.5 5.5 5.5 8 8 3.5 10.5 8l3-2.5-1.2 6.5H3.7z"/>',
+    fire: '<path d="M8 14.5c2.8 0 4.5-1.9 4.5-4.4 0-2.4-1.6-3.6-2.4-5.6-.4 1.4-1.1 2-1.9 2.4C8.3 5 7.3 3 5.8 1.5c.1 2.6-2.3 4.5-2.3 7.7 0 3 1.8 5.3 4.5 5.3z"/>',
+    dumb: '<path d="M2 6v4M4.5 4.5v7M11.5 4.5v7M14 6v4M4.5 8h7"/>',
+    eye: '<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/>',
+    food: '<path d="M4 1.8v4.4a1.6 1.6 0 0 0 3.2 0V1.8M5.6 1.8v12.4M11.5 14.2V1.8c-1.7.6-2.6 2.4-2.6 4.6 0 1.5.9 2.4 2.6 2.4"/>',
+    target: '<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="3"/><circle cx="8" cy="8" r=".6"/>',
     chat: '<path d="M3 3.5h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H7.5L4.5 14v-2.5H3a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z"/>',
-    star: '<path d="m8 1.8 1.8 3.8 4.1.5-3 2.9.8 4.1L8 11.1l-3.7 2 .8-4.1-3-2.9 4.1-.5z"/>', grid: '<rect x="2" y="2" width="5" height="5" rx="1.2"/><rect x="9" y="2" width="5" height="5" rx="1.2"/><rect x="2" y="9" width="5" height="5" rx="1.2"/><rect x="9" y="9" width="5" height="5" rx="1.2"/>'
+    chart: '<path d="M2.5 13.5h11M4.5 11V8M8 11V4.5M11.5 11V6.5"/>',
+    cam: '<path d="M2 5.5a1 1 0 0 1 1-1h2l1-1.5h4l1 1.5h2a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/><circle cx="8" cy="8.6" r="2.3"/>',
+    note: '<rect x="3" y="2" width="10" height="12" rx="1.5"/><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"/>',
+    book: '<path d="M8 4.2C6.6 3 4.6 2.6 2 2.8v9.6c2.6-.2 4.6.2 6 1.4 1.4-1.2 3.4-1.6 6-1.4V2.8c-2.6-.2-4.6.2-6 1.4zM8 4.2v9.6"/>',
+    play: '<path d="M5 3.5v9l7-4.5z"/>',
+    home: '<path d="M2.5 7.2 8 2.5l5.5 4.7V13a1 1 0 0 1-1 1h-3v-4h-3v4h-3a1 1 0 0 1-1-1z"/>',
+    user: '<circle cx="8" cy="5.5" r="2.8"/><path d="M2.8 14c.6-2.8 2.7-4.3 5.2-4.3s4.6 1.5 5.2 4.3"/>',
+    list: '<path d="M5.5 4h8M5.5 8h8M5.5 12h8"/><circle cx="2.6" cy="4" r=".7"/><circle cx="2.6" cy="8" r=".7"/><circle cx="2.6" cy="12" r=".7"/>',
+    clock: '<circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.4"/>', swap: '<path d="M3 5.5h9.5L10 3M13 10.5H3.5L6 13"/>', gift: '<rect x="2" y="6" width="12" height="8" rx="1.5"/><path d="M2 9h12M8 6v8M8 6S6.5 2.5 4.8 3.4 6 6 8 6zm0 0s1.5-3.5 3.2-2.6S10 6 8 6z"/>'
   };
-  const RGB = { o: '227,123,0', sky: '76,185,255', pink: '255,94,142', vio: '160,124,255', teal: '46,211,192', g: '47,214,123' };
   const ic = (n, c) => `<svg class="ic${c ? ' ' + c : ''}" viewBox="0 0 16 16" aria-hidden="true">${I[n]}</svg>`;
   const ck = () => '<svg class="ck" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg>';
-  const cr = c => `--cr:${RGB[c]}`;
+  const rows = list => `<div class="t2-ls">${list.map(r => `<div class="t2-r"><span class="sq">${ic(r[0])}</span><div><b>${r[1]}</b><small>${r[2]}</small></div>${r[3] ? `<span class="tm">${r[3]}</span>` : ''}</div>`).join('')}</div>`;
+  /* кнопки — поверх низа экрана, не sticky: так они видны в любом браузере */
+  const scr = (body, bar) => `<div class="ipg"><div class="sc t2pb${bar.includes('t2-ob') ? ' two' : ''}">${body}</div><div class="sb t2-abs">${bar}</div></div>`;
 
-  /* тексты — из Figma */
-  const STEPS = [
-    ['o', 'Сейчас', 'Полный доступ к программе', '48 тренировок, видео, аналитика'],
-    ['sky', 'День 2', 'Напомним о пробном периоде', 'Push с возможностью отменить в 1 клик'],
-    ['g', 'День 3', 'Программа остаётся твоей навсегда', 'Одноразовая оплата · без подписок, без списаний дальше']
+  /* состав PRO — из текущих экранов подписок приложения */
+  const PRO = [
+    ['dumb', 'Все программы тренировок', 'для зала и дома, с видео упражнений'],
+    ['eye', 'Проверка техники', 'куратор посмотрит видео и подскажет'],
+    ['food', 'ИИ-нутрициолог', 'дневник питания и рецепты'],
+    ['target', 'Коррекция КБЖУ', 'куратор поправит норму под цель'],
+    ['chat', 'Чат с куратором', 'вопросы прямо в приложении'],
+    ['chart', 'Аналитика и замеры', 'вес, объемы, шаги, сон']
   ];
-  const CARDS = [
-    ['sky', 'dumb', 'Тренировки', '180+ тренировок', 'видео + замены', 'trial/t-train.jpg', '50% 30%'],
-    ['pink', 'fire', 'Прогресс', 'AI аналитика', 'еженедельные отчёты', 'trial/t-progress.jpg', '55% 50%'],
-    ['vio', 'run', 'Уроки', '40 уроков', 'питание и привычки', 'trial/t-lessons.jpg', '55% 40%'],
-    ['teal', 'chat', 'Чат', 'Поддержка тренера', 'чат 24/7', 'trial/t-chat.jpg', '50% 14%']
+  const s1 = scr(
+    `<div class="t2-bar"><span class="t2-logo">ЯB<em>OO</em>M</span><span class="ib">${ic('x')}</span></div>` +
+    '<div class="t2-hi"><span class="t2-av"></span><div><b>Анастасия, привет!</b><small>Профиль создан</small></div></div>' +
+    `<h3 class="t2-h">Дарим <em>${N} ${DW(N)} PRO</em></h3>` +
+    '<p class="t2-p">Подарок за регистрацию: все функции PRO уже открыты, пользуйтесь без ограничений.</p>' +
+    `<div class="t2-pc" style="background-image:url(img/pw-pro.jpg);background-position:50% 62%"><span class="chp g">${ic('crown')}Активна</span><span class="nm">Подписка PRO</span>` +
+    `<div class="t2-mt"><span><i>${ck()}</i>${N} ${DW(N)} бесплатно</span><span><i>${ck()}</i>все функции</span></div></div>` +
+    `<div class="t2-days"><div class="r"><b>Осталось ${N} ${DW(N)}</b><span>из ${N}</span></div><div class="t2-seg">${Array.from({ length: N }, (_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div>` +
+    `<div class="t2-dl">${Array.from({ length: N }, (_, i) => `<span>${i === 0 ? 'Сегодня' : 'День ' + (i + 1)}</span>`).join('')}</div></div>` +
+    '<div class="t2-sh"><b>Что открыто в PRO</b></div>' + rows(PRO) +
+    '<p class="fine">Когда подарочные дни закончатся, PRO можно продлить в магазине.</p>',
+    `<button class="cta">${ic('arr')}Продолжить</button>`);
+
+  /* обучение — по разделам приложения */
+  const LEARN = [
+    ['dumb', 'Тренировки', 'как начать день и заменить упражнение', '30 сек'],
+    ['cam', 'Питание', 'как добавить еду по фото', '20 сек'],
+    ['note', 'Дневник', 'вес, замеры и самочувствие', '20 сек'],
+    ['book', 'Обучение', 'уроки по технике и питанию', '15 сек'],
+    ['chat', 'Чат с куратором', 'как задать вопрос и отправить видео', '20 сек']
   ];
+  const s2 = scr(
+    `<div class="t2-bar"><span class="ib">${ic('back')}</span><span class="t2-skip">Пропустить</span></div>` +
+    '<h3 class="t2-h">Покажем, <em>как все устроено</em></h3>' +
+    '<p class="t2-p">Короткое интерактивное обучение: пройдемся по разделам приложения и покажем главное.</p>' +
+    `<div class="t2-pc" style="background-image:url(img/trial/t-progress.jpg);background-position:55% 40%"><span class="chp">${ic('book')}Обучение</span><span class="nm">5 шагов · 2 минуты</span><p>Можно пройти сейчас или позже в профиле</p></div>` +
+    '<div class="t2-sh"><b>Что покажем</b></div>' + rows(LEARN),
+    `<button class="cta">${ic('play')}Пройти обучение</button><button class="t2-ob">Позже</button>`);
 
-  const page = () => `<div class="ipg"><div class="sc">` +
-    `<div class="tr-top"><div class="bar"><span class="tr-logo">ЯB<em>OO</em>M</span><span class="ib">${ic('x')}</span></div>` +
-    `<span class="bdg">${ic('gift')}3 дня бесплатно</span><h3 class="tr-h">Программа <em>тренировок</em></h3>` +
-    '<p class="tr-l">Пробуй 3 дня. Если зайдёт — купи разово, без подписок. Нет — отмена в 1 клик, ничего не спишем</p></div>' +
-    `<div class="s3"><div style="${cr('o')}"><b>3 дня</b><span>бесплатно</span></div><div style="${cr('sky')}"><b>1 клик</b><span>отмена</span></div><div style="${cr('g')}"><b>1 раз</b><span>оплата, без подписок</span></div></div>` +
-    '<div class="sh"><b>Как работает пробный период</b></div>' +
-    `<div class="tv">${STEPS.map((x, i) => `<div class="tv-i" style="${cr(x[0])}"><span class="tv-n">${i + 1}</span><div><b>${x[2]}<span class="tr-when">${x[1]}</span></b><span>${x[3]}</span></div></div>`).join('')}</div>` +
-    '<div class="sh" data-at="car"><b>Что внутри</b><span>листайте →</span></div>' +
-    `<div class="tr-car">${CARDS.map(c => `<div class="tr-cd" style="${cr(c[0])}"><div class="ph" style="background-image:url(img/${c[5]});background-position:${c[6]}"><span class="ch">${ic(c[1])}${c[2]}</span></div><div class="tx"><b>${c[3]}</b><small>${c[4]}</small></div></div>`).join('')}</div>` +
-    '<div class="sh" data-at="prog"><b>Рекомендовано тебе</b></div>' +
-    `<div class="tr-pc"><div class="ph"><span class="bdg">${ic('fire')}Рекомендовано тебе</span></div><div class="in"><span class="nm">Индивидуальная</span>` +
-    `<div class="tr-mt">${[['12', 'недель'], ['4', 'х/нед'], ['48', 'упражнений']].map(m => `<span><i>${ck()}</i><b>${m[0]}</b>${m[1]}</span>`).join('')}</div>` +
-    `<div class="tr-pr"><div><span class="num">9&nbsp;990&nbsp;₽</span><small>единоразово · доступ навсегда</small></div><span class="go">Открыть${ic('arr')}</span></div></div></div>` +
-    `<div class="tr-all"><i>${ic('grid')}</i><div><b>Посмотреть все 6 программ</b><small>Сила, кардио, восстановление · от 1&nbsp;490&nbsp;₽</small></div>${ic('chev', 'chev')}</div>` +
-    '<div class="sh"><b>Отзывы</b></div>' +
-    '<div class="tr-rv"><span class="av"></span><div><span class="stars">★★★★★</span><p>«Сбросила 7 кг за 2 месяца, не голодая. Колени больше не хрустят»</p><small>Анна, 32 · 8 недель в ЯBoom</small></div></div>' +
-    '<p class="fine">3 дня бесплатно. На второй день пришлем напоминание, отменить можно в 1 клик — ничего не спишем.</p>' +
-    `<div class="sb tr-sb"><button class="cta"><span class="cv"><b>Начать бесплатно</b><small>3 дня · отмена в 1 клик</small></span><span class="ca">${ic('arr')}</span></button></div>` +
-    '</div></div>';
+  /* программы — список из описания: новичок, средний, продвинутый, дома, в зале, ягодицы без ног */
+  const PROGS = [
+    ['Средний', 'для тех, кто тренируется регулярно', 'trial/t-train.jpg', '50% 20%'],
+    ['Продвинутый', 'больше объема и интенсивности', 'trial/t-lessons.jpg', '55% 40%'],
+    ['Дома', 'без тренажеров, с минимумом инвентаря', 'pw-base.jpg', '55% 70%'],
+    ['В зале', 'тренажеры и свободные веса', 'trial/t-chat.jpg', '50% 15%'],
+    ['Ягодицы без ног', 'акцент на ягодицы', 'gym-kettlebell.jpg', '50% 50%']
+  ];
+  const s3 = scr(
+    `<div class="t2-bar"><span class="ib">${ic('back')}</span></div>` +
+    '<h3 class="t2-h">Ваша <em>программа</em></h3>' +
+    '<p class="t2-p">Подобрали по ответам в опросе. Если хотите другую — выберите ниже, сменить можно в любой момент.</p>' +
+    '<div class="t2-cr"><span class="t2-c on">Похудеть</span><span class="t2-c">Опыт: новичок</span><span class="t2-c">В зале</span></div>' +
+    `<div class="t2-pc" style="background-image:url(img/trial/t-progress.jpg);background-position:55% 45%"><span class="chp">${ic('fire')}Рекомендовано тебе</span><span class="nm">Новичок</span>` +
+    `<div class="t2-mt"><span><i>${ck()}</i>базовые упражнения</span><span><i>${ck()}</i>видео техники</span></div></div>` +
+    '<div class="t2-sh"><b>Другие программы</b><span>выбор можно сменить</span></div>' +
+    PROGS.map(p => `<div class="t2-pr"><span class="th" style="background-image:url(img/${p[2]});background-position:${p[3]}"></span><div><b>${p[0]}</b><small>${p[1]}</small></div><span class="rd"></span></div>`).join(''),
+    `<button class="cta">${ic('dumb')}Начать программу</button>`);
 
-  const LBL = [['1', 'Триал'], ['2', 'Прокрутка до карусели'], ['3', 'Карусель пролистана']];
+  const LBL = [['1', `${N} ${DW(N)} PRO в подарок`], ['2', 'Обучение'], ['3', 'Программа по опросу']];
   const row = document.getElementById('rt');
-  row.innerHTML = LBL.map(l => `<div class="col"><span><em>${l[0]}</em> · ${l[1]}</span>${page()}</div>`).join('');
-  /* экраны 2 и 3 — тот же экран, прокрученный, как Trial Paywall/Скрол и Скрол 2 в Figma */
-  function place() {
-    const cols = row.children;
-    const sc2 = cols[1].querySelector('.sc'), car2 = cols[1].querySelector('.tr-car');
-    sc2.scrollTop = sc2.querySelector('[data-at="car"]').offsetTop - 60;
-    car2.scrollLeft = car2.querySelector('.tr-cd').offsetWidth + 10;
-    const sc3 = cols[2].querySelector('.sc'), car3 = cols[2].querySelector('.tr-car');
-    sc3.scrollTop = sc3.querySelector('[data-at="car"]').offsetTop - 60;
-    car3.scrollLeft = car3.scrollWidth;
+  row.innerHTML = [s1, s2, s3].map((s, i) => `<div class="col"><span><em>${LBL[i][0]}</em> · ${LBL[i][1]}</span>${s}</div>`).join('');
+  /* выбор программы — можно потыкать */
+  row.addEventListener('click', e => {
+    const p = e.target.closest('.t2-pr'); if (!p) return;
+    p.parentElement.querySelectorAll('.t2-pr').forEach(x => x.classList.toggle('on', x === p));
+  });
+  /* ---------- общие данные для вариантов B, C, D ---------- */
+  const PRG = [ /* программы из описания + фото */
+    ['Новичок', 'базовые упражнения и техника', 'trial/t-progress.jpg', '55% 45%'],
+    ['Средний', 'для тех, кто тренируется регулярно', 'trial/t-train.jpg', '50% 20%'],
+    ['Продвинутый', 'больше объема и интенсивности', 'trial/t-lessons.jpg', '55% 40%'],
+    ['Дома', 'без тренажеров', 'pw-base.jpg', '55% 72%'],
+    ['В зале', 'тренажеры и свободные веса', 'trial/t-chat.jpg', '50% 14%'],
+    ['Ягодицы без ног', 'акцент на ягодицы', 'pw-ind.jpg', '50% 8%']
+  ];
+  const ANS = ['Цель: похудеть', 'Опыт: новичок', 'Место: зал'];
+  const nd = `${N} ${DW(N)}`;
+  const dayN = i => i === 0 ? 'Сегодня' : 'День ' + (i + 1);
+  const mt = a => `<div class="t2-mt">${a.map(x => `<span><i>${ck()}</i>${x}</span>`).join('')}</div>`;
+  const pcard = (p, i, extra) => `<div class="t2-pc pk${i === 0 ? ' on' : ''}" data-n="${p[0]}" style="background-image:url(img/${p[2]});background-position:${p[3]}">` +
+    (i === 0 ? `<span class="chp">${ic('fire')}Рекомендовано тебе</span>` : '') + `<span class="rd">${ck()}</span>` +
+    `<span class="nm">${p[0]}</span>${mt([p[1]])}${extra || ''}</div>`;
+  const TAB = [['home', 'Главная'], ['dumb', 'Тренировки'], ['food', 'Питание'], ['book', 'Обучение'], ['user', 'Профиль']];
+  const tabbar = on => `<div class="tabbar">${TAB.map((t, i) => `<span${i === on ? ' class="on"' : ''}>${ic(t[0])}${t[1]}</span>`).join('')}</div>`;
+
+  /* ===== B · Фото-шапка и плитки ===== */
+  const B1 = scr(
+    `<div class="t2-hero" style="background-image:url(img/pw-pro.jpg);background-position:50% 58%"><div class="t2-bar"><span class="t2-logo">ЯB<em>OO</em>M</span><span class="ib">${ic('x')}</span></div>` +
+    `<div><span class="chp g">${ic('crown')}PRO активна</span><h3 class="t2-h">${nd} PRO <em>в подарок</em></h3><p class="t2-p">Анастасия, это подарок за регистрацию: все функции PRO уже открыты.</p></div></div>` +
+    `<div class="t2-dc">${Array.from({ length: N }, (_, i) => `<div${i === 0 ? ' class="on"' : ''}><small>${i === 0 ? 'сейчас' : 'потом'}</small><b>${dayN(i)}</b></div>`).join('')}</div>` +
+    '<div class="t2-sh"><b>Что открыто в PRO</b></div>' +
+    `<div class="t2-g2">${PRO.map(r => `<div><span class="sq">${ic(r[0])}</span><div><b>${r[1]}</b><small>${r[2]}</small></div></div>`).join('')}</div>` +
+    '<p class="fine">Когда подарочные дни закончатся, PRO можно продлить в магазине.</p>',
+    `<button class="cta">${ic('arr')}Продолжить</button>`);
+  const B2 = scr(
+    `<div class="t2-hero" style="background-image:url(img/trial/t-lessons.jpg);background-position:55% 30%;min-height:310px"><div class="t2-bar"><span class="ib">${ic('back')}</span><span class="t2-skip">Пропустить</span></div>` +
+    `<div><span class="chp">${ic('book')}Обучение</span><h3 class="t2-h">Покажем, <em>как все устроено</em></h3><p class="t2-p">5 коротких шагов по разделам приложения, около 2 минут.</p></div></div>` +
+    '<div class="t2-sh"><b>Шаги обучения</b><span>листайте →</span></div>' +
+    `<div class="t2-car">${LEARN.map((r, i) => `<div class="t2-sc"><div class="tp"><span class="sq">${ic(r[0])}</span><span class="nn">${i + 1}/5</span></div><div><b>${r[1]}</b><small>${r[2]}</small></div><span class="tm">${r[3]}</span></div>`).join('')}</div>` +
+    `<div class="t2-st"><div class="r">${ic('clock')}<b>Можно пройти позже</b></div><p>Обучение останется в профиле, в разделе «Обучение».</p></div>`,
+    `<button class="cta">${ic('play')}Пройти обучение</button><button class="t2-ob">Позже</button>`);
+  const B3 = scr(
+    `<div class="t2-bar"><span class="ib">${ic('back')}</span></div>` +
+    '<h3 class="t2-h">Ваша <em>программа</em></h3><p class="t2-p">Подобрали по опросу. Листайте, чтобы выбрать другую — сменить можно в любой момент.</p>' +
+    `<div class="t2-car pkg" style="margin-top:16px">${PRG.map((p, i) => pcard(p, i)).join('')}</div>` +
+    `<div class="t2-dots">${PRG.map((_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div>` +
+    `<div class="t2-wy"><b>Почему «Новичок»</b>${mt(ANS)}</div>`,
+    `<button class="cta">${ic('dumb')}Начать «<span data-pn>Новичок</span>»</button>`);
+
+  /* ===== C · Внутри приложения ===== */
+  const home = () =>
+    `<div class="t2-ah"><b>Тренировки</b><span class="t2-pl">${ic('list')}Программы</span></div>` +
+    `<div class="t2-ban" style="background-image:url(img/pw-pro.jpg);background-position:50% 50%"><span class="pb"><b>${N}</b><small>${DW(N)} PRO</small></span><span class="nm">PRO в подарок</span><p>За регистрацию — все функции открыты</p></div>` +
+    `<div class="t2-st"><div class="r">${ic('crown')}<b>Подписка PRO</b><em>Активна</em></div><p>Осталось ${nd}: проверка техники, чат с куратором, коррекция КБЖУ</p></div>` +
+    `<div class="t2-pc" style="background-image:url(img/trial/t-progress.jpg);background-position:55% 45%;min-height:170px"><span class="chp">${ic('fire')}Рекомендовано тебе</span><span class="nm">Новичок</span>${mt(['по опросу', 'с видео'])}</div>` +
+    '<div class="t2-sh"><b>Текущая неделя</b></div>' +
+    `<div class="t2-cr nw">${['Неделя 1', 'Неделя 2', 'Неделя 3', 'Неделя 4'].map((w, i) => `<span class="t2-c${i === 0 ? ' on' : ''}">${w}</span>`).join('')}</div>` +
+    `<button class="t2-ob sm">${ic('swap')}Изменить программу</button>` +
+    `<div class="t2-day"><div class="in"><div><b>Понедельник</b><small><span>${ic('dumb')}4 упражнения</span><span>${ic('clock')}25 мин</span></small></div><span class="sq">${ic('user')}</span></div><div class="go">${ic('play')}Начать</div></div>`;
+  const C1 = `<div class="ipg"><div class="sc tb">${home()}</div>${tabbar(1)}</div>`;
+  const C2 = `<div class="ipg"><div class="sc tb">${home()}</div>${tabbar(1)}<div class="t2-dim"></div><div class="t2-sheet"><div class="hd"></div>` +
+    '<h3 class="t2-h">Покажем, <em>как все устроено</em></h3><p class="t2-p">Короткое обучение по разделам приложения — около 2 минут.</p>' + rows(LEARN) +
+    `<button class="cta">${ic('play')}Пройти обучение</button><button class="t2-ob">Позже</button></div></div>`;
+  const C3 = scr(
+    `<div class="t2-tt"><span class="ib">${ic('back')}</span><b>Программы</b><span class="sp"></span></div>` +
+    `<div class="t2-cr nw">${['Все', 'Новичок', 'Средний', 'Продвинутый', 'Дома'].map((w, i) => `<span class="t2-c${i === 0 ? ' on' : ''}">${w}</span>`).join('')}</div>` +
+    `<div class="t2-lst pkg" style="margin-top:4px">${PRG.map((p, i) => pcard(p, i)).join('')}</div>`,
+    `<button class="cta">${ic('dumb')}Начать «<span data-pn>Новичок</span>»</button>`);
+
+  /* ===== D · По шагам ===== */
+  const prog = k => `<div class="t2-pg"><span class="ib">${ic(k === 1 ? 'x' : 'back')}</span><span class="seg">${[1, 2, 3].map(i => `<i${i <= k ? ' class="on"' : ''}></i>`).join('')}</span><span>${k} из 3</span></div>`;
+  const D1 = scr(prog(1) +
+    `<div class="t2-ctr"><div class="t2-rg"><div><b>${N}</b><small>${DW(N)} PRO</small></div></div>` +
+    '<h3 class="t2-h">PRO <em>в подарок</em></h3><p class="t2-p">Анастасия, это за регистрацию. Все функции PRO уже открыты.</p></div>' +
+    `<div class="t2-cl">${PRO.map(r => `<div><i>${ck()}</i>${r[1]}</div>`).join('')}</div>`,
+    `<button class="cta">${ic('arr')}Дальше</button>`);
+  const STP = [['Главная', 'план на день и прогресс'], ['Тренировки', 'как начать день и заменить упражнение'], ['Питание', 'как добавить еду по фото'], ['Обучение', 'уроки по технике и питанию'], ['Профиль', 'подписка, чат с куратором, настройки']];
+  const D2 = scr(prog(2) +
+    '<h3 class="t2-h">Покажем, <em>как все устроено</em></h3><p class="t2-p">Пройдемся по нижнему меню — 5 шагов, около 2 минут.</p>' +
+    `<div class="t2-tbi"><div class="tabs">${TAB.map((t, i) => `<span>${ic(t[0])}${t[1]}<em>${i + 1}</em></span>`).join('')}</div><p>Подсветим каждый раздел и покажем главное</p></div>` +
+    `<div class="t2-ls" style="margin-top:10px">${STP.map((s, i) => `<div class="t2-r"><span class="sq">${i + 1}</span><div><b>${s[0]}</b><small>${s[1]}</small></div></div>`).join('')}</div>`,
+    `<button class="cta">${ic('play')}Пройти обучение</button><button class="t2-ob">Позже</button>`);
+  const D3 = scr(prog(3) +
+    '<h3 class="t2-h">Выберите <em>программу</em></h3><p class="t2-p">Отметили подходящую по опросу. Сменить можно в любой момент.</p>' +
+    `<div class="t2-tg pkg">${PRG.map((p, i) => `<div class="t2-tl pk${i === 0 ? ' on' : ''}" data-n="${p[0]}" style="background-image:url(img/${p[2]});background-position:${p[3]}">${i === 0 ? `<span class="chp">${ic('fire')}По опросу</span>` : ''}<span class="rd">${ck()}</span><b>${p[0]}</b><small>${p[1]}</small></div>`).join('')}</div>`,
+    `<button class="cta">${ic('dumb')}Начать «<span data-pn>Новичок</span>»</button>`);
+
+  const put = (id, scrs, lbl) => { document.getElementById(id).innerHTML = scrs.map((s, i) => `<div class="col"><span><em>${i + 1}</em> · ${lbl[i]}</span>${s}</div>`).join(''); };
+  const L3 = [`${nd} PRO в подарок`, 'Обучение', 'Программа по опросу'];
+  put('rtb', [B1, B2, B3], L3);
+  put('rtc', [C1, C2, C3], ['Вкладка «Тренировки» с подарком', 'Обучение шторкой', 'Экран «Программы»']);
+  put('rtd', [D1, D2, D3], L3);
+  /* выбор программы в вариантах B, C, D */
+  document.getElementById('trial').addEventListener('click', e => {
+    const p = e.target.closest('.pk'); if (!p) return;
+    const g = p.closest('.pkg');
+    g.querySelectorAll('.pk').forEach(x => x.classList.toggle('on', x === p));
+    const n = p.closest('.ipg').querySelector('[data-pn]'); if (n) n.textContent = p.dataset.n;
+    const car = p.closest('.t2-car'); if (car) car.scrollTo({ left: p.offsetLeft - 18, behavior: 'smooth' });
+  });
+
+  /* карусели: тянуть мышью, точки следят за прокруткой и кликабельны */
+  const K = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--k')) || 1;
+  const near = el => { const kids = [...el.children]; let best = 0, d = 1e9; kids.forEach((c, i) => { const v = Math.abs(c.offsetLeft - 18 - el.scrollLeft); if (v < d) { d = v; best = i; } }); return best; };
+  function drag(el) {
+    el.classList.add('drg');
+    let id = null, x0 = 0, s0 = 0, moved = false;
+    el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; id = e.pointerId; x0 = e.clientX; s0 = el.scrollLeft; moved = false; });
+    el.addEventListener('pointermove', e => {
+      if (id !== e.pointerId) return;
+      const dx = (e.clientX - x0) / K();
+      if (!moved && Math.abs(dx) > 5) { moved = true; el.classList.add('on-drag'); el.setPointerCapture(id); }
+      if (moved) el.scrollLeft = s0 - dx;
+    });
+    const end = e => {
+      if (id !== e.pointerId) return; id = null;
+      if (!moved) return;
+      const c = el.children[near(el)];
+      if (el.classList.contains('t2-car') && c) el.scrollTo({ left: c.offsetLeft - 18, behavior: 'smooth' });
+      setTimeout(() => el.classList.remove('on-drag'), 350);
+      const block = ev => { ev.stopPropagation(); ev.preventDefault(); };
+      el.addEventListener('click', block, { capture: true, once: true });
+      setTimeout(() => el.removeEventListener('click', block, { capture: true }), 60);
+    };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
   }
-  place();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-  addEventListener('load', place);
+  document.querySelectorAll('.ip .rv, .tr2 .t2-car, .tr2 .t2-cr.nw').forEach(drag);
+  document.querySelectorAll('.tr2 .t2-car').forEach(car => {
+    const dots = car.nextElementSibling && car.nextElementSibling.classList.contains('t2-dots') ? [...car.nextElementSibling.children] : null;
+    if (!dots) return;
+    const sync = () => { const i = near(car); dots.forEach((d, j) => d.classList.toggle('on', i === j)); };
+    car.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    dots.forEach((d, j) => d.addEventListener('click', () => car.scrollTo({ left: car.children[j].offsetLeft - 18, behavior: 'smooth' })));
+  });
 })();
 </script>
 </body>
