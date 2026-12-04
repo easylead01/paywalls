@@ -612,6 +612,25 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
 .tr2 .t2-tl .rd .ck{width:11px;height:11px}
 .tr2 .t2-tl.on{outline:2px solid var(--o);outline-offset:-2px}
 .tr2 .t2-tl.on .rd{background:var(--o);box-shadow:none;color:#fff}
+.tr2 .t2-pc.xl{min-height:536px}
+.tr2 .t2-pc.xl.two{min-height:482px}
+.tr2 .t2-pl2{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--o);color:#fff;box-shadow:0 0 0 10px rgba(227,123,0,.25)}
+.tr2 .t2-pl2 .ic{width:30px;height:30px;margin-left:4px}
+.tr2 .t2-hero.full{min-height:732px}
+.tr2 .t2-hero.full.two{min-height:678px}
+.tr2 .t2-hero .chp{margin-bottom:12px}
+.tr2 .t2-hero .t2-h{margin-top:0}
+.tr2 .t2-car.tall .t2-pc{min-height:430px}
+.tr2 .t2-ctr.fill{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:620px}
+.tr2 .t2-ctr .t2-rg{width:220px;height:220px}
+.tr2 .t2-ctr .t2-rg b{font-size:72px}
+.tr2 .t2-ctr .t2-h{margin-top:14px}
+.tr2 .t2-ctr .t2-h em{display:block}
+.tr2 .t2-tl{height:196px}
+.tr2 .t2-tl .chp{position:static;align-self:flex-start;margin-bottom:7px}
+.tr2 .t2-ban .chp.tl{position:absolute;top:12px;left:12px}
+.tr2 .t2-ban+.t2-pc{margin-top:10px}
+.tr2 .t2-lst .t2-pc{min-height:132px}
 </style>
 </head>
 <body>
@@ -626,17 +645,17 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
   <p class="ip-l">Вся цепочка из Figma: 1 — программа не куплена, 2 — готовится (вкладка «Тренировки»), 3 — в процессе, 4 — готова и ссылка на Telegram, 5 — экран продажи, прокрученный до отзывов. Экраны прокручиваются внутри, как в телефоне. Отзывы и ссылка на Telegram — заглушки, как в Figma.</p>
   <div class="row ip" id="ri"></div></section>
   <section class="ip-sec" id="trial"><div class="item-h"><b>11</b><h3>Пробный период · 3 дня PRO после регистрации</h3></div>
-  <p class="ip-l">По описанию из Figma (раздел «2. Регистрация/Авторизация»): после регистрации пользователь получает N дней PRO, ему предлагают интерактивное обучение, затем показывают базовую программу по опросу — выбор можно сменить. Покупок на экранах нет. Цвета и компоненты — из основного дизайна приложения: фон и карточки, оранжевые кнопки с белым текстом, плашки «Активна» и «Рекомендовано тебе», выбор как у недель, иконки в оранжевых квадратах. N = 3, как в Figma, меняется одной цифрой.</p>
+  <p class="ip-l">Тексты на экранах — только из описания клиента в Figma (раздел «2. Регистрация/Авторизация»): после регистрации пользователь получает N дней подписки PRO; ему предлагают посмотреть интерактивное обучение, как пользоваться приложением; показывается базовая программа тренировок, которая больше всего подходит на основе опроса, выбор можно изменить. Программы: новичок, средний, продвинутый, дома, в зале, ягодицы без ног. Подписи кнопок и плашек, цвета и компоненты — из экранов приложения. N = 3, как на экране Trial в Figma; меняется одной цифрой.</p>
   <div class="tvh"><b>A</b><h4>Список под картинкой</h4></div>
   <div class="row ip tr2" id="rt"></div>
-  <div class="tvh"><b>B</b><h4>Фото-шапка и плитки</h4></div>
-  <p class="ip-l">Большое фото сверху, дни подарка — карточками, PRO и шаги обучения — плитками и каруселью, программы — каруселью больших карточек. Карточки программ можно выбирать нажатием, кнопка меняет название.</p>
+  <div class="tvh"><b>B</b><h4>Фото на весь экран</h4></div>
+  <p class="ip-l">Фото на весь экран, программы — каруселью больших карточек, листается мышью и пальцем.</p>
   <div class="row ip tr2" id="rtb"></div>
   <div class="tvh"><b>C</b><h4>Внутри приложения</h4></div>
-  <p class="ip-l">Подарок встроен прямо во вкладку «Тренировки»: баннер «PRO в подарок» с плашкой дней, как у спеццены, строка «Подписка PRO · Активна», карточка программы, недели и день с кнопкой «Начать» — как в приложении. Обучение — шторкой поверх экрана, выбор программы — экран «Программы».</p>
+  <p class="ip-l">Внутри вкладки «Тренировки», как в приложении: баннер «Подписка PRO» с плашкой «Активна», карточка программы, текущая неделя и день. Обучение — шторкой поверх экрана, выбор программы — экран «Программы».</p>
   <div class="row ip tr2" id="rtc"></div>
   <div class="tvh"><b>D</b><h4>По шагам</h4></div>
-  <p class="ip-l">Три шага с полоской прогресса сверху: кольцо из дней подарка, обучение на примере нижнего меню приложения, программы сеткой 2 × 3 с отметкой «По опросу».</p>
+  <p class="ip-l">По шагам с полоской прогресса: кольцо с днями PRO, обучение, программы сеткой 2 × 3.</p>
   <div class="row ip tr2" id="rtd"></div></section>
 </div>
 
@@ -992,201 +1011,118 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
 })();
 </script>
 <script>
-/* 11 · Триал — по описанию из Figma (2. Регистрация/Авторизация):
-   после регистрации N дней PRO → предлагаем интерактивное обучение → базовая программа по опросу, выбор можно сменить.
-   Цвета и компоненты — из основного дизайна приложения (раздел «5. Программа тренировок»). */
+/* 11 · Триал. Тексты — строго из описания клиента в Figma (раздел «2. Регистрация/Авторизация»):
+   «После регистрации пользователь получает N дней подписки PRO тарифа»,
+   «Предлагаем пользователю посмотреть интерактивное обучение, как пользоваться приложением»,
+   «Отображается базовая программа тренировок, которая больше всего подходит на основе опроса пользователя; пользователь может изменить выбор»,
+   программы: новичок, средний, продвинутый, дома, в зале, ягодицы без ног.
+   Подписи кнопок и плашек («Активна», «Рекомендовано тебе», «Начать», «Текущая неделя»…) — из экранов приложения. */
 (function () {
   'use strict';
-  const N = 3; /* сколько дней PRO дарим после регистрации */
+  const N = 3; /* N дней PRO: в описании «N», на экране Trial в Figma — 3 */
   const DW = n => (n % 10 === 1 && n % 100 !== 11) ? 'день' : ([2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100)) ? 'дня' : 'дней';
+  const nd = `${N} ${DW(N)}`;
   const I = {
     x: '<path d="M4 4l8 8M12 4 4 12"/>', back: '<path d="M10 3.5 5.5 8l4.5 4.5"/>', arr: '<path d="M3 8h10M9 4l4 4-4 4"/>',
     crown: '<path d="M2.5 5.5 5.5 8 8 3.5 10.5 8l3-2.5-1.2 6.5H3.7z"/>',
     fire: '<path d="M8 14.5c2.8 0 4.5-1.9 4.5-4.4 0-2.4-1.6-3.6-2.4-5.6-.4 1.4-1.1 2-1.9 2.4C8.3 5 7.3 3 5.8 1.5c.1 2.6-2.3 4.5-2.3 7.7 0 3 1.8 5.3 4.5 5.3z"/>',
-    dumb: '<path d="M2 6v4M4.5 4.5v7M11.5 4.5v7M14 6v4M4.5 8h7"/>',
-    eye: '<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/>',
-    food: '<path d="M4 1.8v4.4a1.6 1.6 0 0 0 3.2 0V1.8M5.6 1.8v12.4M11.5 14.2V1.8c-1.7.6-2.6 2.4-2.6 4.6 0 1.5.9 2.4 2.6 2.4"/>',
-    target: '<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="3"/><circle cx="8" cy="8" r=".6"/>',
-    chat: '<path d="M3 3.5h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H7.5L4.5 14v-2.5H3a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z"/>',
-    chart: '<path d="M2.5 13.5h11M4.5 11V8M8 11V4.5M11.5 11V6.5"/>',
-    cam: '<path d="M2 5.5a1 1 0 0 1 1-1h2l1-1.5h4l1 1.5h2a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/><circle cx="8" cy="8.6" r="2.3"/>',
-    note: '<rect x="3" y="2" width="10" height="12" rx="1.5"/><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"/>',
+    dumb: '<path d="M2 6v4M4.5 4.5v7M11.5 4.5v7M14 6v4M4.5 8h7"/>', food: '<path d="M4 1.8v4.4a1.6 1.6 0 0 0 3.2 0V1.8M5.6 1.8v12.4M11.5 14.2V1.8c-1.7.6-2.6 2.4-2.6 4.6 0 1.5.9 2.4 2.6 2.4"/>',
     book: '<path d="M8 4.2C6.6 3 4.6 2.6 2 2.8v9.6c2.6-.2 4.6.2 6 1.4 1.4-1.2 3.4-1.6 6-1.4V2.8c-2.6-.2-4.6.2-6 1.4zM8 4.2v9.6"/>',
-    play: '<path d="M5 3.5v9l7-4.5z"/>',
-    home: '<path d="M2.5 7.2 8 2.5l5.5 4.7V13a1 1 0 0 1-1 1h-3v-4h-3v4h-3a1 1 0 0 1-1-1z"/>',
+    play: '<path d="M5 3.5v9l7-4.5z"/>', home: '<path d="M2.5 7.2 8 2.5l5.5 4.7V13a1 1 0 0 1-1 1h-3v-4h-3v4h-3a1 1 0 0 1-1-1z"/>',
     user: '<circle cx="8" cy="5.5" r="2.8"/><path d="M2.8 14c.6-2.8 2.7-4.3 5.2-4.3s4.6 1.5 5.2 4.3"/>',
     list: '<path d="M5.5 4h8M5.5 8h8M5.5 12h8"/><circle cx="2.6" cy="4" r=".7"/><circle cx="2.6" cy="8" r=".7"/><circle cx="2.6" cy="12" r=".7"/>',
-    clock: '<circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.4"/>', swap: '<path d="M3 5.5h9.5L10 3M13 10.5H3.5L6 13"/>', gift: '<rect x="2" y="6" width="12" height="8" rx="1.5"/><path d="M2 9h12M8 6v8M8 6S6.5 2.5 4.8 3.4 6 6 8 6zm0 0s1.5-3.5 3.2-2.6S10 6 8 6z"/>'
+    clock: '<circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.4"/>', run: '<circle cx="9.5" cy="2.8" r="1.4"/><path d="m4 14 2.5-4 2 1.5V15M6.5 10 7.5 6l3 1.5 1.5 2.5M7.5 6 5 6.5 3.5 9"/>'
   };
   const ic = (n, c) => `<svg class="ic${c ? ' ' + c : ''}" viewBox="0 0 16 16" aria-hidden="true">${I[n]}</svg>`;
   const ck = () => '<svg class="ck" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.6-5"/></svg>';
-  const rows = list => `<div class="t2-ls">${list.map(r => `<div class="t2-r"><span class="sq">${ic(r[0])}</span><div><b>${r[1]}</b><small>${r[2]}</small></div>${r[3] ? `<span class="tm">${r[3]}</span>` : ''}</div>`).join('')}</div>`;
   /* кнопки — поверх низа экрана, не sticky: так они видны в любом браузере */
   const scr = (body, bar) => `<div class="ipg"><div class="sc t2pb${bar.includes('t2-ob') ? ' two' : ''}">${body}</div><div class="sb t2-abs">${bar}</div></div>`;
 
-  /* состав PRO — из текущих экранов подписок приложения */
-  const PRO = [
-    ['dumb', 'Все программы тренировок', 'для зала и дома, с видео упражнений'],
-    ['eye', 'Проверка техники', 'куратор посмотрит видео и подскажет'],
-    ['food', 'ИИ-нутрициолог', 'дневник питания и рецепты'],
-    ['target', 'Коррекция КБЖУ', 'куратор поправит норму под цель'],
-    ['chat', 'Чат с куратором', 'вопросы прямо в приложении'],
-    ['chart', 'Аналитика и замеры', 'вес, объемы, шаги, сон']
+  /* ---------- тексты клиента ---------- */
+  const T = {
+    proH: `${nd} <em>подписки PRO</em>`, proP: `После регистрации вы получаете ${nd} подписки PRO тарифа`,
+    eduH: 'Интерактивное <em>обучение</em>', eduP: 'Посмотрите, как пользоваться приложением',
+    prgH: 'Базовая программа <em>тренировок</em>', prgP: 'Больше всего подходит на основе вашего опроса. Выбор можно изменить'
+  };
+  const PRG = [ /* программы из описания; фото — для вида */
+    ['Новичок', 'trial/t-progress.jpg', '55% 45%'], ['Средний', 'trial/t-train.jpg', '50% 20%'], ['Продвинутый', 'trial/t-lessons.jpg', '55% 40%'],
+    ['Дома', 'pw-base.jpg', '55% 72%'], ['В зале', 'trial/t-chat.jpg', '50% 14%'], ['Ягодицы без ног', 'gym-kettlebell.jpg', '50% 50%']
   ];
-  const s1 = scr(
-    `<div class="t2-bar"><span class="t2-logo">ЯB<em>OO</em>M</span><span class="ib">${ic('x')}</span></div>` +
-    '<div class="t2-hi"><span class="t2-av"></span><div><b>Анастасия, привет!</b><small>Профиль создан</small></div></div>' +
-    `<h3 class="t2-h">Дарим <em>${N} ${DW(N)} PRO</em></h3>` +
-    '<p class="t2-p">Подарок за регистрацию: все функции PRO уже открыты, пользуйтесь без ограничений.</p>' +
-    `<div class="t2-pc" style="background-image:url(img/pw-pro.jpg);background-position:50% 62%"><span class="chp g">${ic('crown')}Активна</span><span class="nm">Подписка PRO</span>` +
-    `<div class="t2-mt"><span><i>${ck()}</i>${N} ${DW(N)} бесплатно</span><span><i>${ck()}</i>все функции</span></div></div>` +
-    `<div class="t2-days"><div class="r"><b>Осталось ${N} ${DW(N)}</b><span>из ${N}</span></div><div class="t2-seg">${Array.from({ length: N }, (_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div>` +
-    `<div class="t2-dl">${Array.from({ length: N }, (_, i) => `<span>${i === 0 ? 'Сегодня' : 'День ' + (i + 1)}</span>`).join('')}</div></div>` +
-    '<div class="t2-sh"><b>Что открыто в PRO</b></div>' + rows(PRO) +
-    '<p class="fine">Когда подарочные дни закончатся, PRO можно продлить в магазине.</p>',
-    `<button class="cta">${ic('arr')}Продолжить</button>`);
+  const REC = `<span class="chp">${ic('fire')}Рекомендовано тебе</span>`;
+  const ACT = `<span class="chp g">${ic('crown')}Активна</span>`;
+  const BTN = {
+    go: `<button class="cta">${ic('arr')}Продолжить</button>`,
+    edu: `<button class="cta">${ic('play')}Посмотреть обучение</button><button class="t2-ob">Пропустить</button>`,
+    start: `<button class="cta">${ic('dumb')}Начать</button>`
+  };
+  const bar1 = `<div class="t2-bar"><span class="t2-logo">ЯB<em>OO</em>M</span><span class="ib">${ic('x')}</span></div>`;
+  const barB = `<div class="t2-bar"><span class="ib">${ic('back')}</span></div>`;
 
-  /* обучение — по разделам приложения */
-  const LEARN = [
-    ['dumb', 'Тренировки', 'как начать день и заменить упражнение', '30 сек'],
-    ['cam', 'Питание', 'как добавить еду по фото', '20 сек'],
-    ['note', 'Дневник', 'вес, замеры и самочувствие', '20 сек'],
-    ['book', 'Обучение', 'уроки по технике и питанию', '15 сек'],
-    ['chat', 'Чат с куратором', 'как задать вопрос и отправить видео', '20 сек']
-  ];
-  const s2 = scr(
-    `<div class="t2-bar"><span class="ib">${ic('back')}</span><span class="t2-skip">Пропустить</span></div>` +
-    '<h3 class="t2-h">Покажем, <em>как все устроено</em></h3>' +
-    '<p class="t2-p">Короткое интерактивное обучение: пройдемся по разделам приложения и покажем главное.</p>' +
-    `<div class="t2-pc" style="background-image:url(img/trial/t-progress.jpg);background-position:55% 40%"><span class="chp">${ic('book')}Обучение</span><span class="nm">5 шагов · 2 минуты</span><p>Можно пройти сейчас или позже в профиле</p></div>` +
-    '<div class="t2-sh"><b>Что покажем</b></div>' + rows(LEARN),
-    `<button class="cta">${ic('play')}Пройти обучение</button><button class="t2-ob">Позже</button>`);
+  /* ===== A · Список под картинкой ===== */
+  const A1 = scr(bar1 + `<h3 class="t2-h">${T.proH}</h3><p class="t2-p">${T.proP}</p>` +
+    `<div class="t2-pc xl" style="background-image:url(img/pw-pro.jpg);background-position:50% 55%">${ACT}<span class="nm">Подписка PRO</span></div>`, BTN.go);
+  const A2 = scr(barB + `<h3 class="t2-h">${T.eduH}</h3><p class="t2-p">${T.eduP}</p>` +
+    `<div class="t2-pc xl two" style="background-image:url(img/pw-base.jpg);background-position:55% 60%"><span class="t2-pl2">${ic('play', 'f')}</span></div>`, BTN.edu);
+  const A3 = scr(barB + `<h3 class="t2-h">${T.prgH}</h3><p class="t2-p">${T.prgP}</p>` +
+    `<div class="t2-pc" style="background-image:url(img/${PRG[0][1]});background-position:${PRG[0][2]}">${REC}<span class="nm">${PRG[0][0]}</span></div>` +
+    '<div class="t2-sh"><b>Изменить выбор</b></div>' +
+    `<div class="pkg">${PRG.slice(1).map(p => `<div class="t2-pr pk" data-n="${p[0]}"><span class="th" style="background-image:url(img/${p[1]});background-position:${p[2]}"></span><div><b>${p[0]}</b></div><span class="rd"></span></div>`).join('')}</div>`, BTN.start);
 
-  /* программы — список из описания: новичок, средний, продвинутый, дома, в зале, ягодицы без ног */
-  const PROGS = [
-    ['Средний', 'для тех, кто тренируется регулярно', 'trial/t-train.jpg', '50% 20%'],
-    ['Продвинутый', 'больше объема и интенсивности', 'trial/t-lessons.jpg', '55% 40%'],
-    ['Дома', 'без тренажеров, с минимумом инвентаря', 'pw-base.jpg', '55% 70%'],
-    ['В зале', 'тренажеры и свободные веса', 'trial/t-chat.jpg', '50% 15%'],
-    ['Ягодицы без ног', 'акцент на ягодицы', 'gym-kettlebell.jpg', '50% 50%']
-  ];
-  const s3 = scr(
-    `<div class="t2-bar"><span class="ib">${ic('back')}</span></div>` +
-    '<h3 class="t2-h">Ваша <em>программа</em></h3>' +
-    '<p class="t2-p">Подобрали по ответам в опросе. Если хотите другую — выберите ниже, сменить можно в любой момент.</p>' +
-    '<div class="t2-cr"><span class="t2-c on">Похудеть</span><span class="t2-c">Опыт: новичок</span><span class="t2-c">В зале</span></div>' +
-    `<div class="t2-pc" style="background-image:url(img/trial/t-progress.jpg);background-position:55% 45%"><span class="chp">${ic('fire')}Рекомендовано тебе</span><span class="nm">Новичок</span>` +
-    `<div class="t2-mt"><span><i>${ck()}</i>базовые упражнения</span><span><i>${ck()}</i>видео техники</span></div></div>` +
-    '<div class="t2-sh"><b>Другие программы</b><span>выбор можно сменить</span></div>' +
-    PROGS.map(p => `<div class="t2-pr"><span class="th" style="background-image:url(img/${p[2]});background-position:${p[3]}"></span><div><b>${p[0]}</b><small>${p[1]}</small></div><span class="rd"></span></div>`).join(''),
-    `<button class="cta">${ic('dumb')}Начать программу</button>`);
+  /* ===== B · Фото на весь экран ===== */
+  const B1 = scr(`<div class="t2-hero full" style="background-image:url(img/pw-pro.jpg);background-position:50% 50%">${bar1}` +
+    `<div>${ACT}<h3 class="t2-h">${T.proH}</h3><p class="t2-p">${T.proP}</p></div></div>`, BTN.go);
+  const B2 = scr(`<div class="t2-hero full two" style="background-image:url(img/pw-base.jpg);background-position:55% 50%"><div class="t2-bar"><span class="ib">${ic('back')}</span></div>` +
+    `<div><h3 class="t2-h">${T.eduH}</h3><p class="t2-p">${T.eduP}</p></div></div>`, BTN.edu);
+  const pcard = (p, i) => `<div class="t2-pc pk${i === 0 ? ' on' : ''}" data-n="${p[0]}" style="background-image:url(img/${p[1]});background-position:${p[2]}">${i === 0 ? REC : ''}<span class="rd">${ck()}</span><span class="nm">${p[0]}</span></div>`;
+  const B3 = scr(barB + `<h3 class="t2-h">${T.prgH}</h3><p class="t2-p">${T.prgP}</p>` +
+    `<div class="t2-car pkg tall" style="margin-top:18px">${PRG.map(pcard).join('')}</div>` +
+    `<div class="t2-dots">${PRG.map((_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div>`, BTN.start);
 
-  const LBL = [['1', `${N} ${DW(N)} PRO в подарок`], ['2', 'Обучение'], ['3', 'Программа по опросу']];
-  const row = document.getElementById('rt');
-  row.innerHTML = [s1, s2, s3].map((s, i) => `<div class="col"><span><em>${LBL[i][0]}</em> · ${LBL[i][1]}</span>${s}</div>`).join('');
-  /* выбор программы — можно потыкать */
-  row.addEventListener('click', e => {
-    const p = e.target.closest('.t2-pr'); if (!p) return;
-    p.parentElement.querySelectorAll('.t2-pr').forEach(x => x.classList.toggle('on', x === p));
-  });
-  /* ---------- общие данные для вариантов B, C, D ---------- */
-  const PRG = [ /* программы из описания + фото */
-    ['Новичок', 'базовые упражнения и техника', 'trial/t-progress.jpg', '55% 45%'],
-    ['Средний', 'для тех, кто тренируется регулярно', 'trial/t-train.jpg', '50% 20%'],
-    ['Продвинутый', 'больше объема и интенсивности', 'trial/t-lessons.jpg', '55% 40%'],
-    ['Дома', 'без тренажеров', 'pw-base.jpg', '55% 72%'],
-    ['В зале', 'тренажеры и свободные веса', 'trial/t-chat.jpg', '50% 14%'],
-    ['Ягодицы без ног', 'акцент на ягодицы', 'pw-ind.jpg', '50% 8%']
-  ];
-  const ANS = ['Цель: похудеть', 'Опыт: новичок', 'Место: зал'];
-  const nd = `${N} ${DW(N)}`;
-  const dayN = i => i === 0 ? 'Сегодня' : 'День ' + (i + 1);
-  const mt = a => `<div class="t2-mt">${a.map(x => `<span><i>${ck()}</i>${x}</span>`).join('')}</div>`;
-  const pcard = (p, i, extra) => `<div class="t2-pc pk${i === 0 ? ' on' : ''}" data-n="${p[0]}" style="background-image:url(img/${p[2]});background-position:${p[3]}">` +
-    (i === 0 ? `<span class="chp">${ic('fire')}Рекомендовано тебе</span>` : '') + `<span class="rd">${ck()}</span>` +
-    `<span class="nm">${p[0]}</span>${mt([p[1]])}${extra || ''}</div>`;
+  /* ===== C · Внутри приложения (вкладка «Тренировки» как в приложении) ===== */
   const TAB = [['home', 'Главная'], ['dumb', 'Тренировки'], ['food', 'Питание'], ['book', 'Обучение'], ['user', 'Профиль']];
   const tabbar = on => `<div class="tabbar">${TAB.map((t, i) => `<span${i === on ? ' class="on"' : ''}>${ic(t[0])}${t[1]}</span>`).join('')}</div>`;
-
-  /* ===== B · Фото-шапка и плитки ===== */
-  const B1 = scr(
-    `<div class="t2-hero" style="background-image:url(img/pw-pro.jpg);background-position:50% 58%"><div class="t2-bar"><span class="t2-logo">ЯB<em>OO</em>M</span><span class="ib">${ic('x')}</span></div>` +
-    `<div><span class="chp g">${ic('crown')}PRO активна</span><h3 class="t2-h">${nd} PRO <em>в подарок</em></h3><p class="t2-p">Анастасия, это подарок за регистрацию: все функции PRO уже открыты.</p></div></div>` +
-    `<div class="t2-dc">${Array.from({ length: N }, (_, i) => `<div${i === 0 ? ' class="on"' : ''}><small>${i === 0 ? 'сейчас' : 'потом'}</small><b>${dayN(i)}</b></div>`).join('')}</div>` +
-    '<div class="t2-sh"><b>Что открыто в PRO</b></div>' +
-    `<div class="t2-g2">${PRO.map(r => `<div><span class="sq">${ic(r[0])}</span><div><b>${r[1]}</b><small>${r[2]}</small></div></div>`).join('')}</div>` +
-    '<p class="fine">Когда подарочные дни закончатся, PRO можно продлить в магазине.</p>',
-    `<button class="cta">${ic('arr')}Продолжить</button>`);
-  const B2 = scr(
-    `<div class="t2-hero" style="background-image:url(img/trial/t-lessons.jpg);background-position:55% 30%;min-height:310px"><div class="t2-bar"><span class="ib">${ic('back')}</span><span class="t2-skip">Пропустить</span></div>` +
-    `<div><span class="chp">${ic('book')}Обучение</span><h3 class="t2-h">Покажем, <em>как все устроено</em></h3><p class="t2-p">5 коротких шагов по разделам приложения, около 2 минут.</p></div></div>` +
-    '<div class="t2-sh"><b>Шаги обучения</b><span>листайте →</span></div>' +
-    `<div class="t2-car">${LEARN.map((r, i) => `<div class="t2-sc"><div class="tp"><span class="sq">${ic(r[0])}</span><span class="nn">${i + 1}/5</span></div><div><b>${r[1]}</b><small>${r[2]}</small></div><span class="tm">${r[3]}</span></div>`).join('')}</div>` +
-    `<div class="t2-st"><div class="r">${ic('clock')}<b>Можно пройти позже</b></div><p>Обучение останется в профиле, в разделе «Обучение».</p></div>`,
-    `<button class="cta">${ic('play')}Пройти обучение</button><button class="t2-ob">Позже</button>`);
-  const B3 = scr(
-    `<div class="t2-bar"><span class="ib">${ic('back')}</span></div>` +
-    '<h3 class="t2-h">Ваша <em>программа</em></h3><p class="t2-p">Подобрали по опросу. Листайте, чтобы выбрать другую — сменить можно в любой момент.</p>' +
-    `<div class="t2-car pkg" style="margin-top:16px">${PRG.map((p, i) => pcard(p, i)).join('')}</div>` +
-    `<div class="t2-dots">${PRG.map((_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div>` +
-    `<div class="t2-wy"><b>Почему «Новичок»</b>${mt(ANS)}</div>`,
-    `<button class="cta">${ic('dumb')}Начать «<span data-pn>Новичок</span>»</button>`);
-
-  /* ===== C · Внутри приложения ===== */
   const home = () =>
     `<div class="t2-ah"><b>Тренировки</b><span class="t2-pl">${ic('list')}Программы</span></div>` +
-    `<div class="t2-ban" style="background-image:url(img/pw-pro.jpg);background-position:50% 50%"><span class="pb"><b>${N}</b><small>${DW(N)} PRO</small></span><span class="nm">PRO в подарок</span><p>За регистрацию — все функции открыты</p></div>` +
-    `<div class="t2-st"><div class="r">${ic('crown')}<b>Подписка PRO</b><em>Активна</em></div><p>Осталось ${nd}: проверка техники, чат с куратором, коррекция КБЖУ</p></div>` +
-    `<div class="t2-pc" style="background-image:url(img/trial/t-progress.jpg);background-position:55% 45%;min-height:170px"><span class="chp">${ic('fire')}Рекомендовано тебе</span><span class="nm">Новичок</span>${mt(['по опросу', 'с видео'])}</div>` +
+    `<div class="t2-ban" style="background-image:url(img/pw-pro.jpg);background-position:50% 50%"><span class="chp g tl">${ic('crown')}Активна</span><span class="pb"><b>${N}</b><small>${DW(N)} PRO</small></span><span class="nm">Подписка PRO</span><p>${T.proP}</p></div>` +
+    `<div class="t2-pc" style="background-image:url(img/${PRG[0][1]});background-position:${PRG[0][2]};min-height:170px">${REC}<span class="nm">${PRG[0][0]}</span></div>` +
     '<div class="t2-sh"><b>Текущая неделя</b></div>' +
     `<div class="t2-cr nw">${['Неделя 1', 'Неделя 2', 'Неделя 3', 'Неделя 4'].map((w, i) => `<span class="t2-c${i === 0 ? ' on' : ''}">${w}</span>`).join('')}</div>` +
-    `<button class="t2-ob sm">${ic('swap')}Изменить программу</button>` +
-    `<div class="t2-day"><div class="in"><div><b>Понедельник</b><small><span>${ic('dumb')}4 упражнения</span><span>${ic('clock')}25 мин</span></small></div><span class="sq">${ic('user')}</span></div><div class="go">${ic('play')}Начать</div></div>`;
+    `<button class="t2-ob sm">${ic('run')}Изменить дни тренировки</button>` +
+    `<div class="t2-day"><div class="in"><div><b>Понедельник</b><small><span>${ic('dumb')}4 упражнений</span><span>${ic('clock')}25 мин</span></small></div><span class="sq">${ic('user')}</span></div><div class="go">${ic('dumb')}Начать</div></div>`;
   const C1 = `<div class="ipg"><div class="sc tb">${home()}</div>${tabbar(1)}</div>`;
   const C2 = `<div class="ipg"><div class="sc tb">${home()}</div>${tabbar(1)}<div class="t2-dim"></div><div class="t2-sheet"><div class="hd"></div>` +
-    '<h3 class="t2-h">Покажем, <em>как все устроено</em></h3><p class="t2-p">Короткое обучение по разделам приложения — около 2 минут.</p>' + rows(LEARN) +
-    `<button class="cta">${ic('play')}Пройти обучение</button><button class="t2-ob">Позже</button></div></div>`;
-  const C3 = scr(
-    `<div class="t2-tt"><span class="ib">${ic('back')}</span><b>Программы</b><span class="sp"></span></div>` +
-    `<div class="t2-cr nw">${['Все', 'Новичок', 'Средний', 'Продвинутый', 'Дома'].map((w, i) => `<span class="t2-c${i === 0 ? ' on' : ''}">${w}</span>`).join('')}</div>` +
-    `<div class="t2-lst pkg" style="margin-top:4px">${PRG.map((p, i) => pcard(p, i)).join('')}</div>`,
-    `<button class="cta">${ic('dumb')}Начать «<span data-pn>Новичок</span>»</button>`);
+    `<div class="t2-pc" style="background-image:url(img/pw-base.jpg);background-position:55% 60%;min-height:200px;margin-top:0"><span class="t2-pl2">${ic('play', 'f')}</span></div>` +
+    `<h3 class="t2-h" style="margin-top:16px">${T.eduH}</h3><p class="t2-p">${T.eduP}</p>` + BTN.edu + '</div></div>';
+  const C3 = scr(`<div class="t2-tt"><span class="ib">${ic('back')}</span><b>Программы</b><span class="sp"></span></div>` +
+    `<p class="t2-p" style="margin:0 2px">${T.prgP}</p>` +
+    `<div class="t2-lst pkg">${PRG.map(pcard).join('')}</div>`, BTN.start);
 
   /* ===== D · По шагам ===== */
   const prog = k => `<div class="t2-pg"><span class="ib">${ic(k === 1 ? 'x' : 'back')}</span><span class="seg">${[1, 2, 3].map(i => `<i${i <= k ? ' class="on"' : ''}></i>`).join('')}</span><span>${k} из 3</span></div>`;
-  const D1 = scr(prog(1) +
-    `<div class="t2-ctr"><div class="t2-rg"><div><b>${N}</b><small>${DW(N)} PRO</small></div></div>` +
-    '<h3 class="t2-h">PRO <em>в подарок</em></h3><p class="t2-p">Анастасия, это за регистрацию. Все функции PRO уже открыты.</p></div>' +
-    `<div class="t2-cl">${PRO.map(r => `<div><i>${ck()}</i>${r[1]}</div>`).join('')}</div>`,
-    `<button class="cta">${ic('arr')}Дальше</button>`);
-  const STP = [['Главная', 'план на день и прогресс'], ['Тренировки', 'как начать день и заменить упражнение'], ['Питание', 'как добавить еду по фото'], ['Обучение', 'уроки по технике и питанию'], ['Профиль', 'подписка, чат с куратором, настройки']];
-  const D2 = scr(prog(2) +
-    '<h3 class="t2-h">Покажем, <em>как все устроено</em></h3><p class="t2-p">Пройдемся по нижнему меню — 5 шагов, около 2 минут.</p>' +
-    `<div class="t2-tbi"><div class="tabs">${TAB.map((t, i) => `<span>${ic(t[0])}${t[1]}<em>${i + 1}</em></span>`).join('')}</div><p>Подсветим каждый раздел и покажем главное</p></div>` +
-    `<div class="t2-ls" style="margin-top:10px">${STP.map((s, i) => `<div class="t2-r"><span class="sq">${i + 1}</span><div><b>${s[0]}</b><small>${s[1]}</small></div></div>`).join('')}</div>`,
-    `<button class="cta">${ic('play')}Пройти обучение</button><button class="t2-ob">Позже</button>`);
-  const D3 = scr(prog(3) +
-    '<h3 class="t2-h">Выберите <em>программу</em></h3><p class="t2-p">Отметили подходящую по опросу. Сменить можно в любой момент.</p>' +
-    `<div class="t2-tg pkg">${PRG.map((p, i) => `<div class="t2-tl pk${i === 0 ? ' on' : ''}" data-n="${p[0]}" style="background-image:url(img/${p[2]});background-position:${p[3]}">${i === 0 ? `<span class="chp">${ic('fire')}По опросу</span>` : ''}<span class="rd">${ck()}</span><b>${p[0]}</b><small>${p[1]}</small></div>`).join('')}</div>`,
-    `<button class="cta">${ic('dumb')}Начать «<span data-pn>Новичок</span>»</button>`);
+  const D1 = scr(prog(1) + `<div class="t2-ctr fill"><div class="t2-rg"><div><b>${N}</b><small>${DW(N)} PRO</small></div></div>` +
+    `<div style="margin-top:22px">${ACT}</div><h3 class="t2-h">${T.proH}</h3><p class="t2-p">${T.proP}</p></div>`, BTN.go);
+  const D2 = scr(prog(2) + `<h3 class="t2-h">${T.eduH}</h3><p class="t2-p">${T.eduP}</p>` +
+    `<div class="t2-pc xl two" style="background-image:url(img/pw-pro.jpg);background-position:50% 50%"><span class="t2-pl2">${ic('play', 'f')}</span></div>`, BTN.edu);
+  const D3 = scr(prog(3) + `<h3 class="t2-h">${T.prgH}</h3><p class="t2-p">${T.prgP}</p>` +
+    `<div class="t2-tg pkg">${PRG.map((p, i) => `<div class="t2-tl pk${i === 0 ? ' on' : ''}" data-n="${p[0]}" style="background-image:url(img/${p[1]});background-position:${p[2]}">${i === 0 ? REC : ''}<span class="rd">${ck()}</span><b>${p[0]}</b></div>`).join('')}</div>`, BTN.start);
 
   const put = (id, scrs, lbl) => { document.getElementById(id).innerHTML = scrs.map((s, i) => `<div class="col"><span><em>${i + 1}</em> · ${lbl[i]}</span>${s}</div>`).join(''); };
-  const L3 = [`${nd} PRO в подарок`, 'Обучение', 'Программа по опросу'];
+  const L3 = [`${nd} PRO`, 'Обучение', 'Программа по опросу'];
+  put('rt', [A1, A2, A3], L3);
   put('rtb', [B1, B2, B3], L3);
-  put('rtc', [C1, C2, C3], ['Вкладка «Тренировки» с подарком', 'Обучение шторкой', 'Экран «Программы»']);
+  put('rtc', [C1, C2, C3], ['Вкладка «Тренировки»', 'Обучение шторкой', 'Экран «Программы»']);
   put('rtd', [D1, D2, D3], L3);
-  /* выбор программы в вариантах B, C, D */
+
+  /* выбор программы */
   document.getElementById('trial').addEventListener('click', e => {
     const p = e.target.closest('.pk'); if (!p) return;
-    const g = p.closest('.pkg');
-    g.querySelectorAll('.pk').forEach(x => x.classList.toggle('on', x === p));
-    const n = p.closest('.ipg').querySelector('[data-pn]'); if (n) n.textContent = p.dataset.n;
+    p.closest('.pkg').querySelectorAll('.pk').forEach(x => x.classList.toggle('on', x === p));
     const car = p.closest('.t2-car'); if (car) car.scrollTo({ left: p.offsetLeft - 18, behavior: 'smooth' });
   });
 
   /* карусели: тянуть мышью, точки следят за прокруткой и кликабельны */
   const K = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--k')) || 1;
-  const near = el => { const kids = [...el.children]; let best = 0, d = 1e9; kids.forEach((c, i) => { const v = Math.abs(c.offsetLeft - 18 - el.scrollLeft); if (v < d) { d = v; best = i; } }); return best; };
+  const near = el => { let best = 0, d = 1e9; [...el.children].forEach((c, i) => { const v = Math.abs(c.offsetLeft - 18 - el.scrollLeft); if (v < d) { d = v; best = i; } }); return best; };
   function drag(el) {
     el.classList.add('drg');
     let id = null, x0 = 0, s0 = 0, moved = false;
@@ -1211,8 +1147,8 @@ button:focus-visible{outline:2px solid #4CB9FF;outline-offset:2px}
   }
   document.querySelectorAll('.ip .rv, .tr2 .t2-car, .tr2 .t2-cr.nw').forEach(drag);
   document.querySelectorAll('.tr2 .t2-car').forEach(car => {
-    const dots = car.nextElementSibling && car.nextElementSibling.classList.contains('t2-dots') ? [...car.nextElementSibling.children] : null;
-    if (!dots) return;
+    const nx = car.nextElementSibling; if (!nx || !nx.classList.contains('t2-dots')) return;
+    const dots = [...nx.children];
     const sync = () => { const i = near(car); dots.forEach((d, j) => d.classList.toggle('on', i === j)); };
     car.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
     dots.forEach((d, j) => d.addEventListener('click', () => car.scrollTo({ left: car.children[j].offsetLeft - 18, behavior: 'smooth' })));
